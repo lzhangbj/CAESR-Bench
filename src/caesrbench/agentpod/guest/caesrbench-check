@@ -1,0 +1,37 @@
+#!/bin/sh
+# caesrbench-check: run the Python syntax check that caesrbench-submit applies to this task's
+# submission, on the current /work/submission, without submitting. A convenience:
+# the check that counts is the controller's own at caesrbench-submit.
+# Exit 0 = passed (or the task has no such check), 1 = a file does not compile, 2 = cannot check.
+# POSIX sh only.
+
+d="${CAESRBENCH_CONTROL_DIR:-/work/.caesrbench}"
+c="$d/syntax_check.conf"
+sub="${CAESRBENCH_SUBMISSION_DIR:-/work/submission}"
+here=$(dirname -- "$0")
+
+case "${1:-}" in
+  -h|--help)
+    echo "usage: caesrbench-check"
+    echo "Checks that the Python files of /work/submission compile, as caesrbench-submit does for"
+    echo "this task (syntax only: nothing is run). It does not submit."
+    exit 0 ;;
+esac
+
+if [ ! -f "$c" ]; then
+  echo "caesrbench-check: this task's submission is not checked for Python syntax."
+  exit 0
+fi
+py=$(sed -n 1p "$c")
+pat=$(sed -n 2p "$c")
+mf=$(sed -n 3p "$c")
+mb=$(sed -n 4p "$c")
+if [ -z "$py" ] || [ ! -x "$py" ]; then
+  echo "caesrbench-check: the task's Python interpreter is not available: $py" >&2
+  exit 2
+fi
+if [ ! -d "$sub" ]; then
+  echo "caesrbench-check: $sub does not exist" >&2
+  exit 2
+fi
+exec "$py" -I -B -S "$here/wb_syntax_check.py" "$sub" "$pat" "${mf:-10000}" "${mb:-4194304}" --human

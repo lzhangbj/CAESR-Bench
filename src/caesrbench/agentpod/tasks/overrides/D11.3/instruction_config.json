@@ -1,0 +1,32 @@
+{
+  "version": "c4-instructions-v1",
+  "task_id": "D11.3",
+  "title": "D11.3 — Identify three current bottle properties",
+  "source_prompt_sha256": "9c1d16e3c6b27268a1069abafb57cde8b32bbaeea5e2cfcf7a23e86fda906bb8",
+  "supplied": "The complete executable original world, original parameters, geometry/assets, actuator laws, initial state and camera calibration are supplied. interface.json describes the public ticket, controls and observations. A separately isolated changed world is available through the task FileClient. Target values, files and internal state are private.",
+  "boundaries": "`interface.json` defines exact field identities, ranges, units and precision.\nModulus is in Pa; both friction coefficients are dimensionless. The public\nlogarithmic precision scales are 0.15, 0.10 and 0.15 respectively. Geometry,\nwall thickness, mass, other material constants, controller gains, gravity,\ninitial screw engagement and ambient venting remain fixed and public.",
+  "interface_sections": [
+    {
+      "title": "Physical interaction and observations",
+      "text": "### Physical boundaries\n\nThe supplied physics is the task's definition: 46 finite-torque robot joints,\nfree bottle and cap bodies, a radial shell approximation and compliant,\nfinite-length analytic thread contacts. The model does not claim calibrated\npolymer FEM. Robot self/cross-arm collision is filtered; collision proxies,\nradial displacement limits and all other simplifications are visible in the\noriginal model. Effects of any action follow that same fixed model.\n\nA command consists of exactly 46 joint-position targets in radians, ordered by\n`joint_order`; all must lie within `joint_command_bounds_rad`. Each action\nadvances 0.05 simulated seconds using fixed 0.0001-second physics steps. Joint\ntargets drive bounded PD plus bias-compensation torques. There is no command to\nset object poses, material values or contact forces in the target world.\n\n### Tools and access\n\nUse `caesrbench.tasks.d11_3_bottle_task.world.World` for original or edited local\nworlds. The target uses `FileClient('/work')` under the isolated task session;\nthe directory argument is accepted and ignored, and the client reaches the\ntrusted target over the network, one request at a time. Both use the same\naction and observation meanings. `Client(url)` is available for your local\nloopback service; the trusted target is reached only through `FileClient`.\n\n- `observe()` returns the current fixed RGB bundle without advancing physics.\n- `step(action)` advances one action and returns its resulting RGB bundle.\n- `execute(actions)` accepts 1–20 actions and returns only the last completed\n  state's RGB, with requested/executed action counts. Use individual steps to\n  observe intermediate states.\n- Hidden `reset()` returns `reset_disabled` without changing the target.\n- `end_episode()` permanently stops actions for this session. `time_left()` / `get_time()` report\n  the remaining wall-clock budget. `finish()` closes the target session.\n\nEvery observation contains three simultaneous 960×720 RGB images:\n`left_gripper` on the bottle-holding lower hand, `right_gripper` on the cap-holding\nupper hand, and a fixed third-person `side` camera. Each first-person camera has\na fixed transform in its hand frame and follows the actual simulated hand pose;\nit does not track the bottle or remove occlusion. These are ideal optical mounts,\nwith no added housing mass. Public calibration provides intrinsics and fixed\nhand attachments, not measured moving-camera world poses.\nThe remaining observations are command-derived tick and\nsimulation time, and the last requested joint target. There is no channel\nselection, depth, actual joint telemetry, contact force, deformation vector,\nobject pose, hidden value, success flag or live diagnosis score. No physics\nadvances while you compute or transfer data. Rendering uses Blender 4.5.3 LTS,\nCycles CUDA, eight samples and GPU OpenImageDenoise.\n\nRequests have identifiers and episode/tick guards. A retry must use the exact\nsame identifier and request content. An evicted response cannot execute again.\nA stale episode/tick or malformed batch does not move the world. Inspect partial\nexecution receipts on interruption; do not assume the full requested batch ran.\n\nResponses are published as soon as simulation, rendering, encoding and packet writing complete. No artificial minimum response delay is added. Transport and all computation consume the existing wall-clock deadline. Infrastructure failures are reported separately; retries do not renew the deadline. The current whole-request compute ceilings are specified in the request-limit section above."
+    }
+  ],
+  "quickstart": "from caesrbench.tasks.d11_3_bottle_task.file_client import FileClient\nclient = FileClient()\nreply = client.observe()  # live target; choose subsequent experiments yourself",
+  "evidence_sources": [
+    "interface.json"
+  ],
+  "samples": 8,
+  "response_release": "immediate-v1",
+  "response_compute_policy": "request-60s-v1",
+  "interaction_policy": "c4-hidden-no-reset-v1",
+  "optimization_guidance": "c4-optimization-v2",
+  "development_seconds": 3600,
+  "scoring_disclosure": "c4-private-scoring-v1",
+  "score_binding": {
+    "version": "c4-score-binding-v1",
+    "policy_id": "c4-score-20261108-a"
+  },
+  "module": "d11_3_bottle_task",
+  "contract_sha256": "158dc59fef42b742ad93239b3ca47181076c543b784f91b2f76641401ce76324",
+  "submission_path": "/work/submission/diagnosis.json"
+}

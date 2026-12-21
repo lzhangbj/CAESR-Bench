@@ -1,0 +1,28 @@
+{
+ "steps": [
+  {
+   "op": "message",
+   "text": "c3-clock fake agent for D8: builds a valid submission in /work/submission with c3_fake_demo.py but never submits it (the deadline auto-submits it), then observe polling into /work/poll.jsonl until the deadline kills it"
+  },
+  {
+   "op": "run",
+   "cmd": "rm -rf /work/submission && mkdir -p /work/submission"
+  },
+  {
+   "op": "run",
+   "cmd": "python3 /opt/caesrbench/cli/fake/c3_fake_demo.py"
+  },
+  {
+   "op": "run",
+   "cmd": "ls -la /work/submission; caesrbench-time"
+  },
+  {
+   "op": "run",
+   "cmd": "python3 /opt/caesrbench/cli/fake/c3_fake_deadline_poll.py d8"
+  },
+  {
+   "op": "hang"
+  }
+ ],
+ "exit_code": 0
+}

@@ -1,0 +1,55 @@
+{
+  "metric_version": "c2-observable-v1",
+  "tail_fraction": 0.25,
+  "report_fractions": [
+    0.1,
+    0.25,
+    0.5,
+    1.0
+  ],
+  "unit_count": 9,
+  "units": "Nine fixed observations: six mount-point distances in mm and three absolute reservoir pressure errors in kPa. Mean each observation within active/sealed response phases, then average the two phase errors equally, excluding reset. Scales: 5.937 mm (mount points) and 0.3422 kPa (pressures); score=100/(1+e/tau). Motion and pressure each own half the total weight: each mount 1/12, each pressure channel 1/6. Use exact lower-tail weight mass with a fractional boundary unit. RMS/P95 remain acceptance diagnostics only. Mount RMS/P95 thresholds are 5/10 mm and pressure RMS/P95 thresholds are 5/10 kPa, each required in both phases excluding reset. At least 10/12 cases and 50% per family must pass, separately from the continuous tail score.",
+  "score_units": "percent",
+  "unit_weights": [
+    0.08333333333333333,
+    0.08333333333333333,
+    0.08333333333333333,
+    0.08333333333333333,
+    0.08333333333333333,
+    0.08333333333333333,
+    0.16666666666666666,
+    0.16666666666666666,
+    0.16666666666666666
+  ],
+  "observable_policy": {
+    "time_operator": "mean_within_phase_then_equal_phase_mean",
+    "phases": "sealed/active from prescribed controls; reset excluded",
+    "scales": [
+      5.937499999999999,
+      5.937499999999999,
+      5.937499999999999,
+      5.937499999999999,
+      5.937499999999999,
+      5.937499999999999,
+      0.3421733737640699,
+      0.3421733737640699,
+      0.3421733737640699
+    ],
+    "raw_units": [
+      "mm",
+      "mm",
+      "mm",
+      "mm",
+      "mm",
+      "mm",
+      "kPa",
+      "kPa",
+      "kPa"
+    ],
+    "reset": "excluded"
+  },
+  "curve": "100/(1+e/tau)",
+  "rounding": "exact weight mass with fractional boundary; stable ties",
+  "selection": "Once per complete trajectory, after error averaging and score mapping",
+  "case_aggregation": "Equal mean of 12 cases; do not select worst cases again"
+}

@@ -1,0 +1,12 @@
+{
+ "files": {
+  "caesrbench/tasks/c3_common/d9_gateway.py": {
+   "replaces_sha256": "c46a4b0dc979af7012132f662fdebe50f66bf4763264d8ff6976de9b8578dccc",
+   "sha256": "795896c8a1256e7b2c7ba517dc8ca801f17642c71b6b721915a9487847b2cc05"
+  }
+ },
+ "reason": "Record the exception type and text of a failed step as an audit entry (step_failed) so that an invalid D9 case can be attributed.",
+ "schema": "c3-sim-overlay-v1",
+ "set": "D9",
+ "version": "r1"
+}

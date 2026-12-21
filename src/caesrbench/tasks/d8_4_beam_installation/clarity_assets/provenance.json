@@ -1,0 +1,11 @@
+{
+  "revision": "clarity-r4",
+  "accepted_by_user": true,
+  "geometry_source": "artifacts/d8_4_beam_installation/realism_r3_20261029/assets/geometry.blend",
+  "geometry_sha256": "dc420381a57f7c0d77e73350ffab390f82190cb6ae05207df1c2350b62c637ca",
+  "generation": "Repository-authored procedural geometry; no third-party mesh or texture added in r4",
+  "runtime": "Blender 4.5.3 LTS, EEVEE 8 samples, 2 shadow rays, 640x400 RGB x2",
+  "physics_changes": "none from visual integration",
+  "loader": "visual_runtime_r4.py",
+  "material_light_variant": "visual_clarity_r4.py: crisp"
+}

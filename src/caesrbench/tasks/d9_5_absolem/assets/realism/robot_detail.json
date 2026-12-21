@@ -1,0 +1,7 @@
+{
+  "blender": "4.5.3",
+  "objects": 7,
+  "sha256": "116f47e52eaf4ce9dd7a86a97c4a2ef78c0508bd2602d3c7d727d9653aa6512d",
+  "source": "artifacts/d9_5_compact_20261030/build/dev_1/review.blend",
+  "scope": "Display only; body-local transforms, source robot license retained"
+}

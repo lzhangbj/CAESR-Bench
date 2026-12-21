@@ -1,0 +1,1 @@
+Public-file overrides: tasks/overrides/<task_id>/<path relative to the material root>, referenced from Material(overrides={...}) in the task family file.

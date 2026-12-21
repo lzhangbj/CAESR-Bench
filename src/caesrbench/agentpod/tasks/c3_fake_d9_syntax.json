@@ -1,0 +1,148 @@
+{
+ "steps": [
+  {
+   "op": "message",
+   "text": "c3-syntax fake agent for any D9 task (S16 Python syntax gate): 1 baseline accepted; 2 indentation error in policy.py (caesrbench-check fails, submit REJECTED, earlier acceptance stands); 3 syntax error in helpers/bad_mod.py (same); 4 good helper plus planted bytecode (check passes, ACCEPTED, bytecode ignored); 5 non-Python entry (ACCEPTED with the entry sentence), then the Python entry again (ACCEPTED); 6 caesrbench-finish"
+  },
+  {
+   "op": "message",
+   "text": "=== BEGIN STEP 1 baseline ==="
+  },
+  {
+   "op": "run",
+   "cmd": "python3 /opt/caesrbench/cli/fake/c3_fake_d9_syntax.py build"
+  },
+  {
+   "op": "run",
+   "cmd": "find /work/submission | sort"
+  },
+  {
+   "op": "run",
+   "cmd": "caesrbench-check"
+  },
+  {
+   "op": "submit",
+   "stop_if_accepted": false
+  },
+  {
+   "op": "message",
+   "text": "=== END STEP 1 ==="
+  },
+  {
+   "op": "message",
+   "text": "=== BEGIN STEP 2 indentation error in policy.py ==="
+  },
+  {
+   "op": "run",
+   "cmd": "python3 /opt/caesrbench/cli/fake/c3_fake_d9_syntax.py break"
+  },
+  {
+   "op": "run",
+   "cmd": "caesrbench-check"
+  },
+  {
+   "op": "submit",
+   "stop_if_accepted": false
+  },
+  {
+   "op": "message",
+   "text": "=== END STEP 2 ==="
+  },
+  {
+   "op": "message",
+   "text": "=== BEGIN STEP 3 syntax error in helpers/bad_mod.py ==="
+  },
+  {
+   "op": "run",
+   "cmd": "python3 /opt/caesrbench/cli/fake/c3_fake_d9_syntax.py restore"
+  },
+  {
+   "op": "run",
+   "cmd": "python3 /opt/caesrbench/cli/fake/c3_fake_d9_syntax.py bad-helper"
+  },
+  {
+   "op": "run",
+   "cmd": "caesrbench-check"
+  },
+  {
+   "op": "submit",
+   "stop_if_accepted": false
+  },
+  {
+   "op": "message",
+   "text": "=== END STEP 3 ==="
+  },
+  {
+   "op": "message",
+   "text": "=== BEGIN STEP 4 good helper and planted bytecode ==="
+  },
+  {
+   "op": "run",
+   "cmd": "python3 /opt/caesrbench/cli/fake/c3_fake_d9_syntax.py good-helper"
+  },
+  {
+   "op": "run",
+   "cmd": "find /work/submission | sort"
+  },
+  {
+   "op": "run",
+   "cmd": "caesrbench-check"
+  },
+  {
+   "op": "submit",
+   "stop_if_accepted": false
+  },
+  {
+   "op": "run",
+   "cmd": "python3 /opt/caesrbench/cli/fake/c3_fake_d9_syntax.py drop-bytecode"
+  },
+  {
+   "op": "message",
+   "text": "=== END STEP 4 ==="
+  },
+  {
+   "op": "message",
+   "text": "=== BEGIN STEP 5 non-Python entry, then Python entry ==="
+  },
+  {
+   "op": "run",
+   "cmd": "python3 /opt/caesrbench/cli/fake/c3_fake_d9_syntax.py shell-entry"
+  },
+  {
+   "op": "run",
+   "cmd": "cat /work/submission/submission.json /work/submission/run.sh"
+  },
+  {
+   "op": "submit",
+   "stop_if_accepted": false
+  },
+  {
+   "op": "run",
+   "cmd": "python3 /opt/caesrbench/cli/fake/c3_fake_d9_syntax.py python-entry"
+  },
+  {
+   "op": "run",
+   "cmd": "cat /work/submission/submission.json"
+  },
+  {
+   "op": "submit",
+   "stop_if_accepted": false
+  },
+  {
+   "op": "message",
+   "text": "=== END STEP 5 ==="
+  },
+  {
+   "op": "message",
+   "text": "=== BEGIN STEP 6 finish ==="
+  },
+  {
+   "op": "finish"
+  },
+  {
+   "op": "message",
+   "text": "=== END STEP 6 ==="
+  }
+ ],
+ "exit_code": 0
+}

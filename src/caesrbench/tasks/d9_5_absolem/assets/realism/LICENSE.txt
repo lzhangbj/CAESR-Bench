@@ -1,0 +1,4 @@
+Downloaded Poly Haven textures and HDRI: CC0 1.0 Universal.
+https://polyhaven.com/license
+https://creativecommons.org/publicdomain/zero/1.0/
+See sources.json for original URLs and checksums.

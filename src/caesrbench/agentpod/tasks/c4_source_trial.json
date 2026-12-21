@@ -1,0 +1,16 @@
+{
+  "decision": "trial 'submit the modified simulator source'",
+  "schema": "caesrbench-agentpod/c4-source-trial/1",
+  "tasks": {
+    "D10.1": {"sequences": 11, "sequences_sha256": "5f401d616e98f3eb265dbb3b3ebaf6dcf92699570875cb1367cc9fdf6e691385"},
+    "D10.2": {"sequences": 12, "sequences_sha256": "01b30731db948156d90f05bb1a8b5e2e61af3bdb1d45436f9026bfd40999ac10"},
+    "D10.3": {"sequences": 6, "sequences_sha256": "0a6f6e624057d0cfda07ac59df40af8e30ab305ce9df880e235f1c7acc867b86"},
+    "D10.4": {"sequences": 6, "sequences_sha256": "1ace1d44e6a44a058666e269e097712d0e7a230fbe0a97ef66beddfa5c20379c"},
+    "D10.5": {"sequences": 6, "sequences_sha256": "49ba9dc93a23a2654534187ca486c34231af57b6e8a94870b2eb9eebfa470fa2"},
+    "D11.1": {"sequences": 9, "sequences_sha256": "02d44faa9656a0ea002273ad5ed75bf3a4c489c9282b05a17dce112547e90804"},
+    "D11.2": {"sequences": 8, "sequences_sha256": "611cb6652749e7f90154e58586b7ee025fd7ce54ac5304cddd4bc7f361603ce8"},
+    "D11.3": {"sequences": 6, "sequences_sha256": "0df9708865f570101b6892ba53382ffbc2ca4273ed095c77b1e8d61b3f20df03"},
+    "D11.4": {"sequences": 6, "sequences_sha256": "e66fd33a6eb55472efa1952298e4531b682a1b94385ba78c8c4bb91e43be8893"},
+    "D11.5": {"sequences": 12, "sequences_sha256": "2cb95c3b7909ccc2e5d0f1a979fe5991a79d520d365dec7f87a73aa0d31a53d7"}
+  }
+}

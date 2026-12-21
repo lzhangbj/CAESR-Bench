@@ -1,0 +1,94 @@
+{
+  "schema": "harbor-c1-public-v1",
+  "task_id": "D3.2",
+  "profile": "d3.2-workshop-interior-v2-candidate",
+  "publication_version": "harbor-c1-public-v1",
+  "target_profile_sha256": "9bfd2e01a843733d74bbe7630a0f499a1d95c455ff5c86d2aa8fc97b03ab1d02",
+  "development_seconds": 3600,
+  "submission_bytes": 536870912,
+  "source_bytes": 536870912,
+  "package_bytes": 536870912,
+  "agent_time_policy": "single-10m-notice-v1",
+  "reminder_interval_seconds": null,
+  "finalization_warning_seconds": 600,
+  "extra_five_minute_warning": false,
+  "submission_deadline_utc": null,
+  "setup_and_queue_excluded": true,
+  "retries_reset_deadline": false,
+  "benchmark_eligible": false,
+  "enforcement_qualified": false,
+  "qualification": "new_harbor_public_copy_requires_runtime_admission",
+  "capture_bytes": null,
+  "stages": {
+    "development": {
+      "kind": "development",
+      "active_seconds": 3600,
+      "budget_scope": "development",
+      "shared_scope_limit_seconds": null,
+      "resources": {
+        "cpu_limit": 8,
+        "cpu_request": 8,
+        "gpu_count": 1,
+        "gpu_types": [
+          "H100 80GB"
+        ],
+        "memory_limit_mib": 32768,
+        "memory_request_mib": 32768,
+        "runtime_mib": 8192,
+        "workspace_mib": 65536
+      }
+    },
+    "capture_geometry": {
+      "kind": "capture",
+      "active_seconds": 1200,
+      "budget_scope": "capture",
+      "shared_scope_limit_seconds": null,
+      "resources": {
+        "cpu_limit": 4,
+        "cpu_request": 4,
+        "gpu_count": 1,
+        "gpu_types": [
+          "H100 80GB"
+        ],
+        "memory_limit_mib": 32768,
+        "memory_request_mib": 32768,
+        "runtime_mib": 8192,
+        "workspace_mib": 65536
+      }
+    },
+    "capture_appearance": {
+      "kind": "capture",
+      "active_seconds": 1200,
+      "budget_scope": "capture",
+      "shared_scope_limit_seconds": null,
+      "resources": {
+        "cpu_limit": 4,
+        "cpu_request": 4,
+        "gpu_count": 1,
+        "gpu_types": [
+          "H100 80GB"
+        ],
+        "memory_limit_mib": 32768,
+        "memory_request_mib": 32768,
+        "runtime_mib": 8192,
+        "workspace_mib": 65536
+      }
+    },
+    "judge": {
+      "kind": "judge",
+      "active_seconds": 1800,
+      "budget_scope": "judge",
+      "shared_scope_limit_seconds": null,
+      "resources": {
+        "cpu_limit": 4,
+        "cpu_request": 4,
+        "gpu_count": 0,
+        "gpu_types": [],
+        "memory_limit_mib": 32768,
+        "memory_request_mib": 32768,
+        "runtime_mib": 8192,
+        "workspace_mib": 65536
+      }
+    }
+  }
+}

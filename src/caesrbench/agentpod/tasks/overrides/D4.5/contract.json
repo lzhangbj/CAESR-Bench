@@ -1,0 +1,289 @@
+{
+  "schema": "harbor-c2-public-v1",
+  "task_id": "D4.5",
+  "task_version": "c2-interface-v2-20261101",
+  "interface_profile": "batch",
+  "output_schema": {
+    "format": "prediction.npz",
+    "frames": 241,
+    "fields_defined_in": "TASK_DETAILS.md"
+  },
+  "required_reading": [
+    "TASK_DETAILS.md",
+    "METRIC_SPEC.md",
+    "TAIL_METRIC.md",
+    "tail_metric.json",
+    "inputs.json"
+  ],
+  "responsibilities": {
+    "provided": "Public assembly/geometry, kinematics, initial coordinates, torque controls and calibrated RGB.",
+    "agent": "Rigid-body inertias/mass model and resulting coupled response; no hidden parameter recovery score."
+  },
+  "units_and_coordinates": "Metres and seconds; quaternion WXYZ; seven body origins in the supplied assembly convention.",
+  "clock": {
+    "frames": 241,
+    "duration_s": 8,
+    "output_hz": 30
+  },
+  "state_lifecycle": "Independent batch trajectory, fixed public initial pose checked. No commit/rollback API.",
+  "observation_counts": {
+    "demos": 6,
+    "evaluation_cases": 12
+  },
+  "submission": {
+    "directory": "/work/submission",
+    "check_policy": {
+      "max_bytes": 5368709120,
+      "kind": "command",
+      "schema_version": "1.0",
+      "max_files": null
+    },
+    "explicit_submit_required": true,
+    "check_is_submission": false,
+    "accepted_is_accuracy_success": false,
+    "total_unfolded_bytes": 5368709120,
+    "auxiliary_files": "Any regular code, data, configuration or weight files",
+    "integrity": "No links, special files, escaping paths or changing frozen bytes"
+  },
+  "stages": {
+    "development": {
+      "cpu": 16,
+      "ram_gib": 32.0,
+      "gpu": 1,
+      "storage_gib": 64.0,
+      "runtime_gib": 24.0,
+      "seconds": 3600,
+      "budget_scope": "development",
+      "shared_scope_limit_seconds": null,
+      "inner_limits": {}
+    },
+    "simulation": {
+      "cpu": 16,
+      "ram_gib": 32.0,
+      "gpu": 1,
+      "storage_gib": 64.0,
+      "runtime_gib": 24.0,
+      "seconds": 1200,
+      "budget_scope": "execution",
+      "shared_scope_limit_seconds": null,
+      "inner_limits": {}
+    },
+    "scoring": {
+      "cpu": 16,
+      "ram_gib": 32.0,
+      "gpu": 1,
+      "storage_gib": 64.0,
+      "runtime_gib": 24.0,
+      "seconds": 600,
+      "budget_scope": "judge",
+      "shared_scope_limit_seconds": null,
+      "inner_limits": {}
+    }
+  },
+  "tools": {
+    "package_check": "python3 /public/c2_tools.py package-check /work/submission",
+    "output_check": "python3 /public/c2_tools.py output-check PATH [--input PUBLIC_REQUEST]",
+    "preview": "python3 /public/c2_tools.py preview PATH --output /work/preview.json [--input PUBLIC_REQUEST]",
+    "public_run": "No public runner command exists in this session: run your own program on the public demo inputs under /public",
+    "feedback": "Own output validity/summary only; no hidden accuracy scores"
+  },
+  "lifecycle": {
+    "development_seconds": 3600,
+    "finalization_inside_budget": true,
+    "network": false,
+    "work_persists": true,
+    "background_processes_survive_tools": false,
+    "tmp": "command-local",
+    "simulation": "Fresh process per case; no development files outside accepted submission",
+    "checkpoint": "Saving files is not submit; no automatic deadline reset or command replay"
+  },
+  "metric": "Seven body scores: per-time e=sqrt((position_error/0.005 m)^2+(angle_error/3 degrees)^2), averaged within each of six response phases then equally over phases, excluding reset; body score=100/(1+e/3.141). Every body must have position RMSE <=5 mm and angle RMSE <=3 degrees for case success; task success requires all 12 cases valid and at least 10 successful. Initial pose must agree within 1e-6 m and 1e-4 radians. Prior carrier/gimbals/rotors group weighting is diagnostic only. Equal mean of 12 cases. Metric version: c2-observable-v1. Sort unit scores ascending and average the lowest ceil(N*f) units for f=0.10,0.25,0.50,1.00; report score_tail_10/25/50/100 and whole_mean in [0,100]. The trusted configured tail_fraction=0.25 selects the primary score. Invalid cases have zero at all four fractions; existing case/group weights remain. Fixed output clocks are validated; missing or irregular samples are invalid. Mapping is after temporal error aggregation, once per trajectory. Scale e=tau means 50 points, not an automatic success threshold.",
+  "tail_metric": {
+    "metric_version": "c2-observable-v1",
+    "tail_fraction": 0.25,
+    "report_fractions": [
+      0.1,
+      0.25,
+      0.5,
+      1.0
+    ],
+    "unit_count": 7,
+    "units": "Seven body scores: per-time e=sqrt((position_error/0.005 m)^2+(angle_error/3 degrees)^2), averaged within each of six response phases then equally over phases, excluding reset; body score=100/(1+e/3.141). Every body must have position RMSE <=5 mm and angle RMSE <=3 degrees for case success; task success requires all 12 cases valid and at least 10 successful. Initial pose must agree within 1e-6 m and 1e-4 radians. Prior carrier/gimbals/rotors group weighting is diagnostic only.",
+    "score_units": "percent",
+    "unit_weights": [
+      0.14285714285714285,
+      0.14285714285714285,
+      0.14285714285714285,
+      0.14285714285714285,
+      0.14285714285714285,
+      0.14285714285714285,
+      0.14285714285714285
+    ],
+    "observable_policy": {
+      "time_operator": "mean_within_phase_then_equal_phase_mean",
+      "phases": "six equal-duration bins excluding reset",
+      "scales": [
+        3.1408332466471838
+      ],
+      "raw_units": [
+        "hypot(position_m/.005,orientation_deg/3)"
+      ],
+      "reset": "validity_gate_only"
+    },
+    "curve": "100/(1+e/tau)",
+    "rounding": "ceil(N*fraction); stable ties",
+    "selection": "Once per complete trajectory, after error averaging and score mapping",
+    "case_aggregation": "Equal mean of 12 cases; do not select worst cases again"
+  },
+  "corpus_version": "c2-core12-v1",
+  "common_operations": {
+    "inspect_task": "`python3 /public/c2_tools.py inspect` prints contract.json; the public demonstration index is in /public",
+    "run_demo": "No public runner command exists in this session: run your own program on the public demo inputs under /public",
+    "check_submission": {
+      "levels": [
+        "package",
+        "interface"
+      ],
+      "result": "`python3 /public/c2_tools.py package-check /work/submission`: checked/not_checked; no submission implied"
+    },
+    "check_output": "`python3 /public/c2_tools.py output-check PATH [--input PUBLIC_REQUEST]` validates your own output; reference accuracy is not implied",
+    "get_time": "`caesrbench-time` shows the fixed deadline and the time remaining",
+    "submit": "`caesrbench-submit` hands in the current content of /work/submission; the session continues, the last accepted submission is evaluated, and `caesrbench-finish` ends the session early",
+    "finish": "`caesrbench-finish` ends the session before the deadline; it works only after a submission has been accepted"
+  },
+  "common_time_policy": {
+    "formal_seconds": 3600,
+    "diagnostic_seconds": 900,
+    "elapsed_reminder_seconds": 1200,
+    "remaining_warning_seconds": 600,
+    "retries_reset_deadline": false,
+    "development_total_budget": "deadline_only",
+    "cumulative_token_limit": null,
+    "model_request_limit": null,
+    "public_test_count_limit": null,
+    "per_response_tokens": "Model adapter capability, not a task budget",
+    "tool_duration": "Requested duration bounded by remaining development time",
+    "finalization_notice_is_restriction": false,
+    "included": [
+      "reasoning",
+      "tools",
+      "compilation",
+      "public runs",
+      "submission finalization"
+    ],
+    "extra_five_minute_warning": false
+  },
+  "common_metric": {
+    "report_fractions": [
+      0.1,
+      0.25,
+      0.5,
+      1.0
+    ],
+    "score_units": "percent",
+    "primary_metric": "scores.tail_25.avg",
+    "columns": [
+      "ordinary",
+      "challenging",
+      "avg"
+    ],
+    "groups": {
+      "ordinary": 6,
+      "challenge": 6
+    },
+    "demo_count": 6,
+    "within_case": "Preserve native temporal errors, tau, weights and tail boundary",
+    "across_cases": "Equal fixed means within each group; avg=(ordinary+challenging)/2",
+    "incomplete": "No primary score for missing cases or infrastructure failure"
+  },
+  "feedback_policy": {
+    "private_reference_access": false,
+    "public_numeric_feedback": false,
+    "description": "Public validity and own-output diagnostics; no private accuracy feedback."
+  },
+  "qualification_stages": [
+    "technical_admission",
+    "agent_smoke",
+    "formal_launch_admission",
+    "formal_eval"
+  ],
+  "interface_version": "c2-interface-v2",
+  "publication_version": "harbor-c2-public-v1",
+  "harbor_stages": {
+    "development": {
+      "stage_id": "development",
+      "kind": "development",
+      "role": "untrusted_agent",
+      "active_seconds": 3600,
+      "resources": {
+        "cpu_limit": 16,
+        "cpu_request": 16,
+        "gpu_count": 1,
+        "gpu_types": [
+          "H100 80GB"
+        ],
+        "memory_limit_mib": 32768,
+        "memory_request_mib": 32768,
+        "runtime_mib": 24576,
+        "workspace_mib": 65536
+      },
+      "resource_group": "development",
+      "budget_scope": "development",
+      "concurrency": 1,
+      "depends_on": [
+        "prepare"
+      ]
+    },
+    "execution": {
+      "stage_id": "execution",
+      "kind": "simulator",
+      "role": "untrusted_program",
+      "active_seconds": 1200,
+      "resources": {
+        "cpu_limit": 16,
+        "cpu_request": 16,
+        "gpu_count": 1,
+        "gpu_types": [
+          "H100 80GB"
+        ],
+        "memory_limit_mib": 32768,
+        "memory_request_mib": 32768,
+        "runtime_mib": 24576,
+        "workspace_mib": 65536
+      },
+      "resource_group": "execution",
+      "budget_scope": "execution",
+      "concurrency": 2,
+      "depends_on": [
+        "development"
+      ]
+    },
+    "judge": {
+      "stage_id": "judge",
+      "kind": "judge",
+      "role": "trusted_scorer",
+      "active_seconds": 600,
+      "resources": {
+        "cpu_limit": 16,
+        "cpu_request": 16,
+        "gpu_count": 1,
+        "gpu_types": [
+          "H100 80GB"
+        ],
+        "memory_limit_mib": 32768,
+        "memory_request_mib": 32768,
+        "runtime_mib": 24576,
+        "workspace_mib": 65536
+      },
+      "resource_group": "judge",
+      "budget_scope": "judge",
+      "concurrency": 2,
+      "depends_on": [
+        "execution"
+      ],
+      "algorithm_device": "CPU",
+      "requires_previous_resource_release": true
+    }
+  },
+  "harbor_runtime_qualified": false
+}

@@ -1,0 +1,337 @@
+{
+  "upstream_commit": "083c6a8acb0c25aa1a35e34517e628cd3b52ae77",
+  "package": "submitted_models/ctu_cras_norlab_absolem_sensor_config_1",
+  "source_files": {
+    "LICENSE": "9591247ed645849fb550816c06e7d3fc036c0633b7c5c1347c1aa70a8ef67580",
+    "config/common.yaml": "5037827f4f7369f879934c7a5c2c23323ab9ae42c69f719dfa27ffd3ce512793",
+    "config/sdf.yaml": "37f36c9c6d0e7c68fbf9c4165a91dd0145aa41e1494664589b30d232e155f9d6",
+    "config/urdf.yaml": "e29b9b37f68a5244bbfdf0c77a27896a79b4ab80985f5698f07c195ed2f5fd40",
+    "launch/common.rb": "ddcb50161e872bc39e63a30f0ac53b2cfbf2464b2f7887444286158b0722aabb",
+    "meshes/antenna.dae": "efdf7723880a6b93ffcddeaba2940891e7dd5da8b2685fac6d4aba4d0b649832",
+    "meshes/battery.dae": "d5eb09f044696e7c473e11725f0048a2033316759ae896bdfe9c23fc523f8801",
+    "meshes/body.dae": "afbfc03729bc81d5ba2b7b68df94ca27a9e8582d904037804d47a6c92a992a31",
+    "meshes/bogie.dae": "95be4e9026126d09b7863ea747236445b86f6b7b1525bc4935196eddcc265c0e",
+    "meshes/d435_holder_combined.stl": "6c3ce9195e31445d04c66c0cd1ef66eef3bb82c2ef0566dcb2fa927165047489",
+    "meshes/flipper.dae": "cbfdfe2617b71d91b52ad2d978d8b0ee11af36e0ca91bb567feea36fb36bceb9",
+    "meshes/laser.dae": "701b670eccfb1a2aa0982e9361c02cbae9168c668d033f55139a8297015e95dc",
+    "meshes/omnicam.dae": "a4bd232bbd82ea563994f9ae286fb368c927104c8427416f1d6fa18baafee260",
+    "meshes/realsense_d435.dae": "90f4a43aeeebf628cb7c410c7dec833024d317aff862fcc0e4966a0e952a699a",
+    "meshes/top_box.dae": "9d971e36862654d6852f8ebb82146abea9c1b046840d7547273d684a176c61a1",
+    "model.config": "98a3b1691729d1bcd8530bdeaf88305054595945ad2260839c33e48d81a509ef",
+    "model.sdf": "f745745fd7477c7ee9397257f9cd25e4c52212656fad6b5772d161bcab03be67",
+    "package.xml": "6a09f569b9fa6b9a78279ab54adb6c4ad975e91a2ad1e7af5c50f086dfda709b",
+    "specifications.md": "7ff85d3d405058e5ef31dffc81d74ade74be7301bd29e01474693bdfaf5ea22e",
+    "src/flipper_control_plugin.cpp": "ac9b5970a3bdf7cf989a468d4fae31b182acbe6ed492f70f1faea4ab8b0a4eda",
+    "textures/antenna_color.png": "cb2ef8c16ce612b21c1dcf38bbce4b74b4f63f5b1ea339be0858489575cc09b6",
+    "textures/body_color.png": "1ce67d70ca124f82bf3da7ac8c43902877e8055bf2bcdd8ec244778f38dab7ce",
+    "textures/bogie_color.png": "c9f5279b1c8acf9066ea2f1eb7d563431761818c9562f4754365dfc31e077fd7",
+    "textures/flipper_color.png": "a3e38096044ce0d2455f3c53c371db2ec176dbc683e08554096587d12efc75d6",
+    "textures/laser_color.png": "690a234241eba32672ceef69263eaab95033e0da03677c84e0807816b73ae97c",
+    "textures/omnicam_color.png": "90ad6a5bd5d61d51070b170f4945d0b635242c1fa0ceb2b27f7a23d872434284",
+    "textures/top_box_color.png": "75d43eb8e139261dccfceca41f1fb1cab064f8644109c69d35e10c7ddafa6919",
+    "urdf/nifti_robot.xacro": "facd9a42f7dccb774adaaad36bb98e70ea898b9195d7440bf0201261c868e925"
+  },
+  "meshes": [
+    {
+      "source": "meshes/antenna.dae",
+      "converted": "meshes/antenna.obj",
+      "vertices": 606,
+      "faces": 278,
+      "sha256": "22442db92502789914af6c1ce763ade4b63f88f92f5ba7eebef7339ee0571fba",
+      "bounds_mesh_coordinates": [
+        [
+          -0.03862109176970607,
+          -0.007398788983392018,
+          -0.007148929972916136
+        ],
+        [
+          -2.2367891986633127e-05,
+          0.006783311691934747,
+          0.3740002033037947
+        ]
+      ],
+      "sdf_scales": [
+        "1 1 1"
+      ]
+    },
+    {
+      "source": "meshes/battery.dae",
+      "converted": "meshes/battery.obj",
+      "vertices": 36,
+      "faces": 12,
+      "sha256": "005f30a0dd3ed45c52f44e9728e03325847614b9761a3b913f1e263768619dd1",
+      "bounds_mesh_coordinates": [
+        [
+          -0.07250001888438629,
+          -0.06749995902788451,
+          -5.395201090898326e-14
+        ],
+        [
+          0.07250001888438629,
+          0.0674999671856188,
+          0.08199995853613194
+        ]
+      ],
+      "sdf_scales": [
+        "1 1 1"
+      ]
+    },
+    {
+      "source": "meshes/body.dae",
+      "converted": "meshes/body.obj",
+      "vertices": 881,
+      "faces": 492,
+      "sha256": "ef7f7a29cbdb58c53742bb52b59276156f8b688ba96269e726c99af6d13026a8",
+      "bounds_mesh_coordinates": [
+        [
+          -0.4144554335039352,
+          -0.16460276368108087,
+          -0.025117116615473684
+        ],
+        [
+          0.18533580897387658,
+          0.16267525174186123,
+          0.1893830628900183
+        ]
+      ],
+      "sdf_scales": [
+        "1 1 1"
+      ]
+    },
+    {
+      "source": "meshes/bogie.dae",
+      "converted": "meshes/bogie.obj",
+      "vertices": 3495,
+      "faces": 1165,
+      "sha256": "413f3807c839d55ae199614efa8e662829cd6dbdb71f8f42820d0f7a30b05e3c",
+      "bounds_mesh_coordinates": [
+        [
+          -0.05042496297900323,
+          -0.0004695147166966507,
+          -0.3373806108676547
+        ],
+        [
+          0.04657561484546768,
+          0.18046559072951496,
+          0.33669840010038143
+        ]
+      ],
+      "sdf_scales": [
+        "1 1 1"
+      ]
+    },
+    {
+      "source": "meshes/d435_holder_combined.stl",
+      "converted": "meshes/d435_holder_combined.obj",
+      "vertices": 522,
+      "faces": 1060,
+      "sha256": "3d3b44a5acd13e4460b2d52fb9efd1226b305eb5d143e20c89628e8e142c4007",
+      "bounds_mesh_coordinates": [
+        [
+          0.0,
+          -30.411832809448242,
+          0.0
+        ],
+        [
+          89.50302124023438,
+          29.999614715576172,
+          61.221553802490234
+        ]
+      ],
+      "sdf_scales": [
+        "0.001 0.001 0.001"
+      ]
+    },
+    {
+      "source": "meshes/flipper.dae",
+      "converted": "meshes/flipper.obj",
+      "vertices": 4161,
+      "faces": 1387,
+      "sha256": "4d0a96b2a6ab82814d329d3aaf4fb86e0a3f232baa70b8f2b095dec28c7b282a",
+      "bounds_mesh_coordinates": [
+        [
+          -0.027023486769687244,
+          -0.08759040003844643,
+          -0.08886568769600256
+        ],
+        [
+          0.02431432194407923,
+          0.34984543152715375,
+          0.09052419716728988
+        ]
+      ],
+      "sdf_scales": [
+        "1 1 1"
+      ]
+    },
+    {
+      "source": "meshes/laser.dae",
+      "converted": "meshes/laser.obj",
+      "vertices": 2580,
+      "faces": 860,
+      "sha256": "8fad8ff5a107d70396eab48c1b03f060f6e6f4c7c6d62061df4a196647ff7a1b",
+      "bounds_mesh_coordinates": [
+        [
+          -0.05795807267546138,
+          -0.12170867890360171,
+          -0.05364622110006678
+        ],
+        [
+          0.0579511320789905,
+          0.046551049923156285,
+          0.06283963087585676
+        ]
+      ],
+      "sdf_scales": [
+        "1 1 1"
+      ]
+    },
+    {
+      "source": "meshes/omnicam.dae",
+      "converted": "meshes/omnicam.obj",
+      "vertices": 200,
+      "faces": 72,
+      "sha256": "ecdbbfab6a9098baf1616f9928641090f9b4ad48a7dd06baf31ae9cafab93846",
+      "bounds_mesh_coordinates": [
+        [
+          -0.06900092409716674,
+          -0.0667541579489482,
+          -0.06650359272396278
+        ],
+        [
+          0.05350686775843494,
+          0.06250882084003438,
+          0.07349467597186532
+        ]
+      ],
+      "sdf_scales": [
+        "1 1 1"
+      ]
+    },
+    {
+      "source": "meshes/realsense_d435.dae",
+      "converted": "meshes/realsense_d435.obj",
+      "vertices": 64951,
+      "faces": 26745,
+      "sha256": "4fee5cf22fac77f3bf6bb1dbf370ba48163b333aa1d1cb58d87134f353c04eb7",
+      "bounds_mesh_coordinates": [
+        [
+          -0.06253565327959842,
+          -0.012500074923138982,
+          -0.022503279864468317
+        ],
+        [
+          0.027325904180734994,
+          0.0125129457377966,
+          0.0025576844544997757
+        ]
+      ],
+      "sdf_scales": [
+        "1 1 1"
+      ]
+    },
+    {
+      "source": "meshes/top_box.dae",
+      "converted": "meshes/top_box.obj",
+      "vertices": 374,
+      "faces": 139,
+      "sha256": "f1a61aa88c6bd8e7863be39d598ee276cb048f01c481c6217da756dd4ff2cf68",
+      "bounds_mesh_coordinates": [
+        [
+          -0.12899851076577207,
+          -0.06632734415338445,
+          -1.2005230850446035e-08
+        ],
+        [
+          0.07100152162190287,
+          0.06680667689793338,
+          0.09757278749095788
+        ]
+      ],
+      "sdf_scales": [
+        "1 1 1"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "name": "base_link",
+      "mass_kg": 22.4783,
+      "inertia_eigenvalues": [
+        0.144222053175374,
+        0.3666136014379412,
+        0.4225573453866847
+      ]
+    },
+    {
+      "name": "laser",
+      "mass_kg": 1.1,
+      "inertia_eigenvalues": [
+        0.0017655021808380166,
+        0.003119154606940875,
+        0.0031392432122211095
+      ]
+    },
+    {
+      "name": "left_track",
+      "mass_kg": 6.06,
+      "inertia_eigenvalues": [
+        0.002731,
+        0.031390806566995985,
+        0.03255419343300402
+      ]
+    },
+    {
+      "name": "front_left_flipper",
+      "mass_kg": 0.75,
+      "inertia_eigenvalues": [
+        0.0013990168619372456,
+        0.01129108303393592,
+        0.012277000104126834
+      ]
+    },
+    {
+      "name": "rear_left_flipper",
+      "mass_kg": 0.75,
+      "inertia_eigenvalues": [
+        0.0013990168619372456,
+        0.01129108303393592,
+        0.012277000104126834
+      ]
+    },
+    {
+      "name": "right_track",
+      "mass_kg": 6.06,
+      "inertia_eigenvalues": [
+        0.002731,
+        0.031390806566995985,
+        0.03255419343300402
+      ]
+    },
+    {
+      "name": "front_right_flipper",
+      "mass_kg": 0.75,
+      "inertia_eigenvalues": [
+        0.0013990168619372456,
+        0.01129108303393592,
+        0.012277000104126834
+      ]
+    },
+    {
+      "name": "rear_right_flipper",
+      "mass_kg": 0.75,
+      "inertia_eigenvalues": [
+        0.0013990168619372456,
+        0.01129108303393592,
+        0.012277000104126834
+      ]
+    }
+  ],
+  "total_mass_kg": 38.6983,
+  "converter": {
+    "trimesh": "5.1.0",
+    "scale": 1.0,
+    "scale_note": "OBJ preserves source mesh coordinates; SDF per-visual scale is applied by the MJCF mesh asset. D435 holder uses 0.001, not 1."
+  },
+  "license_note": "Package declares BSD; repository LICENSE is Apache-2.0; retain both declarations. Specifications state no additional restrictions."
+}

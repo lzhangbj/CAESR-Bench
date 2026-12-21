@@ -1,0 +1,45 @@
+{
+ "name": "d10-count-hidden-v1",
+ "note": "A D10 task does not tell the agent how many quantities changed. A contract with \"record_count\": null accepts 1..len(fields) distinct records; the trusted truth still holds exactly three fields; score = 100 * sum(truth field credits) / max(3, records submitted). A contract with an integer record_count and three submitted records scores exactly as before.",
+ "files": [
+  {
+   "file": "caesrbench/tasks/c4_common/field_contract/__init__.py",
+   "copies": [
+    "controller/caesrbench/tasks/c4_common/field_contract/__init__.py",
+    "src/caesrbench/tasks/c4_common/field_contract/__init__.py",
+    "<public python root>/caesrbench/tasks/c4_common/field_contract/__init__.py"
+   ],
+   "frozen_sha256": "cf497cbd19ac703ce5df2275917137a967ea82fc02506fce83a0dea3e8373ec2",
+   "patched_sha256": "8db9c94fd4049d720b0dd59061feca12a7fe1daea3d8ffcc230e97a22b057f10",
+   "edits": [
+    {
+     "old": "            if type(data['record_count']) is not int or data['record_count'] != 3:\n                raise ValueError('Exactly three canonical fields required')\n",
+     "new": "            if data['record_count'] is not None and (type(data['record_count']) is not int or data['record_count'] < 1):\n                raise ValueError('Invalid record count')\n"
+    },
+    {
+     "old": "    if not isinstance(records,list) or len(records)!=contract.data['record_count']:\n        add('WRONG_COUNT','Exactly three field records required')\n",
+     "new": "    count=contract.data['record_count']\n    if not isinstance(records,list) or not (1<=len(records)<=len(contract.fields) if count is None else len(records)==count):\n        add('WRONG_COUNT','At least one field record and at most one per contract field required' if count is None else 'Wrong number of field records')\n"
+    }
+   ]
+  },
+  {
+   "file": "caesrbench/tasks/c4_common/field_evaluation/__init__.py",
+   "copies": [
+    "controller/caesrbench/tasks/c4_common/field_evaluation/__init__.py",
+    "src/caesrbench/tasks/c4_common/field_evaluation/__init__.py"
+   ],
+   "frozen_sha256": "266ab461c87ef5e0bf597866511f6b3586f447ce03d10ed8550d195c5097189e",
+   "patched_sha256": "16d09c48478f7739160df8c136c1d91e18326fe1ddaf141d2ab8d47d7f30c524",
+   "edits": [
+    {
+     "old": "    if not t.valid:raise ContractError('Invalid trusted truth: '+'; '.join(t.messages()))\n",
+     "new": "    if not t.valid:raise ContractError('Invalid trusted truth: '+'; '.join(t.messages()))\n    if len(t.canonical_records)!=3:raise ContractError('Exactly three trusted truth fields required')\n"
+    },
+    {
+     "old": "    accuracy=math.fsum(x['credit'] for x in rows)/3\n",
+     "new": "    accuracy=math.fsum(x['credit'] for x in rows)/max(3,len(r.canonical_records))\n"
+    }
+   ]
+  }
+ ]
+}

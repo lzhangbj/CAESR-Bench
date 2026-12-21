@@ -1,0 +1,256 @@
+{
+  "schema_version": "c3-scene-public-v1",
+  "task_id": "D9.1",
+  "frames": {
+    "world_directions": {
+      "north": [
+        1,
+        0,
+        0
+      ],
+      "south": [
+        -1,
+        0,
+        0
+      ],
+      "east": [
+        0,
+        -1,
+        0
+      ],
+      "west": [
+        0,
+        1,
+        0
+      ],
+      "up": [
+        0,
+        0,
+        1
+      ]
+    },
+    "goal_rotation_world": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "goal_rotation_palm": [
+      [
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "target_reference_images": [
+      "target_left.png",
+      "target_right.png",
+      "target_south.png"
+    ],
+    "palm": "P: x outward palm normal (world up); z along extended fingers; y completes right-handed frame",
+    "object": "O at cuboid centroid; marked x/y/z faces define distinguishable axes",
+    "rotation": "R_PO maps object-frame vectors to palm frame; goal is full 3D rotation, not Euler components",
+    "palm_world_position_m": [
+      0.0,
+      0.0,
+      0.26
+    ],
+    "palm_world_rotation": [
+      [
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  "robot": {
+    "model": "Allegro V3 right, fixed palm",
+    "joint_order": [
+      "ffj0",
+      "ffj1",
+      "ffj2",
+      "ffj3",
+      "mfj0",
+      "mfj1",
+      "mfj2",
+      "mfj3",
+      "rfj0",
+      "rfj1",
+      "rfj2",
+      "rfj3",
+      "thj0",
+      "thj1",
+      "thj2",
+      "thj3"
+    ],
+    "kp_nm_per_rad": 3.0,
+    "kv_nms_per_rad": 0.08,
+    "force_limit_nm": 0.5,
+    "target_slew_rad_s": 1.0
+  },
+  "object": {
+    "shape": "Rounded cuboid, radius 0.003 m; base dimensions 0.05 x 0.04 x 0.03 m",
+    "density_rule": "Fixed 0.08 kg and 0.05 x 0.04 x 0.03 m in all cases",
+    "size_scale_range": [
+      1.0,
+      1.0
+    ],
+    "friction": [
+      0.7,
+      0.002,
+      0.0001
+    ],
+    "condim": 4,
+    "solref": [
+      0.008,
+      1.0
+    ],
+    "solimp": [
+      0.95,
+      0.99,
+      0.001
+    ],
+    "markings": "Bright red/green/blue are +x/+y/+z; darker variants are negative faces; arrows orient the faces"
+  },
+  "family": {
+    "development_cases": [
+      "dev_1",
+      "dev_2",
+      "dev_3"
+    ],
+    "held_out_case_count": 3,
+    "variation": "Initial upward face is +X (bright red), +Y (bright green), or -Z (dark blue). R_WO=Rz(theta)@B_face; B_+X=Ry(-90deg), B_+Y=Rx(90deg), B_-Z=Rx(180deg). theta in [-35,35] degrees for each face. All other scene parameters fixed; settling changes actual pose. Candidate cases, solution feasibility pending.",
+    "aggregate": "Arithmetic mean over all 3 development and 3 hidden cases"
+  },
+  "support": {
+    "palm_relative_center_bounds_m": [
+      [
+        -0.005,
+        0.18
+      ],
+      [
+        -0.17,
+        0.17
+      ],
+      [
+        -0.12,
+        0.19
+      ]
+    ],
+    "rule": "Hand/palm support allowed. Any object contact at distance <=0 with a non-hand body invalidates this branch (zero score), but simulation continues. Leaving the envelope or brief free flight interrupts support credit without permanent failure; rewind restores prior branch validity."
+  },
+  "tactile": {
+    "surfaces": [
+      "ff tip",
+      "mf tip",
+      "rf tip",
+      "th tip",
+      "palm"
+    ],
+    "measurement": "Local normal contact-force sums; includes self contact, no contact identity"
+  },
+  "terminal_conditions": [],
+  "subgoals": [
+    {
+      "name": "flip",
+      "weight": 1,
+      "fraction": false,
+      "description": "Legally supported; blue face normal within 10 degrees of world UP"
+    },
+    {
+      "name": "turn",
+      "weight": 1,
+      "fraction": false,
+      "description": "Object held in hand and full orientation error <=10 degrees at finish"
+    },
+    {
+      "name": "stable",
+      "weight": 1,
+      "fraction": false,
+      "description": "Held at target throughout the last 2 s, linear speed <=0.01 m/s and angular speed <=0.15 rad/s"
+    }
+  ],
+  "scoring": {
+    "id": "d91-flip-r400-20261101",
+    "formula": "20*(p1+p2+p3)+40*G*min(1,400/max(N,1)); G=p1*p2*p3",
+    "subgoals": [
+      {
+        "name": "flip",
+        "weight": 1,
+        "fraction": false,
+        "description": "Legally supported; blue face normal within 10 degrees of world UP"
+      },
+      {
+        "name": "turn",
+        "weight": 1,
+        "fraction": false,
+        "description": "Object held in hand and full orientation error <=10 degrees at finish"
+      },
+      {
+        "name": "stable",
+        "weight": 1,
+        "fraction": false,
+        "description": "Held at target throughout the last 2 s, linear speed <=0.01 m/s and angular speed <=0.15 rad/s"
+      }
+    ],
+    "reference_ticks": 400,
+    "exponent_k": 1.0,
+    "control_dt_s": 0.02,
+    "window_samples": 101,
+    "window_seconds": 2.0,
+    "completion_max": 60.0,
+    "success_bonus": 0.0,
+    "efficiency_max": 40.0,
+    "partial_max": 60.0,
+    "full_success_min": 60.0,
+    "subgoal_role": "p1/p2 at termination; p3 on every physical substep in the final 2 s",
+    "collision_penalty_max": 0,
+    "collision_terminates_execution": false,
+    "reference_status": "User-selected reference 400; new flip cases not yet solution-qualified",
+    "hold_seconds": 2.0,
+    "flip_normal_error_deg": 10.0,
+    "orientation_error_deg": 10.0,
+    "linear_speed_m_s": 0.01,
+    "angular_speed_rad_s": 0.15,
+    "initial_credit": false
+  },
+  "profile": "d91-inhand-policy",
+  "protocol": "d9-agent-simulator-v1",
+  "feedback_defaults": {
+    "task_success": true,
+    "task_progress": false,
+    "task_failure_details": false,
+    "allow_rewind": true
+  }
+}

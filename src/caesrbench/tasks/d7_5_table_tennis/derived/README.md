@@ -1,0 +1,1 @@
+Derived from MuJoCo Menagerie G1 head_link.STL, revision f3b6013629c7b94f8ee93fd977b161fa8350f9bc, BSD-3-Clause. Generated with Blender 4.5.3 LTS using scripts/d7_5_table_tennis/build_compact_head.py: clip original fixed pedestal below source Z=0.389 m and cap exposed boundaries. Both render and collision use this mesh. Original source assets remain unchanged.

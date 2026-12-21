@@ -1,0 +1,41 @@
+{
+  "version": "c4-instructions-v1",
+  "task_id": "D12.1",
+  "title": "D12.1 — Balance robot identification",
+  "source_prompt_sha256": "b924666b2ab0fb5667cfcabb46a51d22453a7fe383e878b7a280616c5aec7a94",
+  "supplied": "The complete executable original model, assets, fixed control laws, initial state, camera calibration and public field ticket are supplied. interface.json contains task-specific control bounds and observation definitions. During development the hidden cases cannot be observed or contacted; no endpoint for them exists. You do have the original world, your own locally edited hypotheses, and rehearsal sessions (`target-session`, see INTERFACE.md): a rehearsal starts a real target with the original parameters or with parameters you choose, and your program can be run against it end to end the way evaluation runs it.",
+  "boundaries": "The public fixed balance firmware, sensor/actuator laws, geometry and renderer are unchanged. The ticket defines the only three unknown parameters. Sensor models are ideal. Hidden gyro/encoder measurements and controller state are unavailable; target physical evidence is RGB.",
+  "interface_sections": [
+    {
+      "title": "Controls, observations and local rehearsal",
+      "text": "The target's fixed firmware uses its internal gyro/encoders. Target physics, sensor\nmeasurements, firmware state and actual motor torque are inaccessible to your code.\nThe client is a transport, not a simulator object. Use the single RGB camera to\nobserve target response; the complete original-world model remains available for\nyour own hypotheses. Sensor models are ideal; no artificial noise forces vision.\n\nEach action is `[forward_velocity_reference_m_s, common_torque_excitation_Nm]`,\nbounded by ±0.25 m/s and ±0.20 Nm. Firmware integrates the velocity reference,\nadds excitation before drive saturation and the fixed actuator lag, and applies\nthe same command to both motors. Each action advances exactly 0.04 s (40 steps at\n1 ms). Commands outside bounds are rejected, never silently clipped by the API.\nFirmware saturation remains a declared part of the physical model.\n\n`observe()` returns the current RGB. `step(action)` executes one action;\n`execute(actions)` accepts 1–20 actions and returns only the final executed state's\nRGB. Replies contain `ok`, `observation` (tick, time_s, applied_target, cameras),\nepisode and execution receipts. `cameras[\"ego\"][\"rgb\"]` is a 720×960×3 uint8 array\nafter client decoding. Applied target is your command echo, not measured motion.\nCamera calibration is in `data/d12_1_balance/binding.json`. No depth is returned.\n\n`reset()` is disabled for the isolated case, including rehearsal sessions.\nUse reset freely only in local original-world or editable-hypothesis experiments.\n`get_time()`/`time_left()` return remaining wall time and cumulative actions/resets.\nRewind and target snapshot restoration are unavailable and rejected server-side.\nPhysics pauses between calls. Fall/contact do not produce state flags or truncate\nactions. A 1200 s case deadline includes startup, simulation, rendering, computation,\ntransport, reset and output; queries and retries do not renew it. Use a serial\nclient. Retry exact request IDs/bytes; reuse with different bytes is rejected.\n\nFor local hypotheses, launch `python -m caesrbench.tasks.d12_1_balance.service\n--parameters /work/hypothesis.json --port 8765 --seconds 1200` and connect\n`client.Client(\"http://127.0.0.1:8765/rpc\")`. Local service is not an isolation\nboundary. Use a rehearsal session (target-session) for runtime compatibility checks on\nyour own cases. General local model inspection/rewind is permitted; target-like client mode\nenforces the hidden-test restrictions. Local and hidden rendering are identical.\nTo run the submitted entry point end to end locally, use\n`python -m caesrbench.tasks.d12_1_balance.local_test --submission /work/submission\n--public /public --parameters /work/hypothesis.json --seconds 1200`.\nThis helper includes a deadline and process-group cleanup, but is a development\ntool, not a sandbox or a private evaluation service."
+    },
+    {
+      "title": "Action accounting",
+      "text": "Each completed target control tick costs one action, including completed ticks recovered after a failed operation. Hidden reset is disabled; rejected requests do not change state or accounting. A batch charges individual executed actions. Rejected malformed commands and exact retries do not create extra executions. Observation/time queries and local computation cost no target actions, but consume wall time."
+    },
+    {
+      "title": "Immediate responses and compute limits",
+      "text": "Responses are published as soon as simulation, rendering, encoding and packet writing complete. No artificial minimum response delay is added. Transport and all computation consume the existing wall-clock deadline. Infrastructure failures are reported separately; retries do not renew the deadline. The current whole-request compute ceilings are specified in the request-limit section above. The rehearsal target uses this same immediate-response policy; rehearsal start-up, retries and execution remain inside the development deadline."
+    }
+  ],
+  "evidence_sources": [
+    "interface.json"
+  ],
+  "samples": 8,
+  "case_protocol": "d12-five-all-changed-v2",
+  "rehearsal_interface_revision": 2,
+  "response_release": "immediate-v1",
+  "response_compute_policy": "request-60s-v1",
+  "interaction_policy": "c4-hidden-no-reset-v1",
+  "optimization_guidance": "c4-optimization-v2",
+  "development_seconds": 3600,
+  "scoring_disclosure": "c4-private-scoring-v1",
+  "score_binding": {
+    "version": "c4-score-binding-v1",
+    "policy_id": "c4-score-20261108-a"
+  },
+  "module": "d12_1_balance",
+  "contract_sha256": "5bade452bd6050b959af35301c89ab2394113b4d6696ea6906feccea6f618580",
+  "submission_path": "/work/submission"
+}

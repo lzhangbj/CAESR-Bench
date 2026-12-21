@@ -1,0 +1,24 @@
+{
+  "accuracy_weight": 0.6,
+  "efficiency_weight": 0.4,
+  "measure": "cost",
+  "schema": "caesrbench-agentpod/c4-d12-efficiency/2",
+  "tasks": {
+    "D12.1": {
+      "reference": 50
+    },
+    "D12.2": {
+      "reference": 40
+    },
+    "D12.3": {
+      "reference": 75
+    },
+    "D12.4": {
+      "reference": 80
+    },
+    "D12.5": {
+      "reference": 50
+    }
+  },
+  "version": "d12-efficiency-ref-v1"
+}

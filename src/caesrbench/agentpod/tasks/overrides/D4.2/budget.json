@@ -1,0 +1,158 @@
+{
+  "stages": {
+    "development": {
+      "flexible_resources": true,
+      "cpu": 16,
+      "ram_gib": 32,
+      "gpu": 1,
+      "storage_gib": 55,
+      "seconds": "given by the instruction"
+    },
+    "simulation": {
+      "flexible_resources": true,
+      "cpu": 16,
+      "ram_gib": 32,
+      "gpu": 1,
+      "storage_gib": 55,
+      "seconds": 1800
+    },
+    "scoring": {
+      "flexible_resources": true,
+      "cpu": 16,
+      "ram_gib": 32,
+      "gpu": 0,
+      "storage_gib": 55,
+      "seconds": 600
+    }
+  },
+  "submission_bytes": 5368709120,
+  "network": false,
+  "pilot_backend": "claude-local",
+  "pilot_model": "claude-opus-5-5",
+  "finalization_reserve_seconds": 600,
+  "submission_storage_gib": 5,
+  "scratch_and_output_limits": "Separate runtime limits; not package file/extension limits",
+  "publication_version": "harbor-c2-public-v1",
+  "task_id": "D4.2",
+  "target_profile_sha256": "a7731fab6e3bf8196f455fddaedf6b58006436c36ecf30a590fa4fe0a5aba30e",
+  "development_seconds": 3600,
+  "submission_deadline_utc": null,
+  "harbor_stages": {
+    "development": {
+      "stage_id": "development",
+      "kind": "development",
+      "role": "untrusted_agent",
+      "active_seconds": 3600,
+      "resources": {
+        "cpu_limit": 16,
+        "cpu_request": 16,
+        "gpu_count": 1,
+        "gpu_types": [
+          "H100 80GB"
+        ],
+        "memory_limit_mib": 32768,
+        "memory_request_mib": 32768,
+        "runtime_mib": 24576,
+        "workspace_mib": 65536
+      },
+      "resource_group": "development",
+      "budget_scope": "development",
+      "concurrency": 1,
+      "depends_on": [
+        "prepare"
+      ]
+    },
+    "execution": {
+      "stage_id": "execution",
+      "kind": "simulator",
+      "role": "untrusted_program",
+      "active_seconds": 1200,
+      "resources": {
+        "cpu_limit": 16,
+        "cpu_request": 16,
+        "gpu_count": 1,
+        "gpu_types": [
+          "H100 80GB"
+        ],
+        "memory_limit_mib": 32768,
+        "memory_request_mib": 32768,
+        "runtime_mib": 24576,
+        "workspace_mib": 65536
+      },
+      "resource_group": "execution",
+      "budget_scope": "execution",
+      "concurrency": 2,
+      "depends_on": [
+        "development"
+      ]
+    },
+    "judge": {
+      "stage_id": "judge",
+      "kind": "judge",
+      "role": "trusted_scorer",
+      "active_seconds": 600,
+      "resources": {
+        "cpu_limit": 16,
+        "cpu_request": 16,
+        "gpu_count": 1,
+        "gpu_types": [
+          "H100 80GB"
+        ],
+        "memory_limit_mib": 32768,
+        "memory_request_mib": 32768,
+        "runtime_mib": 24576,
+        "workspace_mib": 65536
+      },
+      "resource_group": "judge",
+      "budget_scope": "judge",
+      "concurrency": 2,
+      "depends_on": [
+        "execution"
+      ],
+      "algorithm_device": "CPU",
+      "requires_previous_resource_release": true
+    }
+  },
+  "harbor_runtime_qualified": false,
+  "official_run": false,
+  "agent_time_policy": "single-10m-notice-v1",
+  "reminder_interval_seconds": null,
+  "finalization_warning_seconds": 600,
+  "retries_reset_deadline": false,
+  "extra_five_minute_warning": false,
+  "evaluation_seconds_per_case": 1200,
+  "scoring_seconds_per_case": 600,
+  "agent_dev": {
+    "cpu": 16,
+    "ram_gib": 32.0,
+    "gpu": 1,
+    "storage_gib": 64.0,
+    "runtime_gib": 24.0,
+    "budget_scope": "development",
+    "shared_scope_limit_seconds": null,
+    "inner_limits": {},
+    "active_seconds": 3600
+  },
+  "simulation": {
+    "cpu": 16,
+    "ram_gib": 32.0,
+    "gpu": 1,
+    "storage_gib": 64.0,
+    "runtime_gib": 24.0,
+    "budget_scope": "execution",
+    "shared_scope_limit_seconds": null,
+    "inner_limits": {},
+    "seconds_per_case": 1200
+  },
+  "scoring": {
+    "cpu": 16,
+    "ram_gib": 32.0,
+    "gpu": 1,
+    "storage_gib": 64.0,
+    "runtime_gib": 24.0,
+    "budget_scope": "judge",
+    "shared_scope_limit_seconds": null,
+    "inner_limits": {},
+    "seconds_per_case": 600
+  }
+}

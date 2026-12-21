@@ -1,0 +1,2804 @@
+{
+  "schema": "d54.components.v1",
+  "nq": 32,
+  "nv": 30,
+  "nu": 12,
+  "bodies": [
+    {
+      "id": 0,
+      "name": "world",
+      "parent": 0,
+      "local_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass_kg": 0.0,
+      "inertial_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "inertial_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "principal_inertia": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": 1,
+      "name": "base",
+      "parent": 0,
+      "local_position": [
+        0.0,
+        0.0,
+        0.445
+      ],
+      "local_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass_kg": 6.921,
+      "inertial_position": [
+        0.021112,
+        0.0,
+        -0.005366
+      ],
+      "inertial_quaternion_wxyz": [
+        -0.0005434710187189727,
+        0.7134350245731056,
+        -0.0017376900598518993,
+        0.7007190241351237
+      ],
+      "principal_inertia": [
+        0.107027,
+        0.0980771,
+        0.0244531
+      ]
+    },
+    {
+      "id": 2,
+      "name": "FL_hip",
+      "parent": 1,
+      "local_position": [
+        0.1934,
+        0.0465,
+        0.0
+      ],
+      "local_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass_kg": 0.678,
+      "inertial_position": [
+        -0.0054,
+        0.00194,
+        -0.000105
+      ],
+      "inertial_quaternion_wxyz": [
+        0.49701389368029036,
+        0.49924489320304166,
+        0.5054618918731201,
+        0.4982368934186699
+      ],
+      "principal_inertia": [
+        0.00088403,
+        0.000596003,
+        0.000479967
+      ]
+    },
+    {
+      "id": 3,
+      "name": "FL_thigh",
+      "parent": 2,
+      "local_position": [
+        0.0,
+        0.0955,
+        0.0
+      ],
+      "local_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass_kg": 1.152,
+      "inertial_position": [
+        -0.00374,
+        -0.0223,
+        -0.0327
+      ],
+      "inertial_quaternion_wxyz": [
+        0.8295328692886538,
+        0.08476348664362818,
+        -0.02006319683859728,
+        0.551622913079546
+      ],
+      "principal_inertia": [
+        0.00594973,
+        0.00584149,
+        0.000878787
+      ]
+    },
+    {
+      "id": 4,
+      "name": "FL_calf",
+      "parent": 3,
+      "local_position": [
+        0.0,
+        0.0,
+        -0.213
+      ],
+      "local_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass_kg": 0.241352,
+      "inertial_position": [
+        0.00629595,
+        -0.000622121,
+        -0.141417
+      ],
+      "inertial_quaternion_wxyz": [
+        0.7106717050254876,
+        0.0015409893603902027,
+        -0.004500868131849948,
+        0.7035077079990076
+      ],
+      "principal_inertia": [
+        0.0014901,
+        0.00146356,
+        5.31397e-05
+      ]
+    },
+    {
+      "id": 5,
+      "name": "FR_hip",
+      "parent": 1,
+      "local_position": [
+        0.1934,
+        -0.0465,
+        0.0
+      ],
+      "local_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass_kg": 0.678,
+      "inertial_position": [
+        -0.0054,
+        -0.00194,
+        -0.000105
+      ],
+      "inertial_quaternion_wxyz": [
+        0.4982368934186699,
+        0.5054618918731201,
+        0.49924489320304166,
+        0.49701389368029036
+      ],
+      "principal_inertia": [
+        0.00088403,
+        0.000596003,
+        0.000479967
+      ]
+    },
+    {
+      "id": 6,
+      "name": "FR_thigh",
+      "parent": 5,
+      "local_position": [
+        0.0,
+        -0.0955,
+        0.0
+      ],
+      "local_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass_kg": 1.152,
+      "inertial_position": [
+        -0.00374,
+        0.0223,
+        -0.0327
+      ],
+      "inertial_quaternion_wxyz": [
+        0.551622913079546,
+        -0.02006319683859728,
+        0.08476348664362818,
+        0.8295328692886538
+      ],
+      "principal_inertia": [
+        0.00594973,
+        0.00584149,
+        0.000878787
+      ]
+    },
+    {
+      "id": 7,
+      "name": "FR_calf",
+      "parent": 6,
+      "local_position": [
+        0.0,
+        0.0,
+        -0.213
+      ],
+      "local_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass_kg": 0.241352,
+      "inertial_position": [
+        0.00629595,
+        0.000622121,
+        -0.141417
+      ],
+      "inertial_quaternion_wxyz": [
+        0.7035077079990076,
+        -0.004500868131849948,
+        0.0015409893603902027,
+        0.7106717050254876
+      ],
+      "principal_inertia": [
+        0.0014901,
+        0.00146356,
+        5.31397e-05
+      ]
+    },
+    {
+      "id": 8,
+      "name": "RL_hip",
+      "parent": 1,
+      "local_position": [
+        -0.1934,
+        0.0465,
+        0.0
+      ],
+      "local_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass_kg": 0.678,
+      "inertial_position": [
+        0.0054,
+        0.00194,
+        -0.000105
+      ],
+      "inertial_quaternion_wxyz": [
+        0.5054618918731201,
+        0.4982368934186699,
+        0.49701389368029036,
+        0.49924489320304166
+      ],
+      "principal_inertia": [
+        0.00088403,
+        0.000596003,
+        0.000479967
+      ]
+    },
+    {
+      "id": 9,
+      "name": "RL_thigh",
+      "parent": 8,
+      "local_position": [
+        0.0,
+        0.0955,
+        0.0
+      ],
+      "local_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass_kg": 1.152,
+      "inertial_position": [
+        -0.00374,
+        -0.0223,
+        -0.0327
+      ],
+      "inertial_quaternion_wxyz": [
+        0.8295328692886538,
+        0.08476348664362818,
+        -0.02006319683859728,
+        0.551622913079546
+      ],
+      "principal_inertia": [
+        0.00594973,
+        0.00584149,
+        0.000878787
+      ]
+    },
+    {
+      "id": 10,
+      "name": "RL_calf",
+      "parent": 9,
+      "local_position": [
+        0.0,
+        0.0,
+        -0.213
+      ],
+      "local_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass_kg": 0.241352,
+      "inertial_position": [
+        0.00629595,
+        -0.000622121,
+        -0.141417
+      ],
+      "inertial_quaternion_wxyz": [
+        0.7106717050254876,
+        0.0015409893603902027,
+        -0.004500868131849948,
+        0.7035077079990076
+      ],
+      "principal_inertia": [
+        0.0014901,
+        0.00146356,
+        5.31397e-05
+      ]
+    },
+    {
+      "id": 11,
+      "name": "RR_hip",
+      "parent": 1,
+      "local_position": [
+        -0.1934,
+        -0.0465,
+        0.0
+      ],
+      "local_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass_kg": 0.678,
+      "inertial_position": [
+        0.0054,
+        -0.00194,
+        -0.000105
+      ],
+      "inertial_quaternion_wxyz": [
+        0.49924489320304166,
+        0.49701389368029036,
+        0.4982368934186699,
+        0.5054618918731201
+      ],
+      "principal_inertia": [
+        0.00088403,
+        0.000596003,
+        0.000479967
+      ]
+    },
+    {
+      "id": 12,
+      "name": "RR_thigh",
+      "parent": 11,
+      "local_position": [
+        0.0,
+        -0.0955,
+        0.0
+      ],
+      "local_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass_kg": 1.152,
+      "inertial_position": [
+        -0.00374,
+        0.0223,
+        -0.0327
+      ],
+      "inertial_quaternion_wxyz": [
+        0.551622913079546,
+        -0.02006319683859728,
+        0.08476348664362818,
+        0.8295328692886538
+      ],
+      "principal_inertia": [
+        0.00594973,
+        0.00584149,
+        0.000878787
+      ]
+    },
+    {
+      "id": 13,
+      "name": "RR_calf",
+      "parent": 12,
+      "local_position": [
+        0.0,
+        0.0,
+        -0.213
+      ],
+      "local_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass_kg": 0.241352,
+      "inertial_position": [
+        0.00629595,
+        0.000622121,
+        -0.141417
+      ],
+      "inertial_quaternion_wxyz": [
+        0.7035077079990076,
+        -0.004500868131849948,
+        0.0015409893603902027,
+        0.7106717050254876
+      ],
+      "principal_inertia": [
+        0.0014901,
+        0.00146356,
+        5.31397e-05
+      ]
+    },
+    {
+      "id": 14,
+      "name": "tow_mount",
+      "parent": 1,
+      "local_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass_kg": 0.03,
+      "inertial_position": [
+        -0.325,
+        0.0,
+        0.09
+      ],
+      "inertial_quaternion_wxyz": [
+        0.9930134057714675,
+        0.0,
+        0.11800159303225896,
+        0.0
+      ],
+      "principal_inertia": [
+        2.88e-06,
+        0.00017044,
+        0.00017044
+      ]
+    },
+    {
+      "id": 15,
+      "name": "cart",
+      "parent": 0,
+      "local_position": [
+        -1.65,
+        0.0,
+        0.16
+      ],
+      "local_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass_kg": 4.0,
+      "inertial_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "inertial_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "principal_inertia": [
+        0.03016666666666667,
+        0.07456666666666667,
+        0.09666666666666668
+      ]
+    },
+    {
+      "id": 16,
+      "name": "wheel_0",
+      "parent": 15,
+      "local_position": [
+        -0.16,
+        -0.19,
+        -0.07
+      ],
+      "local_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass_kg": 0.12,
+      "inertial_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "inertial_quaternion_wxyz": [
+        0.7071067811865477,
+        0.7071067811865477,
+        0.0,
+        0.0
+      ],
+      "principal_inertia": [
+        0.00020654999999999995,
+        0.00020654999999999995,
+        0.00038879999999999996
+      ]
+    },
+    {
+      "id": 17,
+      "name": "wheel_1",
+      "parent": 15,
+      "local_position": [
+        -0.16,
+        0.19,
+        -0.07
+      ],
+      "local_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass_kg": 0.12,
+      "inertial_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "inertial_quaternion_wxyz": [
+        0.7071067811865477,
+        0.7071067811865477,
+        0.0,
+        0.0
+      ],
+      "principal_inertia": [
+        0.00020654999999999995,
+        0.00020654999999999995,
+        0.00038879999999999996
+      ]
+    },
+    {
+      "id": 18,
+      "name": "caster_2",
+      "parent": 15,
+      "local_position": [
+        0.16,
+        -0.19,
+        -0.07
+      ],
+      "local_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass_kg": 0.04,
+      "inertial_position": [
+        -0.0175,
+        0.0,
+        0.025
+      ],
+      "inertial_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "principal_inertia": [
+        1.0253333333333334e-05,
+        1.666666666666667e-05,
+        1.0253333333333334e-05
+      ]
+    },
+    {
+      "id": 19,
+      "name": "wheel_2",
+      "parent": 18,
+      "local_position": [
+        -0.035,
+        0.0,
+        0.0
+      ],
+      "local_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass_kg": 0.12,
+      "inertial_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "inertial_quaternion_wxyz": [
+        0.7071067811865477,
+        0.7071067811865477,
+        0.0,
+        0.0
+      ],
+      "principal_inertia": [
+        0.00020654999999999995,
+        0.00020654999999999995,
+        0.00038879999999999996
+      ]
+    },
+    {
+      "id": 20,
+      "name": "caster_3",
+      "parent": 15,
+      "local_position": [
+        0.16,
+        0.19,
+        -0.07
+      ],
+      "local_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass_kg": 0.04,
+      "inertial_position": [
+        -0.0175,
+        0.0,
+        0.025
+      ],
+      "inertial_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "principal_inertia": [
+        1.0253333333333334e-05,
+        1.666666666666667e-05,
+        1.0253333333333334e-05
+      ]
+    },
+    {
+      "id": 21,
+      "name": "wheel_3",
+      "parent": 20,
+      "local_position": [
+        -0.035,
+        0.0,
+        0.0
+      ],
+      "local_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass_kg": 0.12,
+      "inertial_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "inertial_quaternion_wxyz": [
+        0.7071067811865477,
+        0.7071067811865477,
+        0.0,
+        0.0
+      ],
+      "principal_inertia": [
+        0.00020654999999999995,
+        0.00020654999999999995,
+        0.00038879999999999996
+      ]
+    }
+  ],
+  "joints": [
+    {
+      "id": 0,
+      "name": "0",
+      "type": 0,
+      "body_id": 1,
+      "qpos_address": 0,
+      "dof_address": 0,
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "limited": false,
+      "range": [
+        0.0,
+        0.0
+      ],
+      "damping": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "armature": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "frictionloss": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "limit_solref": [
+        0.02,
+        1.0
+      ],
+      "limit_solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ]
+    },
+    {
+      "id": 1,
+      "name": "FL_hip_joint",
+      "type": 3,
+      "body_id": 2,
+      "qpos_address": 7,
+      "dof_address": 6,
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "limited": true,
+      "range": [
+        -1.0472,
+        1.0472
+      ],
+      "damping": [
+        2.0
+      ],
+      "armature": [
+        0.01
+      ],
+      "frictionloss": [
+        0.2
+      ],
+      "limit_solref": [
+        0.02,
+        1.0
+      ],
+      "limit_solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ]
+    },
+    {
+      "id": 2,
+      "name": "FL_thigh_joint",
+      "type": 3,
+      "body_id": 3,
+      "qpos_address": 8,
+      "dof_address": 7,
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "limited": true,
+      "range": [
+        -1.5708,
+        3.4907
+      ],
+      "damping": [
+        2.0
+      ],
+      "armature": [
+        0.01
+      ],
+      "frictionloss": [
+        0.2
+      ],
+      "limit_solref": [
+        0.02,
+        1.0
+      ],
+      "limit_solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ]
+    },
+    {
+      "id": 3,
+      "name": "FL_calf_joint",
+      "type": 3,
+      "body_id": 4,
+      "qpos_address": 9,
+      "dof_address": 8,
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "limited": true,
+      "range": [
+        -2.7227,
+        -0.83776
+      ],
+      "damping": [
+        2.0
+      ],
+      "armature": [
+        0.01
+      ],
+      "frictionloss": [
+        0.2
+      ],
+      "limit_solref": [
+        0.02,
+        1.0
+      ],
+      "limit_solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ]
+    },
+    {
+      "id": 4,
+      "name": "FR_hip_joint",
+      "type": 3,
+      "body_id": 5,
+      "qpos_address": 10,
+      "dof_address": 9,
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "limited": true,
+      "range": [
+        -1.0472,
+        1.0472
+      ],
+      "damping": [
+        2.0
+      ],
+      "armature": [
+        0.01
+      ],
+      "frictionloss": [
+        0.2
+      ],
+      "limit_solref": [
+        0.02,
+        1.0
+      ],
+      "limit_solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ]
+    },
+    {
+      "id": 5,
+      "name": "FR_thigh_joint",
+      "type": 3,
+      "body_id": 6,
+      "qpos_address": 11,
+      "dof_address": 10,
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "limited": true,
+      "range": [
+        -1.5708,
+        3.4907
+      ],
+      "damping": [
+        2.0
+      ],
+      "armature": [
+        0.01
+      ],
+      "frictionloss": [
+        0.2
+      ],
+      "limit_solref": [
+        0.02,
+        1.0
+      ],
+      "limit_solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ]
+    },
+    {
+      "id": 6,
+      "name": "FR_calf_joint",
+      "type": 3,
+      "body_id": 7,
+      "qpos_address": 12,
+      "dof_address": 11,
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "limited": true,
+      "range": [
+        -2.7227,
+        -0.83776
+      ],
+      "damping": [
+        2.0
+      ],
+      "armature": [
+        0.01
+      ],
+      "frictionloss": [
+        0.2
+      ],
+      "limit_solref": [
+        0.02,
+        1.0
+      ],
+      "limit_solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ]
+    },
+    {
+      "id": 7,
+      "name": "RL_hip_joint",
+      "type": 3,
+      "body_id": 8,
+      "qpos_address": 13,
+      "dof_address": 12,
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "limited": true,
+      "range": [
+        -1.0472,
+        1.0472
+      ],
+      "damping": [
+        2.0
+      ],
+      "armature": [
+        0.01
+      ],
+      "frictionloss": [
+        0.2
+      ],
+      "limit_solref": [
+        0.02,
+        1.0
+      ],
+      "limit_solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ]
+    },
+    {
+      "id": 8,
+      "name": "RL_thigh_joint",
+      "type": 3,
+      "body_id": 9,
+      "qpos_address": 14,
+      "dof_address": 13,
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "limited": true,
+      "range": [
+        -0.5236,
+        4.5379
+      ],
+      "damping": [
+        2.0
+      ],
+      "armature": [
+        0.01
+      ],
+      "frictionloss": [
+        0.2
+      ],
+      "limit_solref": [
+        0.02,
+        1.0
+      ],
+      "limit_solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ]
+    },
+    {
+      "id": 9,
+      "name": "RL_calf_joint",
+      "type": 3,
+      "body_id": 10,
+      "qpos_address": 15,
+      "dof_address": 14,
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "limited": true,
+      "range": [
+        -2.7227,
+        -0.83776
+      ],
+      "damping": [
+        2.0
+      ],
+      "armature": [
+        0.01
+      ],
+      "frictionloss": [
+        0.2
+      ],
+      "limit_solref": [
+        0.02,
+        1.0
+      ],
+      "limit_solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ]
+    },
+    {
+      "id": 10,
+      "name": "RR_hip_joint",
+      "type": 3,
+      "body_id": 11,
+      "qpos_address": 16,
+      "dof_address": 15,
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "limited": true,
+      "range": [
+        -1.0472,
+        1.0472
+      ],
+      "damping": [
+        2.0
+      ],
+      "armature": [
+        0.01
+      ],
+      "frictionloss": [
+        0.2
+      ],
+      "limit_solref": [
+        0.02,
+        1.0
+      ],
+      "limit_solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ]
+    },
+    {
+      "id": 11,
+      "name": "RR_thigh_joint",
+      "type": 3,
+      "body_id": 12,
+      "qpos_address": 17,
+      "dof_address": 16,
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "limited": true,
+      "range": [
+        -0.5236,
+        4.5379
+      ],
+      "damping": [
+        2.0
+      ],
+      "armature": [
+        0.01
+      ],
+      "frictionloss": [
+        0.2
+      ],
+      "limit_solref": [
+        0.02,
+        1.0
+      ],
+      "limit_solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ]
+    },
+    {
+      "id": 12,
+      "name": "RR_calf_joint",
+      "type": 3,
+      "body_id": 13,
+      "qpos_address": 18,
+      "dof_address": 17,
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "limited": true,
+      "range": [
+        -2.7227,
+        -0.83776
+      ],
+      "damping": [
+        2.0
+      ],
+      "armature": [
+        0.01
+      ],
+      "frictionloss": [
+        0.2
+      ],
+      "limit_solref": [
+        0.02,
+        1.0
+      ],
+      "limit_solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ]
+    },
+    {
+      "id": 13,
+      "name": "cart_free",
+      "type": 0,
+      "body_id": 15,
+      "qpos_address": 19,
+      "dof_address": 18,
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "limited": false,
+      "range": [
+        0.0,
+        0.0
+      ],
+      "damping": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "armature": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "frictionloss": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "limit_solref": [
+        0.02,
+        1.0
+      ],
+      "limit_solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ]
+    },
+    {
+      "id": 14,
+      "name": "axle_0",
+      "type": 3,
+      "body_id": 16,
+      "qpos_address": 26,
+      "dof_address": 24,
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "limited": false,
+      "range": [
+        0.0,
+        0.0
+      ],
+      "damping": [
+        0.06
+      ],
+      "armature": [
+        0.0001
+      ],
+      "frictionloss": [
+        0.2
+      ],
+      "limit_solref": [
+        0.02,
+        1.0
+      ],
+      "limit_solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ]
+    },
+    {
+      "id": 15,
+      "name": "axle_1",
+      "type": 3,
+      "body_id": 17,
+      "qpos_address": 27,
+      "dof_address": 25,
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "limited": false,
+      "range": [
+        0.0,
+        0.0
+      ],
+      "damping": [
+        0.06
+      ],
+      "armature": [
+        0.0001
+      ],
+      "frictionloss": [
+        0.2
+      ],
+      "limit_solref": [
+        0.02,
+        1.0
+      ],
+      "limit_solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ]
+    },
+    {
+      "id": 16,
+      "name": "swivel_2",
+      "type": 3,
+      "body_id": 18,
+      "qpos_address": 28,
+      "dof_address": 26,
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "limited": false,
+      "range": [
+        0.0,
+        0.0
+      ],
+      "damping": [
+        0.003
+      ],
+      "armature": [
+        0.0
+      ],
+      "frictionloss": [
+        0.001
+      ],
+      "limit_solref": [
+        0.02,
+        1.0
+      ],
+      "limit_solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ]
+    },
+    {
+      "id": 17,
+      "name": "axle_2",
+      "type": 3,
+      "body_id": 19,
+      "qpos_address": 29,
+      "dof_address": 27,
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "limited": false,
+      "range": [
+        0.0,
+        0.0
+      ],
+      "damping": [
+        0.06
+      ],
+      "armature": [
+        0.0001
+      ],
+      "frictionloss": [
+        0.2
+      ],
+      "limit_solref": [
+        0.02,
+        1.0
+      ],
+      "limit_solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ]
+    },
+    {
+      "id": 18,
+      "name": "swivel_3",
+      "type": 3,
+      "body_id": 20,
+      "qpos_address": 30,
+      "dof_address": 28,
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "limited": false,
+      "range": [
+        0.0,
+        0.0
+      ],
+      "damping": [
+        0.003
+      ],
+      "armature": [
+        0.0
+      ],
+      "frictionloss": [
+        0.001
+      ],
+      "limit_solref": [
+        0.02,
+        1.0
+      ],
+      "limit_solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ]
+    },
+    {
+      "id": 19,
+      "name": "axle_3",
+      "type": 3,
+      "body_id": 21,
+      "qpos_address": 31,
+      "dof_address": 29,
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "limited": false,
+      "range": [
+        0.0,
+        0.0
+      ],
+      "damping": [
+        0.06
+      ],
+      "armature": [
+        0.0001
+      ],
+      "frictionloss": [
+        0.2
+      ],
+      "limit_solref": [
+        0.02,
+        1.0
+      ],
+      "limit_solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ]
+    }
+  ],
+  "collision_geometry": [
+    {
+      "id": 0,
+      "name": "floor",
+      "body_id": 0,
+      "type": 0,
+      "size": [
+        4.0,
+        3.0,
+        0.1
+      ],
+      "local_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "contype": 1,
+      "conaffinity": 1,
+      "condim": "<withheld>",
+      "friction": "<withheld>",
+      "solref": "<withheld>",
+      "solimp": "<withheld>",
+      "margin": "<withheld>",
+      "gap": "<withheld>",
+      "priority": "<withheld>",
+      "solmix": "<withheld>"
+    },
+    {
+      "id": 6,
+      "name": "6",
+      "body_id": 1,
+      "type": 6,
+      "size": [
+        0.1881,
+        0.04675,
+        0.057
+      ],
+      "local_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "contype": 1,
+      "conaffinity": 1,
+      "condim": "<withheld>",
+      "friction": "<withheld>",
+      "solref": "<withheld>",
+      "solimp": "<withheld>",
+      "margin": "<withheld>",
+      "gap": "<withheld>",
+      "priority": "<withheld>",
+      "solmix": "<withheld>"
+    },
+    {
+      "id": 7,
+      "name": "7",
+      "body_id": 1,
+      "type": 5,
+      "size": [
+        0.05,
+        0.045,
+        0.0
+      ],
+      "local_position": [
+        0.285,
+        0.0,
+        0.01
+      ],
+      "local_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "contype": 1,
+      "conaffinity": 1,
+      "condim": "<withheld>",
+      "friction": "<withheld>",
+      "solref": "<withheld>",
+      "solimp": "<withheld>",
+      "margin": "<withheld>",
+      "gap": "<withheld>",
+      "priority": "<withheld>",
+      "solmix": "<withheld>"
+    },
+    {
+      "id": 8,
+      "name": "8",
+      "body_id": 1,
+      "type": 2,
+      "size": [
+        0.047,
+        0.0,
+        0.0
+      ],
+      "local_position": [
+        0.293,
+        0.0,
+        -0.06
+      ],
+      "local_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "contype": 1,
+      "conaffinity": 1,
+      "condim": "<withheld>",
+      "friction": "<withheld>",
+      "solref": "<withheld>",
+      "solimp": "<withheld>",
+      "margin": "<withheld>",
+      "gap": "<withheld>",
+      "priority": "<withheld>",
+      "solmix": "<withheld>"
+    },
+    {
+      "id": 11,
+      "name": "11",
+      "body_id": 2,
+      "type": 5,
+      "size": [
+        0.046,
+        0.02,
+        0.0
+      ],
+      "local_position": [
+        0.0,
+        0.08,
+        0.0
+      ],
+      "local_quaternion_wxyz": [
+        0.7071067811865475,
+        0.7071067811865475,
+        0.0,
+        0.0
+      ],
+      "contype": 1,
+      "conaffinity": 1,
+      "condim": "<withheld>",
+      "friction": "<withheld>",
+      "solref": "<withheld>",
+      "solimp": "<withheld>",
+      "margin": "<withheld>",
+      "gap": "<withheld>",
+      "priority": "<withheld>",
+      "solmix": "<withheld>"
+    },
+    {
+      "id": 14,
+      "name": "14",
+      "body_id": 3,
+      "type": 6,
+      "size": [
+        0.1065,
+        0.01225,
+        0.017
+      ],
+      "local_position": [
+        0.0,
+        0.0,
+        -0.1065
+      ],
+      "local_quaternion_wxyz": [
+        0.7071067811865475,
+        0.0,
+        0.7071067811865475,
+        0.0
+      ],
+      "contype": 1,
+      "conaffinity": 1,
+      "condim": "<withheld>",
+      "friction": "<withheld>",
+      "solref": "<withheld>",
+      "solimp": "<withheld>",
+      "margin": "<withheld>",
+      "gap": "<withheld>",
+      "priority": "<withheld>",
+      "solmix": "<withheld>"
+    },
+    {
+      "id": 17,
+      "name": "17",
+      "body_id": 4,
+      "type": 5,
+      "size": [
+        0.012,
+        0.06,
+        0.0
+      ],
+      "local_position": [
+        0.008,
+        0.0,
+        -0.06
+      ],
+      "local_quaternion_wxyz": [
+        0.9944925851484991,
+        0.0,
+        -0.10480695627989212,
+        0.0
+      ],
+      "contype": 1,
+      "conaffinity": 1,
+      "condim": "<withheld>",
+      "friction": "<withheld>",
+      "solref": "<withheld>",
+      "solimp": "<withheld>",
+      "margin": "<withheld>",
+      "gap": "<withheld>",
+      "priority": "<withheld>",
+      "solmix": "<withheld>"
+    },
+    {
+      "id": 18,
+      "name": "18",
+      "body_id": 4,
+      "type": 5,
+      "size": [
+        0.011,
+        0.0325,
+        0.0
+      ],
+      "local_position": [
+        0.02,
+        0.0,
+        -0.148
+      ],
+      "local_quaternion_wxyz": [
+        0.9996875164758776,
+        0.0,
+        0.02499738790938183,
+        0.0
+      ],
+      "contype": 1,
+      "conaffinity": 1,
+      "condim": "<withheld>",
+      "friction": "<withheld>",
+      "solref": "<withheld>",
+      "solimp": "<withheld>",
+      "margin": "<withheld>",
+      "gap": "<withheld>",
+      "priority": "<withheld>",
+      "solmix": "<withheld>"
+    },
+    {
+      "id": 20,
+      "name": "FL",
+      "body_id": 4,
+      "type": 2,
+      "size": [
+        0.022,
+        0.0,
+        0.0
+      ],
+      "local_position": [
+        -0.002,
+        0.0,
+        -0.213
+      ],
+      "local_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "contype": 1,
+      "conaffinity": 1,
+      "condim": "<withheld>",
+      "friction": "<withheld>",
+      "solref": "<withheld>",
+      "solimp": "<withheld>",
+      "margin": "<withheld>",
+      "gap": "<withheld>",
+      "priority": "<withheld>",
+      "solmix": "<withheld>"
+    },
+    {
+      "id": 23,
+      "name": "23",
+      "body_id": 5,
+      "type": 5,
+      "size": [
+        0.046,
+        0.02,
+        0.0
+      ],
+      "local_position": [
+        0.0,
+        -0.08,
+        0.0
+      ],
+      "local_quaternion_wxyz": [
+        0.7071067811865475,
+        0.7071067811865475,
+        0.0,
+        0.0
+      ],
+      "contype": 1,
+      "conaffinity": 1,
+      "condim": "<withheld>",
+      "friction": "<withheld>",
+      "solref": "<withheld>",
+      "solimp": "<withheld>",
+      "margin": "<withheld>",
+      "gap": "<withheld>",
+      "priority": "<withheld>",
+      "solmix": "<withheld>"
+    },
+    {
+      "id": 26,
+      "name": "26",
+      "body_id": 6,
+      "type": 6,
+      "size": [
+        0.1065,
+        0.01225,
+        0.017
+      ],
+      "local_position": [
+        0.0,
+        0.0,
+        -0.1065
+      ],
+      "local_quaternion_wxyz": [
+        0.7071067811865475,
+        0.0,
+        0.7071067811865475,
+        0.0
+      ],
+      "contype": 1,
+      "conaffinity": 1,
+      "condim": "<withheld>",
+      "friction": "<withheld>",
+      "solref": "<withheld>",
+      "solimp": "<withheld>",
+      "margin": "<withheld>",
+      "gap": "<withheld>",
+      "priority": "<withheld>",
+      "solmix": "<withheld>"
+    },
+    {
+      "id": 29,
+      "name": "29",
+      "body_id": 7,
+      "type": 5,
+      "size": [
+        0.013,
+        0.06,
+        0.0
+      ],
+      "local_position": [
+        0.01,
+        0.0,
+        -0.06
+      ],
+      "local_quaternion_wxyz": [
+        0.9950041652843545,
+        0.0,
+        -0.09983341658375151,
+        0.0
+      ],
+      "contype": 1,
+      "conaffinity": 1,
+      "condim": "<withheld>",
+      "friction": "<withheld>",
+      "solref": "<withheld>",
+      "solimp": "<withheld>",
+      "margin": "<withheld>",
+      "gap": "<withheld>",
+      "priority": "<withheld>",
+      "solmix": "<withheld>"
+    },
+    {
+      "id": 30,
+      "name": "30",
+      "body_id": 7,
+      "type": 5,
+      "size": [
+        0.011,
+        0.0325,
+        0.0
+      ],
+      "local_position": [
+        0.02,
+        0.0,
+        -0.148
+      ],
+      "local_quaternion_wxyz": [
+        0.9996875164758776,
+        0.0,
+        0.02499738790938183,
+        0.0
+      ],
+      "contype": 1,
+      "conaffinity": 1,
+      "condim": "<withheld>",
+      "friction": "<withheld>",
+      "solref": "<withheld>",
+      "solimp": "<withheld>",
+      "margin": "<withheld>",
+      "gap": "<withheld>",
+      "priority": "<withheld>",
+      "solmix": "<withheld>"
+    },
+    {
+      "id": 32,
+      "name": "FR",
+      "body_id": 7,
+      "type": 2,
+      "size": [
+        0.022,
+        0.0,
+        0.0
+      ],
+      "local_position": [
+        -0.002,
+        0.0,
+        -0.213
+      ],
+      "local_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "contype": 1,
+      "conaffinity": 1,
+      "condim": "<withheld>",
+      "friction": "<withheld>",
+      "solref": "<withheld>",
+      "solimp": "<withheld>",
+      "margin": "<withheld>",
+      "gap": "<withheld>",
+      "priority": "<withheld>",
+      "solmix": "<withheld>"
+    },
+    {
+      "id": 35,
+      "name": "35",
+      "body_id": 8,
+      "type": 5,
+      "size": [
+        0.046,
+        0.02,
+        0.0
+      ],
+      "local_position": [
+        0.0,
+        0.08,
+        0.0
+      ],
+      "local_quaternion_wxyz": [
+        0.7071067811865475,
+        0.7071067811865475,
+        0.0,
+        0.0
+      ],
+      "contype": 1,
+      "conaffinity": 1,
+      "condim": "<withheld>",
+      "friction": "<withheld>",
+      "solref": "<withheld>",
+      "solimp": "<withheld>",
+      "margin": "<withheld>",
+      "gap": "<withheld>",
+      "priority": "<withheld>",
+      "solmix": "<withheld>"
+    },
+    {
+      "id": 38,
+      "name": "38",
+      "body_id": 9,
+      "type": 6,
+      "size": [
+        0.1065,
+        0.01225,
+        0.017
+      ],
+      "local_position": [
+        0.0,
+        0.0,
+        -0.1065
+      ],
+      "local_quaternion_wxyz": [
+        0.7071067811865475,
+        0.0,
+        0.7071067811865475,
+        0.0
+      ],
+      "contype": 1,
+      "conaffinity": 1,
+      "condim": "<withheld>",
+      "friction": "<withheld>",
+      "solref": "<withheld>",
+      "solimp": "<withheld>",
+      "margin": "<withheld>",
+      "gap": "<withheld>",
+      "priority": "<withheld>",
+      "solmix": "<withheld>"
+    },
+    {
+      "id": 41,
+      "name": "41",
+      "body_id": 10,
+      "type": 5,
+      "size": [
+        0.013,
+        0.06,
+        0.0
+      ],
+      "local_position": [
+        0.01,
+        0.0,
+        -0.06
+      ],
+      "local_quaternion_wxyz": [
+        0.9950041652843545,
+        0.0,
+        -0.09983341658375151,
+        0.0
+      ],
+      "contype": 1,
+      "conaffinity": 1,
+      "condim": "<withheld>",
+      "friction": "<withheld>",
+      "solref": "<withheld>",
+      "solimp": "<withheld>",
+      "margin": "<withheld>",
+      "gap": "<withheld>",
+      "priority": "<withheld>",
+      "solmix": "<withheld>"
+    },
+    {
+      "id": 42,
+      "name": "42",
+      "body_id": 10,
+      "type": 5,
+      "size": [
+        0.011,
+        0.0325,
+        0.0
+      ],
+      "local_position": [
+        0.02,
+        0.0,
+        -0.148
+      ],
+      "local_quaternion_wxyz": [
+        0.9996875164758776,
+        0.0,
+        0.02499738790938183,
+        0.0
+      ],
+      "contype": 1,
+      "conaffinity": 1,
+      "condim": "<withheld>",
+      "friction": "<withheld>",
+      "solref": "<withheld>",
+      "solimp": "<withheld>",
+      "margin": "<withheld>",
+      "gap": "<withheld>",
+      "priority": "<withheld>",
+      "solmix": "<withheld>"
+    },
+    {
+      "id": 44,
+      "name": "RL",
+      "body_id": 10,
+      "type": 2,
+      "size": [
+        0.022,
+        0.0,
+        0.0
+      ],
+      "local_position": [
+        -0.002,
+        0.0,
+        -0.213
+      ],
+      "local_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "contype": 1,
+      "conaffinity": 1,
+      "condim": "<withheld>",
+      "friction": "<withheld>",
+      "solref": "<withheld>",
+      "solimp": "<withheld>",
+      "margin": "<withheld>",
+      "gap": "<withheld>",
+      "priority": "<withheld>",
+      "solmix": "<withheld>"
+    },
+    {
+      "id": 47,
+      "name": "47",
+      "body_id": 11,
+      "type": 5,
+      "size": [
+        0.046,
+        0.02,
+        0.0
+      ],
+      "local_position": [
+        0.0,
+        -0.08,
+        0.0
+      ],
+      "local_quaternion_wxyz": [
+        0.7071067811865475,
+        0.7071067811865475,
+        0.0,
+        0.0
+      ],
+      "contype": 1,
+      "conaffinity": 1,
+      "condim": "<withheld>",
+      "friction": "<withheld>",
+      "solref": "<withheld>",
+      "solimp": "<withheld>",
+      "margin": "<withheld>",
+      "gap": "<withheld>",
+      "priority": "<withheld>",
+      "solmix": "<withheld>"
+    },
+    {
+      "id": 50,
+      "name": "50",
+      "body_id": 12,
+      "type": 6,
+      "size": [
+        0.1065,
+        0.01225,
+        0.017
+      ],
+      "local_position": [
+        0.0,
+        0.0,
+        -0.1065
+      ],
+      "local_quaternion_wxyz": [
+        0.7071067811865475,
+        0.0,
+        0.7071067811865475,
+        0.0
+      ],
+      "contype": 1,
+      "conaffinity": 1,
+      "condim": "<withheld>",
+      "friction": "<withheld>",
+      "solref": "<withheld>",
+      "solimp": "<withheld>",
+      "margin": "<withheld>",
+      "gap": "<withheld>",
+      "priority": "<withheld>",
+      "solmix": "<withheld>"
+    },
+    {
+      "id": 53,
+      "name": "53",
+      "body_id": 13,
+      "type": 5,
+      "size": [
+        0.013,
+        0.06,
+        0.0
+      ],
+      "local_position": [
+        0.01,
+        0.0,
+        -0.06
+      ],
+      "local_quaternion_wxyz": [
+        0.9950041652843545,
+        0.0,
+        -0.09983341658375151,
+        0.0
+      ],
+      "contype": 1,
+      "conaffinity": 1,
+      "condim": "<withheld>",
+      "friction": "<withheld>",
+      "solref": "<withheld>",
+      "solimp": "<withheld>",
+      "margin": "<withheld>",
+      "gap": "<withheld>",
+      "priority": "<withheld>",
+      "solmix": "<withheld>"
+    },
+    {
+      "id": 54,
+      "name": "54",
+      "body_id": 13,
+      "type": 5,
+      "size": [
+        0.011,
+        0.0325,
+        0.0
+      ],
+      "local_position": [
+        0.02,
+        0.0,
+        -0.148
+      ],
+      "local_quaternion_wxyz": [
+        0.9996875164758776,
+        0.0,
+        0.02499738790938183,
+        0.0
+      ],
+      "contype": 1,
+      "conaffinity": 1,
+      "condim": "<withheld>",
+      "friction": "<withheld>",
+      "solref": "<withheld>",
+      "solimp": "<withheld>",
+      "margin": "<withheld>",
+      "gap": "<withheld>",
+      "priority": "<withheld>",
+      "solmix": "<withheld>"
+    },
+    {
+      "id": 56,
+      "name": "RR",
+      "body_id": 13,
+      "type": 2,
+      "size": [
+        0.022,
+        0.0,
+        0.0
+      ],
+      "local_position": [
+        -0.002,
+        0.0,
+        -0.213
+      ],
+      "local_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "contype": 1,
+      "conaffinity": 1,
+      "condim": "<withheld>",
+      "friction": "<withheld>",
+      "solref": "<withheld>",
+      "solimp": "<withheld>",
+      "margin": "<withheld>",
+      "gap": "<withheld>",
+      "priority": "<withheld>",
+      "solmix": "<withheld>"
+    },
+    {
+      "id": 58,
+      "name": "cart_chassis",
+      "body_id": 15,
+      "type": 6,
+      "size": [
+        0.23,
+        0.14,
+        0.055
+      ],
+      "local_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "contype": 1,
+      "conaffinity": 1,
+      "condim": "<withheld>",
+      "friction": "<withheld>",
+      "solref": "<withheld>",
+      "solimp": "<withheld>",
+      "margin": "<withheld>",
+      "gap": "<withheld>",
+      "priority": "<withheld>",
+      "solmix": "<withheld>"
+    },
+    {
+      "id": 59,
+      "name": "wheel_geom_0",
+      "body_id": 16,
+      "type": 4,
+      "size": [
+        0.09,
+        0.09,
+        0.0225
+      ],
+      "local_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_quaternion_wxyz": [
+        0.7071067811865477,
+        0.7071067811865477,
+        0.0,
+        0.0
+      ],
+      "contype": 1,
+      "conaffinity": 1,
+      "condim": "<withheld>",
+      "friction": "<withheld>",
+      "solref": "<withheld>",
+      "solimp": "<withheld>",
+      "margin": "<withheld>",
+      "gap": "<withheld>",
+      "priority": "<withheld>",
+      "solmix": "<withheld>"
+    },
+    {
+      "id": 60,
+      "name": "wheel_geom_1",
+      "body_id": 17,
+      "type": 4,
+      "size": [
+        0.09,
+        0.09,
+        0.0225
+      ],
+      "local_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_quaternion_wxyz": [
+        0.7071067811865477,
+        0.7071067811865477,
+        0.0,
+        0.0
+      ],
+      "contype": 1,
+      "conaffinity": 1,
+      "condim": "<withheld>",
+      "friction": "<withheld>",
+      "solref": "<withheld>",
+      "solimp": "<withheld>",
+      "margin": "<withheld>",
+      "gap": "<withheld>",
+      "priority": "<withheld>",
+      "solmix": "<withheld>"
+    },
+    {
+      "id": 62,
+      "name": "wheel_geom_2",
+      "body_id": 19,
+      "type": 4,
+      "size": [
+        0.09,
+        0.09,
+        0.0225
+      ],
+      "local_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_quaternion_wxyz": [
+        0.7071067811865477,
+        0.7071067811865477,
+        0.0,
+        0.0
+      ],
+      "contype": 1,
+      "conaffinity": 1,
+      "condim": "<withheld>",
+      "friction": "<withheld>",
+      "solref": "<withheld>",
+      "solimp": "<withheld>",
+      "margin": "<withheld>",
+      "gap": "<withheld>",
+      "priority": "<withheld>",
+      "solmix": "<withheld>"
+    },
+    {
+      "id": 64,
+      "name": "wheel_geom_3",
+      "body_id": 21,
+      "type": 4,
+      "size": [
+        0.09,
+        0.09,
+        0.0225
+      ],
+      "local_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_quaternion_wxyz": [
+        0.7071067811865477,
+        0.7071067811865477,
+        0.0,
+        0.0
+      ],
+      "contype": 1,
+      "conaffinity": 1,
+      "condim": "<withheld>",
+      "friction": "<withheld>",
+      "solref": "<withheld>",
+      "solimp": "<withheld>",
+      "margin": "<withheld>",
+      "gap": "<withheld>",
+      "priority": "<withheld>",
+      "solmix": "<withheld>"
+    }
+  ],
+  "actuator_joint_ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "actuator_gear": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  ],
+  "controller": {
+    "kp": 45.0,
+    "kd": 2.0,
+    "targets": "joint q and qdot linear interpolation at 100 Hz",
+    "feedforward": "fixed public torque trace, held 10 ms; authored on unloaded robot",
+    "limits": [
+      [
+        -23.7,
+        23.7
+      ],
+      [
+        -23.7,
+        23.7
+      ],
+      [
+        -45.43,
+        45.43
+      ],
+      [
+        -23.7,
+        23.7
+      ],
+      [
+        -23.7,
+        23.7
+      ],
+      [
+        -45.43,
+        45.43
+      ],
+      [
+        -23.7,
+        23.7
+      ],
+      [
+        -23.7,
+        23.7
+      ],
+      [
+        -45.43,
+        45.43
+      ],
+      [
+        -23.7,
+        23.7
+      ],
+      [
+        -23.7,
+        23.7
+      ],
+      [
+        -45.43,
+        45.43
+      ]
+    ]
+  },
+  "connector": {
+    "dog_hitch_local_m": [
+      -0.45,
+      0,
+      0.12
+    ],
+    "cart_hitch_local_m": [
+      0.25,
+      0,
+      0.06
+    ],
+    "rigid_tow_arm_mass_kg": 0.03,
+    "rest_length_m": "<withheld>",
+    "stiffness_n_m": "<withheld>",
+    "damping_ns_m": "<withheld>",
+    "law": "<withheld>",
+    "mass": "<withheld>",
+    "visual": "<withheld>"
+  },
+  "hitch_body_ids": [
+    1,
+    15
+  ],
+  "gravity": [
+    0.0,
+    0.0,
+    -9.81
+  ],
+  "timestep_s": 0.00025,
+  "integrator": "semi-implicit Euler, implicit in the velocity derivatives of joint damping and actuator forces; interaction_force is held constant over each step",
+  "native_reference_version": "<withheld>",
+  "cone": "<withheld>",
+  "solver": "<withheld>",
+  "iterations": "<withheld>",
+  "tolerance": "<withheld>",
+  "collision_exclusions": [],
+  "native_options": "<withheld>",
+  "qpos0": [
+    0.0,
+    0.0,
+    0.445,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    -1.65,
+    0.0,
+    0.16,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "controller_clock": {
+    "targets_period_s": 0.01,
+    "feedforward_hold_s": 0.01,
+    "pd_feedback": "every integration step; no separate sample-and-hold",
+    "tether_update": "<withheld>",
+    "contact_update": "<withheld>",
+    "output_period_s": 0.05,
+    "time_index": "integer tick multiplied by dt_s"
+  }
+}

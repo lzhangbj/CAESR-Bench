@@ -1,0 +1,42 @@
+{
+  "version": "c4-instructions-v1",
+  "task_id": "D12.2",
+  "title": "D12.2 — bilateral humanoid drive identification",
+  "source_prompt_sha256": "50e55f0d76d8b6d715459d6db931be5bbd12db979094467a75af12bc3c88d705",
+  "supplied": "The complete executable original model, assets, fixed control laws, initial state, camera calibration and public field ticket are supplied. interface.json contains task-specific control bounds and observation definitions. During development the hidden cases cannot be observed or contacted; no endpoint for them exists. You do have the original world, your own locally edited hypotheses, and rehearsal sessions (`target-session`, see INTERFACE.md): a rehearsal starts a real target with the original parameters or with parameters you choose, and your program can be run against it end to end the way evaluation runs it.",
+  "boundaries": "Knee friction is MuJoCo joint dry friction. Ankle stiffness couples an independent motor angle and ankle output angle; the fixed transmission damping is 0.50 N m s/rad. Hip time constant applies to bounded drive torque response. Other parameters are fixed and public. These are engineering model values, not measured calibration of a physical G1.",
+  "interface_sections": [
+    {
+      "title": "Controls, observations and local rehearsal",
+      "text": "Control: `[forward velocity, left velocity, yaw rate, bilateral knee torque excitation, bilateral ankle torque excitation]`, with absolute limits `[0.25, 0.15, 0.35, 3, 2]` in m/s, m/s, rad/s, N m, N m. Each action advances 40 ms using fixed 1 ms physics. The fixed walking controller updates at 50 Hz and privately uses ideal proprioception. Its weights/gains are never adapted to hidden parameters.\n\nOnly one 960x720 rigid onboard RGB image is returned, plus tick, simulated time, submitted-command echo, deadline and action/reset receipts. No actual joint state, IMU, contact, torque, world pose, depth, success/fall flag or controller state is returned. Camera calibration is in `interface.json`. There is no stabilization.\n\nUse `FileClient` from `caesrbench.tasks.d12_2_humanoid.file_client` for the target (`/work`). Available methods are `observe`, `step`, `execute` (1..100 actions, final image only), `get_time`, and `finish`. Exact duplicate request IDs are idempotent; never retry an action with a new ID. Target reset and rewind are forbidden. Local hypotheses may still reset. Local editable `World` and loopback service use identical observation semantics; direct local state access is permitted. The no-render diagnostic mode is not a target observation mode."
+    },
+    {
+      "title": "Action accounting",
+      "text": "Each completed target control tick costs one action, including completed ticks recovered after a failed operation. Hidden reset is disabled; rejected requests do not change state or accounting. A batch charges individual executed actions. Rejected malformed commands and exact retries do not create extra executions. Observation/time queries and local computation cost no target actions, but consume wall time."
+    },
+    {
+      "title": "Immediate responses and compute limits",
+      "text": "Responses are published as soon as simulation, rendering, encoding and packet writing complete. No artificial minimum response delay is added. Transport and all computation consume the existing wall-clock deadline. Infrastructure failures are reported separately; retries do not renew the deadline. The current whole-request compute ceilings are specified in the request-limit section above."
+    }
+  ],
+  "evidence_sources": [
+    "interface.json"
+  ],
+  "samples": 8,
+  "quickstart": "from caesrbench.tasks.d12_2_humanoid.world import World\nwith World() as original:\n    observation = original.observe()  # original world only, no hidden target",
+  "case_protocol": "d12-five-all-changed-v2",
+  "rehearsal_interface_revision": 2,
+  "response_release": "immediate-v1",
+  "response_compute_policy": "request-60s-v1",
+  "interaction_policy": "c4-hidden-no-reset-v1",
+  "optimization_guidance": "c4-optimization-v2",
+  "development_seconds": 3600,
+  "scoring_disclosure": "c4-private-scoring-v1",
+  "score_binding": {
+    "version": "c4-score-binding-v1",
+    "policy_id": "c4-score-20261108-a"
+  },
+  "module": "d12_2_humanoid",
+  "contract_sha256": "f7e7c46401be46782ecd3e90bd247edf5d1e615d5bfec7b5c21c0239ccaf09fc",
+  "submission_path": "/work/submission"
+}

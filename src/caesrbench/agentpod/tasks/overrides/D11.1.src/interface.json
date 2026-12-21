@@ -1,0 +1,150 @@
+{
+  "version": "d11.1-gripper-interaction-v7",
+  "task_id": "D11.1",
+  "control_dt_s": 0.02,
+  "physics_dt_s": 0.00025,
+  "physics": {
+    "engine": "MuJoCo 3.3.2",
+    "integrator": "implicitfast",
+    "cone": "elliptic",
+    "iterations": 80,
+    "tolerance": 1e-10,
+    "gravity_m_s2": [
+      0,
+      0,
+      -9.81
+    ],
+    "initialization": "3 s deterministic passive settling; identical code for every model"
+  },
+  "controls": [
+    "q1",
+    "q2",
+    "q3",
+    "q4",
+    "q5",
+    "q6",
+    "q7",
+    "gripper_width_m"
+  ],
+  "joint_target_slew_rad_s": 0.5,
+  "gripper_slew_m_s": 0.04,
+  "gripper_width_range_m": [
+    0,
+    0.08
+  ],
+  "operations": [
+    "observe",
+    "step",
+    "execute",
+    "get_time",
+    "finish"
+  ],
+  "allow_rewind": false,
+  "execute_max": 500,
+  "execute_observations": "last actually executed state only",
+  "cameras": [
+    "overview",
+    "wrist"
+  ],
+  "camera_size": [
+    960,
+    720
+  ],
+  "camera_channels": [
+    "rgb"
+  ],
+  "rendering": {
+    "blender": "4.5.3 LTS",
+    "engine": "Cycles",
+    "samples": 8,
+    "device": "CUDA GPU",
+    "denoiser": "GPU OpenImageDenoise",
+    "cpu_fallback": false,
+    "persistent": true
+  },
+  "sensors": [],
+  "observation_keys": [
+    "tick",
+    "time_s",
+    "applied_target",
+    "cameras"
+  ],
+  "applied_target": "Slew-limited command, computed only from action history; NOT a measured joint position",
+  "calibration": "Camera intrinsics, fixed overview pose and wrist mount are in the public model; no measured wrist extrinsics",
+  "geometry": {
+    "tool_axis": "+x toward navy end",
+    "origin": "fixed shaft-frame datum x=0 (no grip feature)",
+    "orientation_lines": {
+      "+z": "red",
+      "+y": "green",
+      "-z": "blue",
+      "-y": "yellow"
+    }
+  },
+  "support": {
+    "type": "two independent fixed upward-open U cradles",
+    "centres_m": [
+      [
+        0.27,
+        0.0,
+        0.245
+      ],
+      [
+        0.75,
+        0.0,
+        0.245
+      ]
+    ],
+    "inner_radii_m": [
+      0.022,
+      0.02
+    ],
+    "mechanism": "World-fixed placement cradles with unilateral contacts and axial end stops; no springs, balance, moving rack or weighing scale",
+    "purpose": "Repeatable placement and recovery; experiments use gripper interaction with the bare rod"
+  },
+  "recovery": "Report infrastructure failures; hidden reset/rewind recovery is unavailable.",
+  "observations": "Paused while idle; no depth, pose, force, touch, measured joints, support state or success labels",
+  "stopping": "Drops, workspace exits and failed grasps do not stop actions or produce labels; inspect RGB",
+  "resources": {
+    "version": "d111-execution-v1",
+    "cpu_vcpu": 16,
+    "ram_gib": 32,
+    "gpu_count": 1,
+    "gpu_product": "NVIDIA-H100-80GB-HBM3",
+    "gpu_vram_gib": 80,
+    "gpu_allocation": "exclusive",
+    "writable_workspace_gib": 64,
+    "runtime_staging_gib": 24,
+    "processes": 256,
+    "open_files_per_process": 1024,
+    "children": "All child simulators/renderers share the execution unit quota",
+    "roles": [
+      "development_with_local_simulation",
+      "trusted_target_simulation",
+      "numeric_judging"
+    ],
+    "concurrent_units": 2,
+    "concurrency": "One development unit plus one isolated target unit; judging follows development",
+    "storage_enforcement": "Monitored termination and emptyDir eviction thresholds; not synchronous filesystem hard quotas",
+    "development_wall_seconds": 6000,
+    "clock": "One fixed deadline includes code, simulation, rendering, transfers, reset and submission; no renewal",
+    "gpu_cpu_fallback": false
+  },
+  "status": "engineering candidate; agent run and difficulty review deferred",
+  "response_release": "immediate-v1",
+  "transport": "Publish immediately after compute/render/encoding; no latency padding. Existing compute limits and wall deadline remain enforced.",
+  "interaction_policy": {
+    "version": "c4-hidden-no-reset-v1",
+    "hidden_reset": false,
+    "hidden_rewind": false,
+    "local_reset": true,
+    "local_rewind": "where_supported",
+    "reset_error": "reset_disabled",
+    "rejected_reset_changes_state": false,
+    "rejected_reset_ends_session": false,
+    "rejected_reset_refunds_time": false
+  },
+  "reset": "Disabled on the hidden target. A reset request returns reset_disabled without changing state, tick, episode, accounting or deadline. Local original-world and editable-hypothesis reset remains available.",
+  "hidden_reset": false,
+  "hidden_rewind": false
+}

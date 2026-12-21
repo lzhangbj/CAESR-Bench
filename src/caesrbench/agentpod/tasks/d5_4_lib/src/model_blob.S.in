@@ -1,0 +1,11 @@
+  .section .rodata.d54model,"a",@progbits
+  .balign 64
+  .globl d54_model_blob
+  .hidden d54_model_blob
+d54_model_blob:
+  .incbin "@MODEL@"
+  .globl d54_model_blob_end
+  .hidden d54_model_blob_end
+d54_model_blob_end:
+  .byte 0
+  .section .note.GNU-stack,"",@progbits

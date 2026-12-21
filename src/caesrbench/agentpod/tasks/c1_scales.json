@@ -1,0 +1,48 @@
+{
+  "schema": "caesrbench-agentpod/c1-scales-table/1",
+  "table_version": "c1-scales-2026-11-13-r3",
+  "rule": "max(3p, 0.05 m)",
+  "decided": "2026-11-13",
+  "note": "r1-r3: D1.2 camera_position and D2.5 dynamic_lidar active from the model-free starter-scene evaluations (fake agent submitting the unchanged starter, 900 s cells); r3: D1.4 camera_position active (judge patch v2 starter evaluation; rough anchor, see its m_source). D3.4 surface: analysed 2026-11-13, not re-set: rule scale 8.2 mm vs current bands 3/6/12 mm; no D3.4 entry.",
+  "tasks": {
+    "D1.2": {
+      "camera_position": {
+        "active": true,
+        "old_scale": 0.02,
+        "m": 1.69463158250072,
+        "m_source": ".cache/harbor/agentpod/c1-floor-d12-d25/evidence/900/D1.2/dryrun-fake/attempt-1/eval/report.json: equal mean over the 6 input cameras of camera_diagnostics[i].center_error_normalized (starter scene)",
+        "p": 0.0,
+        "p_source": "no measurement resolution is stated in c1_scoring.policy('D1.2')['camera_measurement'] ('sensitivity bands, not sensor uncertainty'); repeated judging of one submission is bit-identical; 3p term therefore 0",
+        "scale": 0.08473157912503601,
+        "rule": "max(3p, 0.05 m)",
+        "decided": "2026-11-13"
+      }
+    },
+    "D1.4": {
+      "camera_position": {
+        "active": true,
+        "old_scale": 0.02,
+        "m": 2.2580249892200976,
+        "m_source": ".cache/harbor/agentpod/c1-d14-v2/cluster/runs/starter-v2/report.json (starter scene, judge stage only, D1.4 judge patch v2): equal mean over the 6 input cameras of camera_diagnostics[i].center_error_normalized (median 2.339 would give 0.1169). CAVEAT (task owner): the starter's \"person\" is a cube, so its registration against two people is not meaningful and its six cameras sit at one point; this m is a rough anchor, not a stable do-nothing baseline.",
+        "p": 0.0,
+        "p_source": "no measurement resolution is stated in c1_scoring.policy('D1.4')['camera_measurement'] ('sensitivity bands, not sensor uncertainty'); repeated judging of one submission is bit-identical; 3p term therefore 0",
+        "scale": 0.11290124946100488,
+        "rule": "max(3p, 0.05 m)",
+        "decided": "2026-11-13"
+      }
+    },
+    "D2.5": {
+      "dynamic_lidar": {
+        "active": true,
+        "old_scale": 0.03,
+        "m": 16.883463774865895,
+        "m_source": ".cache/harbor/agentpod/c1-floor-d12-d25/evidence/900/D2.5/dryrun-fake/attempt-1/eval/report.json: components.geometry.observations of the dynamic targets, the leaf's own aggregation (mean distance per target and scan time, mean over the target's scan times, equal target mean; no missing predictions); the mean of the per-target medians would be 17.087 m (starter scene); static_lidar not listed, keeps 0.03 m",
+        "p": 0.0,
+        "p_source": "no measurement resolution is stated (supported_nominal_lidar: 'declared benchmark half-credit distance, not physical uncertainty'; credit uncertainty argument 0); repeated judging of one submission is bit-identical; 3p term therefore 0",
+        "scale": 0.8441731887432948,
+        "rule": "max(3p, 0.05 m)",
+        "decided": "2026-11-13"
+      }
+    }
+  }
+}

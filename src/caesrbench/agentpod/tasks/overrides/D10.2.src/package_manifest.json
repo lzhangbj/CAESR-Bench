@@ -1,0 +1,42 @@
+{
+  "version": "d10.2-v5-gpu-render-v1",
+  "files": {
+    "INTERFACE.md": "41b62bef9537ab7cc3706ce63a4b0b3c4aa3e8d380bd0b893fd6c41372b89d2d",
+    "README.md": "d92c20f99205e30a0965ec6e30b5cfeb7a68e660c18866ab3b566e471016b5a4",
+    "RUNTIME.md": "27a363fc2869be47bc5502ddab3b1e43952114b8a2fa1574263571616a8ebd4b",
+    "TASK.md": "43b56724153db9718ed0d4574c5c7b2d79ed770617739d1b02c3c593fc2eca69",
+    "evidence/manifest.json": "b1c346dd0ac6fdd80db822d38ee90c9dbb9337eaa9a3340f3aab15d16b673bac",
+    "evidence/s01_controls.npz": "0ab2c373c4221a5827bb9191e63aa608aff4c133b07aa0dd6241598b8fe80f6b",
+    "evidence/s01_new_ego.mp4": "1548d99a4cf5ea8253cef9dbf98c79eef4402993dbf664406bbdef2b17bdf8fe",
+    "evidence/s01_old_ego.mp4": "e15c8d421aa46b42d2671b5ab69a89b5e2c9b4a3264699c8ee6840514f9cda39",
+    "evidence/s02_controls.npz": "a83abb02805c56ef8476294ae4c84821195c00159627f59525bcad4eb6ea0ace",
+    "evidence/s02_new_ego.mp4": "8a56051f425a79275339b6fa0843016cdb1feb1324bfcee4809ff3699701e3aa",
+    "evidence/s02_old_ego.mp4": "94b704f529c1d50024c9e92fd5728cc1494e520fe862fa4333f3b4c7d7f562b4",
+    "evidence/s03_controls.npz": "e10160b7a3c8a0b45ef2f94b07e9cd9da56e320eee77e72db0f8f7efd6a706c1",
+    "evidence/s03_new_ego.mp4": "02cdc53659c5e299c05663411ae5f2df8511bb4a500fbf0a3460e55e32c44348",
+    "evidence/s03_old_ego.mp4": "0b5102c8e00d1c029519b975433b69a11e786b5abac575256f589655b9846918",
+    "evidence_manifest.json": "9c434883e2167e9caaebac452a683c63b1d30b9e3023da5e63244a3c0c3f4108",
+    "execution_contract.json": "f1aa1b2d390da450acb68941bfb23de5af49f0dde94fcfa0672b4af804d5ced3",
+    "instruction_config.json": "a6ceef0847fe515801187d01dd9ac69d7534d832597a2374bf2d21c83d6b5807",
+    "requirements.txt": "28c97ce86c7fd1b1b423a2839a4508d3ada4e2264f2e8e0ca53889f6c1d7459e",
+    "caesrbench/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "caesrbench/tasks/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "caesrbench/tasks/d10_2_sweeper_v5/__init__.py": "b0a87b664939de4225593ed12675969c898887cb3569e6f6c46e0a55d8706190",
+    "caesrbench/tasks/d10_2_sweeper_v5/assets/SOURCES.txt": "a5356ba701c98a1874915ddd2572e55b6b7dc08c709109c8ea44fea4fa3af885",
+    "caesrbench/tasks/d10_2_sweeper_v5/assets/laminate_floor_03.png": "7895a6b8c607a3a3b904907a07278fb490fc85b3df136bb975cd3713e602e1b0",
+    "caesrbench/tasks/d10_2_sweeper_v5/assets/white_plaster_02.png": "70c1904fe2ee543ec67585cea7f44a8836e08e507c8c047277b2e7b3ff0c94eb",
+    "caesrbench/tasks/d10_2_sweeper_v5/blender_render.py": "ee277841db5cab1901b5c3a4ddbdf1526794d82218264881dbe3d74ab84989f9",
+    "caesrbench/tasks/d10_2_sweeper_v5/cli.py": "3aa4c36c8570eb15b9eea76ab21d77b719d32494b404479a904fb4c4a6d6bc85",
+    "caesrbench/tasks/d10_2_sweeper_v5/model.py": "2a1fc8c218da8d97c792a04689a19c8afd58d3dd0368a85c3c86a1fff15329a5",
+    "caesrbench/tasks/d10_2_sweeper_v5/render_backend.py": "4f43d176584c3309f309cc24e8d216f809de3b11c40f39a83a2aada05ecb6435",
+    "caesrbench/tasks/d10_2_sweeper_v5/scene_export.py": "8be189d48197c57b93662d019ffbdb3840ea9f97829a613e00ef5d5cc21bf4a7",
+    "caesrbench/tasks/d10_2_sweeper_v5/world.py": "a31efe4c6a7ee32c2aa0a5d7ad813be03056aa3b9131c43b238f4845dea18a59"
+  },
+  "execution_revision": "contract-v2",
+  "instruction_revision": "c4-instructions-v1",
+  "score_binding": {
+    "version": "c4-score-binding-v1",
+    "policy_id": "c4-score-20261108-a"
+  },
+  "trial": "submit the modified simulator source"
+}

@@ -1,0 +1,21 @@
+{
+  "piston_centers_x_m": [
+    -1.3,
+    1.3
+  ],
+  "piston_thickness_m": 0.1,
+  "fluid_chamber_y_m": [
+    -0.1105876162648201,
+    0.1105876162648201
+  ],
+  "initial_liquid_volume_m3": 0.1729796875,
+  "gravity_m_s2": 9.81,
+  "reference_dt_s": "<withheld>",
+  "output_fps": 24,
+  "duration_s": 8,
+  "physical_upper_boundary": null,
+  "initial_velocity": "zero",
+  "initial_surface": "Prepared resting liquid; visible initial frame, nominal volume-equivalent height from disclosed amount.",
+  "boundary": "No-slip moving walls; infinite vertical extent; no lid",
+  "reference": "The target is the liquid's response in the demonstrations."
+}

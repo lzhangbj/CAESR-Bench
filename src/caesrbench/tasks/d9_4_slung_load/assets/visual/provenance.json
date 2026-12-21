@@ -1,0 +1,23 @@
+{
+  "procedural": {
+    "author": "CaesrBench",
+    "generator": "scripts/d9_4_slung_load/build_visual_textures.py",
+    "seed": 94030,
+    "note": "Original generated seamless surface maps; concrete tile covers 2 x 2 metres."
+  },
+  "daylight": {
+    "author": "Poly Haven; see source asset for artist attribution",
+    "license": "CC0",
+    "page": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky",
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/kloofendal_48d_partly_cloudy_puresky_1k.hdr"
+  },
+  "hashes": {
+    "concrete_color.png": "612e9d3757a33c53fc26dbe1c20c372df57c2e0f98430043b5429f6812bf84e8",
+    "concrete_normal.png": "846da165e0218c41304d4b03d41395f115576e90f260fc4a4da54e0a5903aa01",
+    "concrete_rough.png": "261d4da6cd16a0c60ea55d7d4bbb3904a033abdcba86ef9ef0ea19797885ecb7",
+    "daylight.hdr": "fd94c84997b8a3c353b62c2125a9b44e19509956986a126e472684432a02d798",
+    "paper_color.png": "ddd976efe4fb412284cd4470ad69410f2c81383a797f60404a330cbe0b5cc117",
+    "paper_rough.png": "862b96254793a65896b5eb740cdeab4b76937bd7e676b8c6f9f45368412ce870",
+    "weave.png": "4cba257feb2443a32432fac0ea480d9b3d00c5841d1f33deb5133c20bcf0675d"
+  }
+}

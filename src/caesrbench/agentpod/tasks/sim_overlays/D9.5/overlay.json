@@ -1,0 +1,20 @@
+{
+ "files": {
+  "caesrbench/tasks/d9_5_absolem/assets/public_rules.json": {
+   "replaces_sha256": "3a9dfefb76d68640e5d88d0a5203b908056c8f44db09a18f1d73ba13195ef173",
+   "sha256": "3eea2277bdbfb4debffe282e989bf5c7bf272117ac41fcf1e784642b6fb76881"
+  },
+  "caesrbench/tasks/d9_5_absolem/interface.py": {
+   "replaces_sha256": "2b0e16a1e20008b7b7b6c263adeb92bfb3587ea60db64f0dec581a27a7834fb9",
+   "sha256": "6fb4ba064d0df513df521d8cc6c41d057201076f43ce656bc143d5dc55f3498f"
+  },
+  "caesrbench/tasks/d9_5_absolem/task.py": {
+   "replaces_sha256": "2f1e283b860558d11ecdc714eb846b7c42728a6a3451bfe3e0748b3530a21c24",
+   "sha256": "144cd965a246e727295265aaeaa11ed74f674aad10ae50d8b4f3a444091005dd"
+  }
+ },
+ "reason": "D9.5 scoring aligned with D9.1-D9.4: terrain checkpoints become historical once held for 21 consecutive samples (scoring id v5), and the D9.5-only fault/timeout success disqualification is removed. The public rules file follows: scoring id v5, and its status line no longer says that the hidden combinations are unqualified (all six cases were traversed by a privileged-state reference policy).",
+ "schema": "c3-sim-overlay-v1",
+ "set": "D9.5",
+ "version": "r1"
+}

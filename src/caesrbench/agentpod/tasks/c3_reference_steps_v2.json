@@ -1,0 +1,54 @@
+{
+  "completion_max": 60,
+  "efficiency_max": 40,
+  "note": "Version c3-reference-steps-v2 changes only two rows of c3-reference-steps-v1 (c3_reference_steps.json, sha256 75401aa32e4a28f2a394e09bbd2c0a622eabdf4eb4cda400a808b0789fd44539, kept unchanged for re-scoring older records): D9.3 200 -> 150 and D8.3 900 -> 800; the other 13 tasks are the same as in v1. Reason: with v1, gpt-6-astra reached the full score on D9.3, and no model is to reach the full efficiency score. As in v1, the values are arithmetic lower-bound estimates, not simulated; D7.1, D7.2, D7.4 and D8.1 had no successful run when the v1 values were set: re-calibrate them once the rollout has produced successful runs.",
+  "schema": "caesrbench-agentpod/c3-reference-steps/1",
+  "tasks": {
+    "D7.1": {
+      "reference": 1000
+    },
+    "D7.2": {
+      "reference": 300
+    },
+    "D7.3": {
+      "reference": 200
+    },
+    "D7.4": {
+      "reference": 700
+    },
+    "D7.5": {
+      "reference": 200
+    },
+    "D8.1": {
+      "reference": 500
+    },
+    "D8.2": {
+      "reference": 200
+    },
+    "D8.3": {
+      "reference": 800
+    },
+    "D8.4": {
+      "reference": 200
+    },
+    "D8.5": {
+      "reference": 300
+    },
+    "D9.1": {
+      "reference": 200
+    },
+    "D9.2": {
+      "reference": 400
+    },
+    "D9.3": {
+      "reference": 150
+    },
+    "D9.4": {
+      "reference": 500
+    },
+    "D9.5": {
+      "reference": 500
+    }
+  },
+  "version": "c3-reference-steps-v2"
+}

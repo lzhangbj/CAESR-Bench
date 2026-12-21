@@ -1,0 +1,234 @@
+{
+  "schema": "c2-observations-1",
+  "coordinates": {
+    "quaternion": "WXYZ",
+    "origin": "free-root body origins; fixed atlas/world transforms",
+    "units": "SI"
+  },
+  "output_clock": {
+    "frames": 121,
+    "output_hz": 20,
+    "details": "TASK_DETAILS.md"
+  },
+  "files": [
+    {
+      "path": "demos/B0_matched/controls.npz",
+      "sha256": "7e509b0135b87d4621812d18c0577424e38dfb33b7603c4adec95b4f5e4c7e44",
+      "role": "public observation/control; per-demo timestamps/cameras define physical time and view"
+    },
+    {
+      "path": "demos/B0_matched/oblique.mp4",
+      "sha256": "6664ec72d26bf401172fcb9fb31b1b873d1de9ad034ad90016197bcf0837ccbf",
+      "role": "public observation/control; per-demo timestamps/cameras define physical time and view"
+    },
+    {
+      "path": "demos/B0_matched/oblique_camera.json",
+      "sha256": "b8bc0c524e43060cedbf7d48efd888322804200aca98b97075ecb6a4cb0def82",
+      "role": "public observation/control; per-demo timestamps/cameras define physical time and view"
+    },
+    {
+      "path": "demos/B0_matched/side.mp4",
+      "sha256": "a1ce27b000e8d01d0ac27b10a9bad69d82208de60b2720d4ba3021094b81a290",
+      "role": "public observation/control; per-demo timestamps/cameras define physical time and view"
+    },
+    {
+      "path": "demos/B0_matched/side_camera.json",
+      "sha256": "041318fe7ee01758a4776d3617bc032eacb071f83a8be331d190fb24d33622a1",
+      "role": "public observation/control; per-demo timestamps/cameras define physical time and view"
+    },
+    {
+      "path": "demos/B0_matched/task.json",
+      "sha256": "14c739ec4251220d14a3b03a5a862ae92938b0ffeab211ccbafc948937466294",
+      "role": "public observation/control; per-demo timestamps/cameras define physical time and view"
+    },
+    {
+      "path": "demos/B0_matched/timestamps.json",
+      "sha256": "20de6f1ed686e96d3955085a433a91fe88efcec015102f2a39ecddb91a7543ac",
+      "role": "public observation/control; per-demo timestamps/cameras define physical time and view"
+    },
+    {
+      "path": "demos/D2_pitch/controls.npz",
+      "sha256": "d9122d2e88e126293955e7da494d134ae8d252b6a8e054449f49783eac1827c4",
+      "role": "public observation/control; per-demo timestamps/cameras define physical time and view"
+    },
+    {
+      "path": "demos/D2_pitch/oblique.mp4",
+      "sha256": "514d74037c2a26da22a9a9aa5e8b978e9cd48e25258829fcd481738c37e68976",
+      "role": "public observation/control; per-demo timestamps/cameras define physical time and view"
+    },
+    {
+      "path": "demos/D2_pitch/oblique_camera.json",
+      "sha256": "b8bc0c524e43060cedbf7d48efd888322804200aca98b97075ecb6a4cb0def82",
+      "role": "public observation/control; per-demo timestamps/cameras define physical time and view"
+    },
+    {
+      "path": "demos/D2_pitch/side.mp4",
+      "sha256": "43c51b550fd3470ca50b89a509b808d34c6bac7745329d4194a4e214891d9d99",
+      "role": "public observation/control; per-demo timestamps/cameras define physical time and view"
+    },
+    {
+      "path": "demos/D2_pitch/side_camera.json",
+      "sha256": "041318fe7ee01758a4776d3617bc032eacb071f83a8be331d190fb24d33622a1",
+      "role": "public observation/control; per-demo timestamps/cameras define physical time and view"
+    },
+    {
+      "path": "demos/D2_pitch/task.json",
+      "sha256": "6dd96214a4606cb745c1800b0c0b0db629ac67f47fb408e3dd56766726884eae",
+      "role": "public observation/control; per-demo timestamps/cameras define physical time and view"
+    },
+    {
+      "path": "demos/D2_pitch/timestamps.json",
+      "sha256": "20de6f1ed686e96d3955085a433a91fe88efcec015102f2a39ecddb91a7543ac",
+      "role": "public observation/control; per-demo timestamps/cameras define physical time and view"
+    },
+    {
+      "path": "demos/D3_sway/controls.npz",
+      "sha256": "a3ca0720c6cbd7e32ca884a46c127acddd99b03b438e9e99272e817178600d6d",
+      "role": "public observation/control; per-demo timestamps/cameras define physical time and view"
+    },
+    {
+      "path": "demos/D3_sway/oblique.mp4",
+      "sha256": "9eac3e1abf73a8c6d7a7bcaa341a39851ae0ff5002c1c411014b5611afe9ff73",
+      "role": "public observation/control; per-demo timestamps/cameras define physical time and view"
+    },
+    {
+      "path": "demos/D3_sway/oblique_camera.json",
+      "sha256": "b8bc0c524e43060cedbf7d48efd888322804200aca98b97075ecb6a4cb0def82",
+      "role": "public observation/control; per-demo timestamps/cameras define physical time and view"
+    },
+    {
+      "path": "demos/D3_sway/side.mp4",
+      "sha256": "80bf8c230589a89fb6f6d55c98e34ef21dc44f7138f17f18fbd978a6645cd024",
+      "role": "public observation/control; per-demo timestamps/cameras define physical time and view"
+    },
+    {
+      "path": "demos/D3_sway/side_camera.json",
+      "sha256": "041318fe7ee01758a4776d3617bc032eacb071f83a8be331d190fb24d33622a1",
+      "role": "public observation/control; per-demo timestamps/cameras define physical time and view"
+    },
+    {
+      "path": "demos/D3_sway/task.json",
+      "sha256": "dfd15d98ec55dba10deae58c02f88c142f2fae3275da04e451ddd48e0d969d36",
+      "role": "public observation/control; per-demo timestamps/cameras define physical time and view"
+    },
+    {
+      "path": "demos/D3_sway/timestamps.json",
+      "sha256": "20de6f1ed686e96d3955085a433a91fe88efcec015102f2a39ecddb91a7543ac",
+      "role": "public observation/control; per-demo timestamps/cameras define physical time and view"
+    },
+    {
+      "path": "demos/D5_twist/controls.npz",
+      "sha256": "725126e6f79de821286afdc37427d3cb4ac1cc9623bd7babc6240d5e6366eb34",
+      "role": "public observation/control; per-demo timestamps/cameras define physical time and view"
+    },
+    {
+      "path": "demos/D5_twist/oblique.mp4",
+      "sha256": "7f9a17df6939137beb421d2355c710d942e352f4d0065753c94123bdf436c294",
+      "role": "public observation/control; per-demo timestamps/cameras define physical time and view"
+    },
+    {
+      "path": "demos/D5_twist/oblique_camera.json",
+      "sha256": "b8bc0c524e43060cedbf7d48efd888322804200aca98b97075ecb6a4cb0def82",
+      "role": "public observation/control; per-demo timestamps/cameras define physical time and view"
+    },
+    {
+      "path": "demos/D5_twist/side.mp4",
+      "sha256": "76f4486dbf3e381e8c5ec650378c525bad3b5122c5c56631a8ac682f80ea8821",
+      "role": "public observation/control; per-demo timestamps/cameras define physical time and view"
+    },
+    {
+      "path": "demos/D5_twist/side_camera.json",
+      "sha256": "041318fe7ee01758a4776d3617bc032eacb071f83a8be331d190fb24d33622a1",
+      "role": "public observation/control; per-demo timestamps/cameras define physical time and view"
+    },
+    {
+      "path": "demos/D5_twist/task.json",
+      "sha256": "b33b515ff93307dd13612dd7f7f2834ad1efff712e2eeca08f88c33bb044d3dd",
+      "role": "public observation/control; per-demo timestamps/cameras define physical time and view"
+    },
+    {
+      "path": "demos/D5_twist/timestamps.json",
+      "sha256": "20de6f1ed686e96d3955085a433a91fe88efcec015102f2a39ecddb91a7543ac",
+      "role": "public observation/control; per-demo timestamps/cameras define physical time and view"
+    },
+    {
+      "path": "demos/T1_combo/controls.npz",
+      "sha256": "aee5e26a2d740792af98171f1140bd51fb77a5c006b41c2e885aa5f66ac7bd7c",
+      "role": "public observation/control; per-demo timestamps/cameras define physical time and view"
+    },
+    {
+      "path": "demos/T1_combo/oblique.mp4",
+      "sha256": "835529860dfccc700322ef440c6b15d7a7c952cc1c3478e39cc7b988d634fbe5",
+      "role": "public observation/control; per-demo timestamps/cameras define physical time and view"
+    },
+    {
+      "path": "demos/T1_combo/oblique_camera.json",
+      "sha256": "b8bc0c524e43060cedbf7d48efd888322804200aca98b97075ecb6a4cb0def82",
+      "role": "public observation/control; per-demo timestamps/cameras define physical time and view"
+    },
+    {
+      "path": "demos/T1_combo/side.mp4",
+      "sha256": "12ef2254cb7f3266d7a196e5e706765aed5e1bfb768417fb11a0acbc4166e4a0",
+      "role": "public observation/control; per-demo timestamps/cameras define physical time and view"
+    },
+    {
+      "path": "demos/T1_combo/side_camera.json",
+      "sha256": "041318fe7ee01758a4776d3617bc032eacb071f83a8be331d190fb24d33622a1",
+      "role": "public observation/control; per-demo timestamps/cameras define physical time and view"
+    },
+    {
+      "path": "demos/T1_combo/task.json",
+      "sha256": "af9927feffda2fe69a5a9826b3841b7d27d28731e4eeec21bd63c4567d057d68",
+      "role": "public observation/control; per-demo timestamps/cameras define physical time and view"
+    },
+    {
+      "path": "demos/T1_combo/timestamps.json",
+      "sha256": "20de6f1ed686e96d3955085a433a91fe88efcec015102f2a39ecddb91a7543ac",
+      "role": "public observation/control; per-demo timestamps/cameras define physical time and view"
+    },
+    {
+      "path": "demos/T2_replant/controls.npz",
+      "sha256": "aa76504670c67095166fa3de3210b24a06bb5b2360ad46c4625dab1027851277",
+      "role": "public observation/control; per-demo timestamps/cameras define physical time and view"
+    },
+    {
+      "path": "demos/T2_replant/oblique.mp4",
+      "sha256": "b51ad0f9f168f179dca7e10f6f1bb566bbc7115b0c093ed1fe09351cf30fbd5b",
+      "role": "public observation/control; per-demo timestamps/cameras define physical time and view"
+    },
+    {
+      "path": "demos/T2_replant/oblique_camera.json",
+      "sha256": "b8bc0c524e43060cedbf7d48efd888322804200aca98b97075ecb6a4cb0def82",
+      "role": "public observation/control; per-demo timestamps/cameras define physical time and view"
+    },
+    {
+      "path": "demos/T2_replant/side.mp4",
+      "sha256": "a7935305ed8913b8dfd7454bdde7ae590c7edda141b02e7ea5f02722ce2a22e0",
+      "role": "public observation/control; per-demo timestamps/cameras define physical time and view"
+    },
+    {
+      "path": "demos/T2_replant/side_camera.json",
+      "sha256": "041318fe7ee01758a4776d3617bc032eacb071f83a8be331d190fb24d33622a1",
+      "role": "public observation/control; per-demo timestamps/cameras define physical time and view"
+    },
+    {
+      "path": "demos/T2_replant/task.json",
+      "sha256": "bf1f011aab60df552d6582f10a62f3f246e67d02ab7d01a20de7e74b2fd2ae57",
+      "role": "public observation/control; per-demo timestamps/cameras define physical time and view"
+    },
+    {
+      "path": "demos/T2_replant/timestamps.json",
+      "sha256": "20de6f1ed686e96d3955085a433a91fe88efcec015102f2a39ecddb91a7543ac",
+      "role": "public observation/control; per-demo timestamps/cameras define physical time and view"
+    }
+  ],
+  "corpus_version": "c2-core12-v1",
+  "demo_cases": [
+    "B0_matched",
+    "D2_pitch",
+    "D3_sway",
+    "D5_twist",
+    "T1_combo",
+    "T2_replant"
+  ]
+}

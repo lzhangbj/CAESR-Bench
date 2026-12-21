@@ -1,0 +1,35 @@
+{
+  "version": "c4-instructions-v1",
+  "task_id": "D10.1",
+  "title": "D10.1 — Changed physical workbench, simulator-source form",
+  "source_prompt_sha256": "3e7abce568a5ba33054a10c2e6a1d19c3e8824232aee57ab79832b23f5e87204",
+  "supplied": "- The complete executable original simulator source under `src/` (the package\n  `src/caesrbench/tasks/d10_1_workbench`; the physical quantities of the original world are\n  the numbers written in its modelling code) and the robot, gripper and visual assets under\n  `artifacts/`.\n- Three recorded control sequences under `records/01`, `02` and `03`, lasting\n  9, 9 and 10 physical seconds. The total is 28 seconds.\n- For each sequence: `commands.npz`, `reset.json`, `configuration.json`,\n  `record.json`, `cameras.json`, `frame_times.npy`, and paired `old/` and `new/`\n  RGB recordings from `inspection` and `wrist` cameras. The recordings named \"old\"\n  show the original world; those named \"new\" show the changed world.\n- A local simulator SDK and runtime instructions in `INTERFACE.md` and `RUNTIME.md`.\n\nEach old/new pair executes identical commands with identical timing and the same\npublic initialization recipe. The two cameras record the same execution; twelve\nvideo files represent three paired control sequences, not twelve experiments.\nThe initial settling interval is included in the controls and duration. There is\nno unrecorded warm-up or intermediate reset. Different sequences can have\npublicly declared configurations; these are identical within each pair.\n\nThe recordings are fixed target evidence. There is no new-world query API.\nYou receive no target poses, velocities, force traces, contact labels, depth,\nsegmentation or frame-by-frame wrist-camera world poses. Commands are desired\ninputs, not measurements of actual motion. Mount calibration and original-model\nvalues are public information, not additional target measurements.",
+  "boundaries": "The changed world uses the same model equations and structure as the original; it\ndiffers only in some of the numeric physical quantities written in the modelling code.\nThe changes are among the physical quantities of the model; geometry, layout, cameras,\nimage encoding, numerical integrator settings, the supplied commands and the\ninitialization recipes are not changed. You may edit these locally for investigation, but doing so does not\nchange the supplied target evidence. Inspect the original source for units and\ndefinitions; the model's engineering approximations are authoritative.",
+  "interface_sections": [
+    {
+      "title": "Controls, calibration and replay",
+      "text": "Controls are held for 0.02 s per row; six joint-position targets are radians.\nThe seventh column is the gripper position command in [0,255]. The optional eighth\nis the angular fixed-tendon generalized drive cap in [0,5] N m, not fingertip force.\nThe supplied controls all have eight columns. The controller law, gains, limits\nand compensation are specified by the original model and runtime source.\n\nIntegration step: 0.0005 s. Each camera: 960 x 720 lossless RGB at 50 fps.\nUse frame_times.npy: frame 0 is at 0.01 s. Frame k is at 0.01 + 0.02*k s.\nRecords 01/02 contain 450 frames per view; record 03 contains 500. Each row of\ncommands is one executed interval; no extra endpoint command is executed.\nOld/new share cameras, times and control arrays. A fixed mount is not a fixed\nworld pose for the wrist camera; its installation is public, its target trajectory\nis not supplied. No depth or numeric target sensor channels are provided.\n\nConfiguration drawer_ballast_kg installs a rigid steel plate of width 0.40 m\nand length 0.30 m. Its thickness is mass/(0.40*0.30*7870), using steel density\n7870 kg/m3. Two visible clamps each weigh 0.08 kg. Record 01 uses 40 kg and\nrecord 02 uses 1 kg. Loose tools are placed on the tabletop by the public reset\nrecipe to avoid intersection with the plate. Both worlds use exactly the same\nrecord construction. Initial settling is included in the recorded controls.\n\nThe source uses SI units: lengths m, masses kg, time s, angles rad, forces N,\ntorques N m. Viscous joint coefficients have force or torque times seconds per\nmetre or radian; friction coefficients are dimensionless. Read the complete\nsource for each quantity's definition and any actuator transmission convention."
+    },
+    {
+      "title": "Calls the evaluation uses (keep them)",
+      "text": "The evaluation imports your directory /work/submission/sim as a Python package under a private\nname (only files inside it; use relative imports such as `from .model import ...`; the runtime's\nown packages such as numpy, scipy and mujoco are available, the robot assets are at the same\n/public path) and uses only these calls, with these meanings:\n\n```python\nfrom <package>.runtime import World\nw = World(timestep=0.0005, configuration=cfg)    # cfg: the sequence's public scene configuration\nw.reset(arm_q, warmup=0.0, initial_joints=..., initial_bodies=...)   # the sequence's reset recipe\nw.step(row, 0.02)        # row: 6 joint targets, gripper [0,255], drive cap [0,5]; 40 steps of 0.0005 s\nw.model, w.data          # the mujoco.MjModel / mujoco.MjData of the world\n```\n\nAfter each control row it reads `w.data.qpos` and computes, with `mujoco.mj_kinematics`, the\nworld positions of points fixed to bodies of the model (among them `drawer`, `lid`, `latch_left`,\n`latch_right`, `tray`, `staging_block`, `pliers`, `pliers_other`, `bearing_0`, `socket_0` and the\ngripper finger pads); keep these body names. Rendering is not used. Each test sequence runs in its\nown process with a wall-time limit of about 5 times what the original simulator needs for it (at\nleast 60 s); keep the simulation speed comparable to the original."
+    }
+  ],
+  "quickstart": "import sys\nsys.path.insert(0, '/work/submission')\nfrom sim.replay import replay_record\nresult = replay_record('/public/records/01')",
+  "evidence_sources": [
+    "records/01",
+    "records/02",
+    "records/03"
+  ],
+  "samples": 8,
+  "optimization_guidance": "c4-optimization-v2",
+  "development_seconds": 3600,
+  "scoring_disclosure": "c4-private-scoring-v1",
+  "score_binding": {
+    "version": "c4-score-binding-v1",
+    "policy_id": "c4-score-20261108-a"
+  },
+  "module": "d10_1_workbench",
+  "submission_path": "/work/submission/sim/",
+  "trial": "submit the modified simulator source"
+}

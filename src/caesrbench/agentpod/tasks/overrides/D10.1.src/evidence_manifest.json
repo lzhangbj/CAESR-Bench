@@ -1,0 +1,21 @@
+{
+  "instruction_index": {
+    "version": "c4-instructions-v1",
+    "task_id": "D10.1",
+    "access": "fixed_paired_rgb",
+    "sources": [
+      {
+        "path": "records/01",
+        "kind": "directory"
+      },
+      {
+        "path": "records/02",
+        "kind": "directory"
+      },
+      {
+        "path": "records/03",
+        "kind": "directory"
+      }
+    ]
+  }
+}

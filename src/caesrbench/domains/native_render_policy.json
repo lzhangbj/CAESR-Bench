@@ -1,0 +1,379 @@
+{
+  "version": "d1.5-native-render-v1",
+  "blender": "4.5.3",
+  "nodes": [
+    {
+      "name": "Render Layers",
+      "type": "CompositorNodeRLayers",
+      "inputs": [],
+      "layer": "main_scene"
+    },
+    {
+      "name": "Render Layers.001",
+      "type": "CompositorNodeRLayers",
+      "inputs": [],
+      "layer": "fog"
+    },
+    {
+      "name": "Composite",
+      "type": "CompositorNodeComposite",
+      "inputs": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "use_alpha": true
+    },
+    {
+      "name": "Color Balance",
+      "type": "CompositorNodeColorBalance",
+      "inputs": [
+        1.0,
+        [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        0.0,
+        [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        1.0,
+        [
+          0.9612634778022766,
+          0.9043029546737671,
+          0.8295835256576538,
+          1.0
+        ],
+        1.0,
+        [
+          1.0209910869598389,
+          1.0935600996017456,
+          1.2000000476837158,
+          1.0
+        ],
+        0.0,
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        1.0,
+        [
+          1.040297508239746,
+          1.1058241128921509,
+          1.205424189567566,
+          1.0
+        ],
+        1.0,
+        [
+          1.0209910869598389,
+          1.0935600996017456,
+          1.2000000476837158,
+          1.0
+        ],
+        6500.0,
+        10.0,
+        6500.0,
+        10.0
+      ],
+      "correction_method": "LIFT_GAMMA_GAIN",
+      "lift": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "gamma": [
+        0.9612634778022766,
+        0.9043029546737671,
+        0.8295835256576538
+      ],
+      "gain": [
+        1.0209910869598389,
+        1.0935600996017456,
+        1.2000000476837158
+      ]
+    },
+    {
+      "name": "Mix",
+      "type": "ShaderNodeMix",
+      "inputs": [
+        1.0,
+        [
+          0.5,
+          0.5,
+          0.5
+        ],
+        0.0,
+        0.0,
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "blend_type": "ADD",
+      "data_type": "RGBA",
+      "clamp_factor": false,
+      "clamp_result": false
+    },
+    {
+      "name": "RGB Curves",
+      "type": "CompositorNodeCurveRGB",
+      "inputs": [
+        0.6387665271759033,
+        [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "mapping": {
+        "black_level": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "white_level": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "use_clip": true,
+        "curves": [
+          [
+            {
+              "location": [
+                0.0,
+                0.0
+              ],
+              "handle_type": "AUTO"
+            },
+            {
+              "location": [
+                0.4449339509010315,
+                0.550000011920929
+              ],
+              "handle_type": "AUTO"
+            },
+            {
+              "location": [
+                1.0,
+                1.0
+              ],
+              "handle_type": "AUTO"
+            }
+          ],
+          [
+            {
+              "location": [
+                0.0,
+                0.0
+              ],
+              "handle_type": "AUTO"
+            },
+            {
+              "location": [
+                0.5154184699058533,
+                0.4750000238418579
+              ],
+              "handle_type": "AUTO"
+            },
+            {
+              "location": [
+                1.0,
+                1.0
+              ],
+              "handle_type": "AUTO"
+            }
+          ],
+          [
+            {
+              "location": [
+                0.0,
+                0.0
+              ],
+              "handle_type": "AUTO"
+            },
+            {
+              "location": [
+                0.5198245048522949,
+                0.47999995946884155
+              ],
+              "handle_type": "AUTO"
+            },
+            {
+              "location": [
+                1.0,
+                1.0
+              ],
+              "handle_type": "AUTO"
+            }
+          ],
+          [
+            {
+              "location": [
+                0.0,
+                0.0
+              ],
+              "handle_type": "AUTO"
+            },
+            {
+              "location": [
+                0.2290748655796051,
+                0.35499998927116394
+              ],
+              "handle_type": "AUTO"
+            },
+            {
+              "location": [
+                0.6828192472457886,
+                0.8499997854232788
+              ],
+              "handle_type": "AUTO"
+            },
+            {
+              "location": [
+                1.0,
+                1.0
+              ],
+              "handle_type": "AUTO"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "name": "Reroute",
+      "type": "NodeReroute",
+      "inputs": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    }
+  ],
+  "links": [
+    [
+      "Reroute",
+      0,
+      "Composite",
+      0
+    ],
+    [
+      "Color Balance",
+      0,
+      "Reroute",
+      0
+    ],
+    [
+      "Render Layers.001",
+      0,
+      "RGB Curves",
+      1
+    ],
+    [
+      "Render Layers",
+      0,
+      "Mix",
+      6
+    ],
+    [
+      "RGB Curves",
+      0,
+      "Mix",
+      7
+    ],
+    [
+      "Mix",
+      2,
+      "Color Balance",
+      1
+    ]
+  ],
+  "cycles": {
+    "max_bounces": 12,
+    "diffuse_bounces": 4,
+    "glossy_bounces": 4,
+    "transmission_bounces": 12,
+    "volume_bounces": 4,
+    "transparent_max_bounces": 14,
+    "use_adaptive_sampling": true,
+    "adaptive_threshold": 0.009999999776482582,
+    "adaptive_min_samples": 0,
+    "use_denoising": true,
+    "denoiser": "OPENIMAGEDENOISE",
+    "denoising_input_passes": "RGB_ALBEDO_NORMAL",
+    "denoising_prefilter": "ACCURATE",
+    "dicing_rate": 2.0,
+    "max_subdivisions": 10,
+    "offscreen_dicing_scale": 6.0,
+    "volume_step_rate": 1.0,
+    "volume_max_steps": 1024,
+    "sample_clamp_direct": 0.0,
+    "sample_clamp_indirect": 10.0,
+    "pixel_filter_type": "BLACKMAN_HARRIS",
+    "film_exposure": 1.0,
+    "light_sampling_threshold": 0.009999999776482582,
+    "use_light_tree": false,
+    "use_fast_gi": false,
+    "blur_glossy": 1.0
+  },
+  "view_transform": "Filmic",
+  "look": "Medium High Contrast",
+  "exposure": 1.0,
+  "gamma": 1.0,
+  "samples": 128,
+  "fog_samples": 100
+}

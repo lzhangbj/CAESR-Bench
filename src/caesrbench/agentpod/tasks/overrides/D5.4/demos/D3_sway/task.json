@@ -1,0 +1,19 @@
+{
+  "case_id": "D3_sway",
+  "role": "public_development_demo",
+  "model_file": "../../model.json",
+  "initial_state_file": "../../initial_state.json",
+  "controls_file": "controls.npz",
+  "horizon_s": 6.0,
+  "fps": 20,
+  "dt_s": 0.00025,
+  "video_provenance": {
+    "source": "c2-core12-v1 actual complete reference response",
+    "source_dt_s": 0.00025,
+    "render_blender": "4.5.3 LTS",
+    "render_samples": 32,
+    "frames": 121,
+    "fps": 20
+  },
+  "output": "time_s[121], qpos[121,32], qvel[121,30]"
+}

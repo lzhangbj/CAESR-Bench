@@ -1,0 +1,12 @@
+{
+ "files": {
+  "caesrbench/tasks/d7_1_tool_assembly/interface_mixer_quick.py": {
+   "replaces_sha256": "07f2b6cd92e7e4b1856e7aa3f46e32baee4359327220e3131d228b6fe981309f",
+   "sha256": "0fcd21d2022f21ee3a330e84781dde5c7810ed3603bfb8a2520ff219d270c99a"
+  }
+ },
+ "reason": "Keep the first exception of an invalid D7.1 step as fault in the episode result so that an invalid episode can be attributed.",
+ "schema": "c3-sim-overlay-v1",
+ "set": "D7.1",
+ "version": "r1"
+}

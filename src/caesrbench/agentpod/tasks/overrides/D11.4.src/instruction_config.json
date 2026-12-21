@@ -1,0 +1,29 @@
+{
+  "version": "c4-instructions-v1",
+  "task_id": "D11.4",
+  "title": "D11.4 — Reproduce a changed powered boat in simulator source from onboard visual experiments",
+  "supplied": "The complete executable original world, its source, geometry/assets, actuator laws, initial state and camera calibration are supplied. interface.json describes the controls and observations. A separately isolated changed world is available through the task FileClient. The changed world's files and internal state are private.",
+  "boundaries": "The changed world uses the same model structure, integrator and controls as the original; it differs only in the values of one or more numeric physical quantities.\nThe original simulator is fully available for inspection and local experiments; the changed world's state and the scoring implementation are private.",
+  "interface_sections": [
+    {
+      "title": "Physical interaction and observations",
+      "text": "### Controls and observations\n\nOne action is `[shaft_command_rad_s, rudder_command_rad]`: shaft in `[0,100]`, rudder in\n`[-25°,25°]` expressed in radians. Each action advances exactly 0.05 simulated seconds\nusing ten fixed 0.005-second RK4 steps. Out-of-range actions are rejected, not clipped.\nThe actuator response is finite; commanded and actual shaft/rudder values can differ.\n\nEach episode permits **200 actions / 10 simulated seconds**. This count limit keeps\nexperiments in the approved open-water regime; there is no collision or grounding model.\nThe hidden target permits one continuous trajectory of at most 200 actions total.\nReset and rewind are disabled; reaching the horizon cannot be undone.\nLocal original-world and edited-source experiments may still reset.\n\nObservations contain only `tick`, `time_s`, input-driven shaft/rudder telemetry and one\n800×450 lossless RGB image named `ego`. The forward camera is rigidly mounted on the boat;\nit follows heave, roll, pitch and yaw without stabilization. Its fixed body transform and\nintrinsics are public. World-space pose, IMU, velocity, force, distance and collision\nevents are not returned. Camera choice, target-state writes and target rewind are unavailable.\n\nThe world pauses between actions. `observe()` does not advance it. `execute(actions)`\naccepts 1–100 actions and returns only the final observation. A batch with an invalid\naction or exceeding the episode's remaining action count is rejected in full.\n\n### Target client\n\n```python\nfrom caesrbench.tasks.d11_4_surface_craft_v2.file_client import FileClient\nclient = FileClient()\nfirst = client.observe()\nreply = client.step([60.0, 0.0])\nrgb = reply['observation']['cameras']['ego']['rgb']  # uint8 H×W×3\nremaining = client.get_time()\n# Hidden target reset is disabled.\n```\n\nState-changing requests carry an episode and expected tick. Stale requests are rejected.\nRequest IDs bind exact requests. On transport uncertainty retry the exact request with\nthe same ID and state fields; never issue an uncertain action under a new ID. Four recent\nreplies are retained; older used IDs remain tombstoned and cannot execute again.\nThere are at most 32768 distinct requests per session. A simulator/observation failure\ninvalidates the run; hidden reset is unavailable. Report infrastructure failures rather than\ntreating them as target evidence.\n\nResponses are published as soon as simulation, rendering, encoding and packet writing complete. No artificial minimum response delay is added. Transport and all computation consume the existing wall-clock deadline. Infrastructure failures are reported separately; retries do not renew the deadline. The current whole-request compute ceilings are specified in the request-limit section above. Cold initialization and transfer consume actual elapsed time.\n\n### Local simulation\n\n```python\nfrom caesrbench.tasks.d11_4_surface_craft_v2.world import World\nwith World() as original:\n    original.step([60.0, 0.0])\n    observation = original.observe()  # local RGB is lossless PNG bytes\n```\n\nTo run an edited copy locally, put the directory that contains your copy of the `caesrbench`\ntree first on `sys.path`, or load your package copy directly. Use the exact provided numerical settings, Blender 4.5.3 LTS, Cycles CUDA,\n8 samples and GPU OpenImageDenoise. Local model state is accessible; target state is not."
+    }
+  ],
+  "quickstart": "from caesrbench.tasks.d11_4_surface_craft_v2.file_client import FileClient\nclient = FileClient()\nreply = client.observe()  # live target; choose subsequent experiments yourself",
+  "evidence_sources": [
+    "interface.json"
+  ],
+  "samples": 8,
+  "response_release": "immediate-v1",
+  "response_compute_policy": "request-60s-v1",
+  "interaction_policy": "c4-hidden-no-reset-v1",
+  "optimization_guidance": "c4-optimization-v2",
+  "development_seconds": 3600,
+  "scoring_disclosure": "c4-private-scoring-v1",
+  "score_binding": {
+    "trial": "The scoring of this trial is described in TASK.md."
+  },
+  "module": "d11_4_surface_craft_v2",
+  "submission_path": "/work/submission/sim"
+}

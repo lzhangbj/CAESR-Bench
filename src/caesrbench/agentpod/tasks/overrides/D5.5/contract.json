@@ -1,0 +1,341 @@
+{
+  "schema": "harbor-c2-public-v1",
+  "task_id": "D5.5",
+  "task_version": "d5-interface-v2",
+  "interface_profile": "fluid_contact_plugin",
+  "submission": {
+    "check_policy": {
+      "kind": "fluid_contact_plugin",
+      "max_bytes": 5368709120,
+      "require_summary": false,
+      "required_files": [
+        "fluid.py",
+        "contact.cpp"
+      ],
+      "max_files": null
+    },
+    "explicit_submit_required": true,
+    "check_is_submission": false,
+    "total_unfolded_bytes": 5368709120,
+    "auxiliary_files": "Any regular code, data, configuration or weight files",
+    "accepted_is_accuracy_success": false,
+    "integrity": "No links, special files, escaping paths or changing frozen bytes"
+  },
+  "responsibilities": {
+    "provided": "Public water-internal and wall/piston support, geometry/reset/controls; public SDK source may be reused or overridden.",
+    "agent": "Fluid/free-body reciprocal coupling and native rigid contact; Taichi sample/divergence/pressure/operator/viscosity/reaction callbacks and contact cache ABI."
+  },
+  "units_and_coordinates": {
+    "quaternion": "XYZW",
+    "origin": "Raw mesh origins are converted to scoring centers of mass; own raw previews retain mesh origins",
+    "units": "SI"
+  },
+  "output_schema": {
+    "frames": 201,
+    "output_hz": 20,
+    "details": "TASK_DETAILS.md"
+  },
+  "state_lifecycle": "New instance per case. Preserve warm-start and factor/reduction order; trial versus final reaction accumulation follows SDK. Fixed-iteration failures terminate; no generic rejected-step rollback.",
+  "tools": {
+    "capabilities": "Commands run in an ordinary terminal; all time counts against the one deadline. The public demo runner is `run_demo PUBLIC_DEMO_ID [duration]`; use the delivered public demo inventory; write the submission in /work/submission and notes anywhere under /work; inspect PNGs with your own image viewing. Development includes compilation and tools; no request/demo count cap. No reference scores.",
+    "public_run": "run_demo demo_surge 0.05 (public demo runner /public/run_demo DEMO_ID [DURATION]; up to 10 s)"
+  },
+  "stages": {
+    "development": {
+      "cpu": 16,
+      "ram_gib": 32.0,
+      "gpu": 1,
+      "storage_gib": 64.0,
+      "runtime_gib": 24.0,
+      "seconds": 3600,
+      "budget_scope": "development",
+      "shared_scope_limit_seconds": null,
+      "inner_limits": {}
+    },
+    "simulation": {
+      "cpu": 16,
+      "ram_gib": 32.0,
+      "gpu": 1,
+      "storage_gib": 64.0,
+      "runtime_gib": 24.0,
+      "seconds": 1200,
+      "budget_scope": "case_execution",
+      "shared_scope_limit_seconds": 1200,
+      "inner_limits": {}
+    },
+    "scoring": {
+      "cpu": 16,
+      "ram_gib": 32.0,
+      "gpu": 1,
+      "storage_gib": 64.0,
+      "runtime_gib": 24.0,
+      "seconds": 600,
+      "budget_scope": "judge_case",
+      "shared_scope_limit_seconds": null,
+      "inner_limits": {}
+    }
+  },
+  "metric": {
+    "metric_version": "c2-observable-v1:D5.5",
+    "core": "c2-observable-v1",
+    "units": "Fixed body surface points plus 20 fixed x regions on each 80/160 mm deposited volume/velocity grid; no particle-ID matching",
+    "temporal_operator": "mean future raw errors before any clipping or curve; t=0 validated but excluded",
+    "scales": "body points 27.20 mm, volume regions 0.009054 (relative L1), velocity regions 0.03216 m/s (official score). Each scored group has the metric scale max(3 x p, 0.05 x m): p = 4.323 mm is the size of one pixel of the finest public demonstration view at the scored objects, and m is the error of the prediction that holds the initial state unchanged to the end (weighted mean over the worst 25% of the group, averaged over the 12 evaluation cases): body points 544.0 mm, volume regions 0.1811 (relative L1), velocity regions 0.6431 m/s. Volume regions and velocity regions have no pixel equivalent and use 0.05 x m only. Curve, tails, weights and case aggregation are unchanged.",
+    "weights": "Body/volume/velocity 50/25/25; bodies equal, grids equal, fixed regions equal; exact weighted tail.",
+    "curve": "100/(1+error/scale)",
+    "primary_tail": 0.25,
+    "report_tails": [
+      0.1,
+      0.25,
+      0.5,
+      1.0
+    ],
+    "legacy": "v0.3 reference-only velocity denominators retained; false motion contributes nonnegative error. Report old per-frame clipped linear score separately.",
+    "invalid": "whole case zero; trusted-reference/infrastructure failure has no complete overall",
+    "comparability": "Shared score convention, not equal task difficulty; no scale fitted to pilot scores"
+  },
+  "evaluation_case_count": 12,
+  "lifecycle": {
+    "development_seconds": 3600,
+    "finalization_inside_budget": true,
+    "network": false,
+    "acceptance": "freeze same checked files; no post-submit mutation; does not establish accuracy"
+  },
+  "common_operations": {
+    "inspect_task": "`python3 /public/c2_tools.py inspect` prints contract.json; the public demonstration index is in /public",
+    "run_demo": "`run_demo DEMO_ID [DURATION]` (public script /public/run_demo; validity and summary, no score)",
+    "check_submission": {
+      "levels": [
+        "package",
+        "interface"
+      ],
+      "result": "`python3 /public/c2_tools.py package-check /work/submission`: checked/not_checked; no submission implied"
+    },
+    "check_output": "`python3 /public/c2_tools.py output-check PATH [--input PUBLIC_REQUEST]` validates your own output; reference accuracy is not implied",
+    "get_time": "`caesrbench-time` shows the fixed deadline and the time remaining",
+    "submit": "`caesrbench-submit` hands in the current content of /work/submission; the session continues, the last accepted submission is evaluated, and `caesrbench-finish` ends the session early",
+    "finish": "`caesrbench-finish` ends the session before the deadline; it works only after a submission has been accepted"
+  },
+  "common_time_policy": {
+    "formal_seconds": 3600,
+    "diagnostic_seconds": 900,
+    "elapsed_reminder_seconds": 1200,
+    "remaining_warning_seconds": 600,
+    "retries_reset_deadline": false,
+    "development_total_budget": "deadline_only",
+    "cumulative_token_limit": null,
+    "model_request_limit": null,
+    "public_test_count_limit": null,
+    "per_response_tokens": "Model adapter capability, not a task budget",
+    "tool_duration": "Requested duration bounded by remaining development time",
+    "finalization_notice_is_restriction": false,
+    "included": [
+      "reasoning",
+      "tools",
+      "compilation",
+      "public runs",
+      "submission finalization"
+    ],
+    "extra_five_minute_warning": false
+  },
+  "common_metric": {
+    "report_fractions": [
+      0.1,
+      0.25,
+      0.5,
+      1.0
+    ],
+    "score_units": "percent",
+    "primary_metric": "scores.tail_25.avg",
+    "columns": [
+      "ordinary",
+      "challenging",
+      "avg"
+    ],
+    "groups": {
+      "ordinary": 6,
+      "challenge": 6
+    },
+    "demo_count": 6,
+    "within_case": "Preserve native temporal errors, tau, weights and tail boundary",
+    "across_cases": "Equal fixed means within each group; avg=(ordinary+challenging)/2",
+    "incomplete": "No primary score for missing cases or infrastructure failure"
+  },
+  "feedback_policy": {
+    "private_reference_access": false,
+    "public_numeric_feedback": false,
+    "description": "Public validity and own-output diagnostics; no private accuracy feedback."
+  },
+  "qualification_stages": [
+    "technical_admission",
+    "agent_smoke",
+    "formal_launch_admission",
+    "formal_eval"
+  ],
+  "corpus_version": "c2-core12-v1",
+  "demo_cases": [
+    "demo_surge",
+    "demo_cross",
+    "demo_left",
+    "demo_phase",
+    "demo_stop",
+    "demo_mixed"
+  ],
+  "case_groups": {
+    "ordinary": [
+      "ordinary_left",
+      "ordinary_right",
+      "ordinary_same_a",
+      "ordinary_same_b",
+      "ordinary_cross_a",
+      "ordinary_cross_b"
+    ],
+    "challenge": [
+      "test_phase",
+      "test_reverse",
+      "challenge_phase_b",
+      "challenge_reverse_b",
+      "challenge_mixed_a",
+      "challenge_mixed_b"
+    ]
+  },
+  "case_weights": {
+    "ordinary_left": 0.08333333333333333,
+    "ordinary_right": 0.08333333333333333,
+    "ordinary_same_a": 0.08333333333333333,
+    "ordinary_same_b": 0.08333333333333333,
+    "ordinary_cross_a": 0.08333333333333333,
+    "ordinary_cross_b": 0.08333333333333333,
+    "test_phase": 0.08333333333333333,
+    "test_reverse": 0.08333333333333333,
+    "challenge_phase_b": 0.08333333333333333,
+    "challenge_reverse_b": 0.08333333333333333,
+    "challenge_mixed_a": 0.08333333333333333,
+    "challenge_mixed_b": 0.08333333333333333
+  },
+  "required_reading": [
+    "contract.json",
+    "inputs.json",
+    "TASK_DETAILS.md",
+    "SDK.md",
+    "METRIC.md"
+  ],
+  "publication_version": "harbor-c2-public-v1",
+  "harbor_stages": {
+    "development": {
+      "stage_id": "development",
+      "kind": "development",
+      "role": "untrusted_agent",
+      "active_seconds": 3600,
+      "resources": {
+        "cpu_limit": 16,
+        "cpu_request": 16,
+        "gpu_count": 1,
+        "gpu_types": [
+          "H100 80GB"
+        ],
+        "memory_limit_mib": 32768,
+        "memory_request_mib": 32768,
+        "runtime_mib": 24576,
+        "workspace_mib": 65536
+      },
+      "resource_group": "development",
+      "budget_scope": "development",
+      "concurrency": 1,
+      "depends_on": [
+        "prepare"
+      ]
+    },
+    "compile": {
+      "stage_id": "compile",
+      "kind": "build",
+      "role": "untrusted_build",
+      "active_seconds": 1200,
+      "resources": {
+        "cpu_limit": 16,
+        "cpu_request": 16,
+        "gpu_count": 1,
+        "gpu_types": [
+          "H100 80GB"
+        ],
+        "memory_limit_mib": 32768,
+        "memory_request_mib": 32768,
+        "runtime_mib": 24576,
+        "workspace_mib": 65536
+      },
+      "resource_group": "execution",
+      "budget_scope": "case_execution",
+      "shared_scope_limit_seconds": 1200,
+      "concurrency": 1,
+      "depends_on": [
+        "development"
+      ],
+      "compiler_subprocess_seconds": 600
+    },
+    "execution": {
+      "stage_id": "execution",
+      "kind": "simulator",
+      "role": "untrusted_program",
+      "active_seconds": 1200,
+      "resources": {
+        "cpu_limit": 16,
+        "cpu_request": 16,
+        "gpu_count": 1,
+        "gpu_types": [
+          "H100 80GB"
+        ],
+        "memory_limit_mib": 32768,
+        "memory_request_mib": 32768,
+        "runtime_mib": 24576,
+        "workspace_mib": 65536
+      },
+      "resource_group": "execution",
+      "budget_scope": "case_execution",
+      "shared_scope_limit_seconds": 1200,
+      "concurrency": 1,
+      "depends_on": [
+        "compile"
+      ]
+    },
+    "judge": {
+      "stage_id": "judge",
+      "kind": "judge",
+      "role": "trusted_scorer",
+      "active_seconds": 600,
+      "resources": {
+        "cpu_limit": 16,
+        "cpu_request": 16,
+        "gpu_count": 1,
+        "gpu_types": [
+          "H100 80GB"
+        ],
+        "memory_limit_mib": 32768,
+        "memory_request_mib": 32768,
+        "runtime_mib": 24576,
+        "workspace_mib": 65536
+      },
+      "resource_group": "judge",
+      "budget_scope": "judge_case",
+      "concurrency": 1,
+      "depends_on": [
+        "execution"
+      ],
+      "algorithm_device": "CPU",
+      "requires_previous_resource_release": true
+    }
+  },
+  "harbor_runtime_qualified": false,
+  "harbor_budget_policy": {
+    "revision": "d5-time-20261109-v1",
+    "execution_seconds": 1200,
+    "judge_seconds": 600,
+    "case_chain_slots": 1,
+    "resource_time": "Stage and subprocess ceilings consume the original scope; retries do not reset it.",
+    "interface_validity": "Original submission, output, callback and file limits remain in force.",
+    "scoring": "Original physical clocks, metrics, validity gates and fixed twelve-case denominator remain in force.",
+    "compiler_subprocess_seconds": 600,
+    "shared_scope_limit_seconds": 1200,
+    "shared_scope": "per-case compile and execution",
+    "rollout_uses_remaining_scope": true
+  }
+}

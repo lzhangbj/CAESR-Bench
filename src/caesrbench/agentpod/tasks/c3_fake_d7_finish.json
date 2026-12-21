@@ -1,0 +1,17 @@
+{
+ "steps": [
+  {
+   "op": "message",
+   "text": "c3-d7code fake agent for any D7 task: the task's own SDK example over the network, get_time, three steps, private operations refused, then Client.finish(); expected: the companion sees world-result.json and ends the session (ended_by=companion), no __terminate"
+  },
+  {
+   "op": "run",
+   "cmd": "python3 /opt/caesrbench/cli/fake/c3_fake_online.py finish"
+  },
+  {
+   "op": "message",
+   "text": "c3_fake_online.py returned: the session was not ended automatically after finish()"
+  }
+ ],
+ "exit_code": 3
+}

@@ -1,0 +1,443 @@
+{
+  "Configuration": {
+    "particleRadius": 0.015,
+    "simulationMethod": 4,
+    "gravitation": [
+      0,
+      0,
+      -9.81
+    ],
+    "timeStepSize": 0.000625,
+    "cflMethod": 0,
+    "boundaryHandlingMethod": 0,
+    "enableZSort": true,
+    "DFSPH": {
+      "minIterations": 2,
+      "maxIterations": 100,
+      "maxError": 0.01,
+      "maxIterationsV": 100,
+      "maxErrorV": 0.1,
+      "enableDivergenceSolver": true
+    }
+  },
+  "Simulation": {
+    "timeStepSize": 0.000625,
+    "gravity": [
+      0,
+      0,
+      -9.81
+    ],
+    "subSteps": 5,
+    "contactTolerance": 0.004,
+    "contactStiffnessRigidBody": "<withheld>",
+    "maxIter": 5,
+    "maxIterVel": 5
+  },
+  "Materials": [
+    {
+      "id": "Fluid",
+      "density0": 1000.0,
+      "viscosityMethod": 1,
+      "Standard viscosity": {
+        "viscosity": 1.004e-06,
+        "viscosityBoundary": 1.004e-06
+      },
+      "surfaceTensionMethod": 0,
+      "vorticityMethod": 0,
+      "dragMethod": 0,
+      "elasticityMethod": 0
+    }
+  ],
+  "RigidBodies": [
+    {
+      "id": 0,
+      "geometryFile": "floor.obj",
+      "particleFile": "floor.geo",
+      "isDynamic": false,
+      "isWall": false,
+      "samplingMode": 0,
+      "translation": [
+        0,
+        0,
+        -0.04
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "rotationAxis": [
+        0,
+        0,
+        1
+      ],
+      "rotationAngle": 0,
+      "density": 1000.0,
+      "collisionObjectType": 2,
+      "collisionObjectScale": [
+        2.96,
+        1.36,
+        0.08
+      ],
+      "resolutionSDF": [
+        30,
+        30,
+        30
+      ],
+      "testMesh": true,
+      "restitution": "<withheld>",
+      "friction": "<withheld>"
+    },
+    {
+      "id": 1,
+      "geometryFile": "left_wall.obj",
+      "particleFile": "left_wall.geo",
+      "isDynamic": false,
+      "isWall": false,
+      "samplingMode": 0,
+      "translation": [
+        -1.44,
+        0,
+        1.8
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "rotationAxis": [
+        0,
+        0,
+        1
+      ],
+      "rotationAngle": 0,
+      "density": 1000.0,
+      "collisionObjectType": 2,
+      "collisionObjectScale": [
+        0.08,
+        1.36,
+        3.6
+      ],
+      "resolutionSDF": [
+        30,
+        30,
+        30
+      ],
+      "testMesh": true,
+      "restitution": "<withheld>",
+      "friction": "<withheld>"
+    },
+    {
+      "id": 2,
+      "geometryFile": "right_wall.obj",
+      "particleFile": "right_wall.geo",
+      "isDynamic": false,
+      "isWall": false,
+      "samplingMode": 0,
+      "translation": [
+        1.44,
+        0,
+        1.8
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "rotationAxis": [
+        0,
+        0,
+        1
+      ],
+      "rotationAngle": 0,
+      "density": 1000.0,
+      "collisionObjectType": 2,
+      "collisionObjectScale": [
+        0.08,
+        1.36,
+        3.6
+      ],
+      "resolutionSDF": [
+        30,
+        30,
+        30
+      ],
+      "testMesh": true,
+      "restitution": "<withheld>",
+      "friction": "<withheld>"
+    },
+    {
+      "id": 3,
+      "geometryFile": "front_wall.obj",
+      "particleFile": "front_wall.geo",
+      "isDynamic": false,
+      "isWall": false,
+      "samplingMode": 0,
+      "translation": [
+        0,
+        -0.64,
+        1.8
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "rotationAxis": [
+        0,
+        0,
+        1
+      ],
+      "rotationAngle": 0,
+      "density": 1000.0,
+      "collisionObjectType": 2,
+      "collisionObjectScale": [
+        2.8,
+        0.08,
+        3.6
+      ],
+      "resolutionSDF": [
+        30,
+        30,
+        30
+      ],
+      "testMesh": true,
+      "restitution": "<withheld>",
+      "friction": "<withheld>"
+    },
+    {
+      "id": 4,
+      "geometryFile": "rear_wall.obj",
+      "particleFile": "rear_wall.geo",
+      "isDynamic": false,
+      "isWall": false,
+      "samplingMode": 0,
+      "translation": [
+        0,
+        0.64,
+        1.8
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "rotationAxis": [
+        0,
+        0,
+        1
+      ],
+      "rotationAngle": 0,
+      "density": 1000.0,
+      "collisionObjectType": 2,
+      "collisionObjectScale": [
+        2.8,
+        0.08,
+        3.6
+      ],
+      "resolutionSDF": [
+        30,
+        30,
+        30
+      ],
+      "testMesh": true,
+      "restitution": "<withheld>",
+      "friction": "<withheld>"
+    },
+    {
+      "id": 5,
+      "geometryFile": "left_paddle.obj",
+      "particleFile": "left_paddle.geo",
+      "isDynamic": true,
+      "isWall": false,
+      "samplingMode": 0,
+      "translation": [
+        -1.23,
+        0,
+        1.8
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "rotationAxis": [
+        0,
+        0,
+        1
+      ],
+      "rotationAngle": 0,
+      "density": 1000.0,
+      "collisionObjectType": 2,
+      "collisionObjectScale": [
+        0.1,
+        1.2,
+        3.6
+      ],
+      "resolutionSDF": [
+        30,
+        30,
+        30
+      ],
+      "testMesh": true,
+      "restitution": "<withheld>",
+      "friction": "<withheld>"
+    },
+    {
+      "id": 6,
+      "geometryFile": "right_paddle.obj",
+      "particleFile": "right_paddle.geo",
+      "isDynamic": true,
+      "isWall": false,
+      "samplingMode": 0,
+      "translation": [
+        1.23,
+        0,
+        1.8
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "rotationAxis": [
+        0,
+        0,
+        1
+      ],
+      "rotationAngle": 0,
+      "density": 1000.0,
+      "collisionObjectType": 2,
+      "collisionObjectScale": [
+        0.1,
+        1.2,
+        3.6
+      ],
+      "resolutionSDF": [
+        30,
+        30,
+        30
+      ],
+      "testMesh": true,
+      "restitution": "<withheld>",
+      "friction": "<withheld>"
+    },
+    {
+      "id": 7,
+      "geometryFile": "scalene_prism.obj",
+      "particleFile": "scalene_prism.geo",
+      "isDynamic": true,
+      "isWall": false,
+      "samplingMode": 0,
+      "translation": [
+        -0.48,
+        -0.23,
+        0.43
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "rotationAxis": [
+        0,
+        0,
+        1
+      ],
+      "rotationAngle": 0.28,
+      "density": 650.0,
+      "collisionObjectType": 5,
+      "collisionObjectScale": [
+        1,
+        1,
+        1
+      ],
+      "resolutionSDF": [
+        30,
+        30,
+        30
+      ],
+      "testMesh": true,
+      "restitution": "<withheld>",
+      "friction": "<withheld>"
+    },
+    {
+      "id": 8,
+      "geometryFile": "cube.obj",
+      "particleFile": "cube.geo",
+      "isDynamic": true,
+      "isWall": false,
+      "samplingMode": 0,
+      "translation": [
+        0.12,
+        0.25,
+        0.43
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "rotationAxis": [
+        0,
+        0,
+        1
+      ],
+      "rotationAngle": -0.2,
+      "density": 650.0,
+      "collisionObjectType": 2,
+      "collisionObjectScale": [
+        0.3,
+        0.3,
+        0.3
+      ],
+      "resolutionSDF": [
+        30,
+        30,
+        30
+      ],
+      "testMesh": true,
+      "restitution": "<withheld>",
+      "friction": "<withheld>"
+    },
+    {
+      "id": 9,
+      "geometryFile": "slender_block.obj",
+      "particleFile": "slender_block.geo",
+      "isDynamic": true,
+      "isWall": false,
+      "samplingMode": 0,
+      "translation": [
+        0.65,
+        -0.22,
+        0.43
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "rotationAxis": [
+        0,
+        0,
+        1
+      ],
+      "rotationAngle": 0.45,
+      "density": 600.0,
+      "collisionObjectType": 2,
+      "collisionObjectScale": [
+        0.48,
+        0.18,
+        0.24
+      ],
+      "resolutionSDF": [
+        30,
+        30,
+        30
+      ],
+      "testMesh": true,
+      "restitution": "<withheld>",
+      "friction": "<withheld>"
+    }
+  ]
+}

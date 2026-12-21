@@ -1,0 +1,406 @@
+{
+  "schema": "harbor-c2-public-v1",
+  "task_id": "D5.4",
+  "task_version": "d5-interface-v2",
+  "interface_profile": "component_service",
+  "submission": {
+    "check_policy": {
+      "kind": "component_service",
+      "max_bytes": 5368709120,
+      "require_summary": false,
+      "required_files": [
+        "solution.py"
+      ],
+      "max_files": null
+    },
+    "explicit_submit_required": true,
+    "check_is_submission": false,
+    "total_unfolded_bytes": 5368709120,
+    "auxiliary_files": "Any regular code, data, configuration or weight files",
+    "accepted_is_accuracy_success": false,
+    "integrity": "No links, special files, escaping paths or changing frozen bytes"
+  },
+  "responsibilities": {
+    "provided": "Component library (in-process) geometry/point_jacobian/smooth_dynamics/step, contact-disabled response, internal constraints and necessary qacc_warmstart.",
+    "agent": "All interactions between bodies: foot/wheel/body-ground contact and the tow hitch, with their laws, parameters and numerical conventions. No contact resolver or full-system simulator is exposed."
+  },
+  "units_and_coordinates": {
+    "quaternion": "WXYZ",
+    "origin": "free-root body origins; fixed atlas/world transforms",
+    "units": "SI"
+  },
+  "output_schema": {
+    "frames": 121,
+    "output_hz": 20,
+    "details": "TASK_DETAILS.md"
+  },
+  "state_lifecycle": "The component is a prebuilt library loaded into your process. Reading, patching or bypassing its memory or code is not allowed; use only the four operations. Fresh process per evaluation case; no generic rollback is promised.",
+  "tools": {
+    "capabilities": "Python package with solution.py and arbitrary package-local helpers/data; one process/thread; evaluation: 1 CPU, 2 GiB of memory, 1200 seconds per case, no support-call limit; read-only 5 GiB submission. No numerical feedback for any case.",
+    "public_run": "run_demo DEMO_ID [SOLUTION]: runs a solution implementing rollout(task, support) on a public demo and reports validity only."
+  },
+  "stages": {
+    "development": {
+      "cpu": 16,
+      "ram_gib": 32.0,
+      "gpu": 1,
+      "storage_gib": 64.0,
+      "runtime_gib": 24.0,
+      "seconds": 3600,
+      "budget_scope": "development",
+      "shared_scope_limit_seconds": null,
+      "inner_limits": {
+        "accounting": "Both partitions are contained in this single outer 16 CPU/32 GiB/1 GPU allocation, not separate full Pods.",
+        "learner": {
+          "cpu_limit": 1,
+          "cpu_seconds": 1200,
+          "gpu_count": 0,
+          "max_file_bytes": 16777216,
+          "max_files": 128,
+          "max_support_calls": 500000,
+          "memory_limit_mib": 2048,
+          "processes": 1,
+          "scratch_mib": 64,
+          "threads": 1,
+          "wall_seconds": 1200
+        },
+        "support": {
+          "cpu_limit": 15,
+          "gpu_count": 1,
+          "memory_limit_mib": 30720
+        }
+      }
+    },
+    "simulation": {
+      "cpu": 16,
+      "ram_gib": 32.0,
+      "gpu": 1,
+      "storage_gib": 64.0,
+      "runtime_gib": 24.0,
+      "seconds": 1200,
+      "budget_scope": "case_execution",
+      "shared_scope_limit_seconds": 1200,
+      "inner_limits": {
+        "accounting": "Both partitions are contained in this single outer 16 CPU/32 GiB/1 GPU allocation, not separate full Pods.",
+        "learner": {
+          "cpu_limit": 1,
+          "cpu_seconds": 1200,
+          "gpu_count": 0,
+          "max_file_bytes": 16777216,
+          "max_files": 128,
+          "max_support_calls": 500000,
+          "memory_limit_mib": 2048,
+          "processes": 1,
+          "scratch_mib": 64,
+          "threads": 1,
+          "wall_seconds": 1200
+        },
+        "support": {
+          "cpu_limit": 15,
+          "gpu_count": 1,
+          "memory_limit_mib": 30720
+        }
+      }
+    },
+    "scoring": {
+      "cpu": 16,
+      "ram_gib": 32.0,
+      "gpu": 1,
+      "storage_gib": 64.0,
+      "runtime_gib": 24.0,
+      "seconds": 600,
+      "budget_scope": "judge_case",
+      "shared_scope_limit_seconds": null,
+      "inner_limits": {}
+    }
+  },
+  "metric": {
+    "metric_version": "c2-observable-v1:D5.4",
+    "core": "c2-observable-v1",
+    "units": "5248 fixed surface points; wheel spin quotiented by axisymmetry; qvel validity-only; t=0 excluded",
+    "temporal_operator": "future RMS distance per surface point",
+    "scales": "robot body 8.757 mm, robot feet 8.705 mm, cart chassis 8.705 mm, cart wheels 8.705 mm (official score). Each scored group has the metric scale max(3 x p, 0.05 x m): p = 2.902 mm is the size of one pixel of the finest public demonstration view at the scored objects, and m is the error of the prediction that holds the initial state unchanged to the end (weighted mean over the worst 25% of the group, averaged over the 12 evaluation cases): robot body 175.1 mm, robot feet 158.5 mm, cart chassis 78.19 mm, cart wheels 78.95 mm. Curve, tails, weights and case aggregation are unchanged.",
+    "weights": "Body/feet/cart/wheels each 25%; existing part balance and area weights within groups; exact weighted tail.",
+    "curve": "100/(1+error/scale)",
+    "primary_tail": 0.25,
+    "report_tails": [
+      0.1,
+      0.25,
+      0.5,
+      1.0
+    ],
+    "legacy": "Keep four group RMS and old exponential group mean. New per-point rational tail differs from mapping the group RMS.",
+    "invalid": "whole case zero; trusted-reference/infrastructure failure has no complete overall",
+    "comparability": "Shared score convention, not equal task difficulty; no scale fitted to pilot scores"
+  },
+  "evaluation_case_count": 12,
+  "lifecycle": {
+    "development_seconds": 3600,
+    "finalization_inside_budget": true,
+    "network": false,
+    "acceptance": "freeze same checked files; no post-submit mutation; does not establish accuracy"
+  },
+  "common_operations": {
+    "inspect_task": "`python3 /public/c2_tools.py inspect` prints contract.json; the public demonstration index is in /public",
+    "run_demo": "run_demo DEMO_ID [SOLUTION] (public script; validity and summary, no score)",
+    "check_submission": {
+      "levels": [
+        "package",
+        "interface"
+      ],
+      "result": "`python3 /public/c2_tools.py package-check /work/submission`: checked/not_checked; no submission implied"
+    },
+    "check_output": "`python3 /public/c2_tools.py output-check PATH [--input PUBLIC_REQUEST]` validates your own output; reference accuracy is not implied",
+    "get_time": "caesrbench-time reads the fixed development deadline",
+    "submit": "caesrbench-submit: explicit check, freeze and acceptance; the last accepted submission is evaluated",
+    "finish": "caesrbench-finish; see the instruction preface"
+  },
+  "common_time_policy": {
+    "formal_seconds": 3600,
+    "diagnostic_seconds": 900,
+    "elapsed_reminder_seconds": 1200,
+    "remaining_warning_seconds": 600,
+    "retries_reset_deadline": false,
+    "development_total_budget": "deadline_only",
+    "cumulative_token_limit": null,
+    "model_request_limit": null,
+    "public_test_count_limit": null,
+    "per_response_tokens": "Model adapter capability, not a task budget",
+    "tool_duration": "Requested duration bounded by remaining development time",
+    "finalization_notice_is_restriction": false,
+    "included": [
+      "reasoning",
+      "tools",
+      "compilation",
+      "public runs",
+      "submission finalization"
+    ],
+    "extra_five_minute_warning": false
+  },
+  "common_metric": {
+    "report_fractions": [
+      0.1,
+      0.25,
+      0.5,
+      1.0
+    ],
+    "score_units": "percent",
+    "primary_metric": "scores.tail_25.avg",
+    "columns": [
+      "ordinary",
+      "challenging",
+      "avg"
+    ],
+    "groups": {
+      "ordinary": 6,
+      "challenge": 6
+    },
+    "demo_count": 6,
+    "within_case": "Preserve original temporal errors, tau, weights and tail boundary",
+    "across_cases": "Equal fixed means within each group; avg=(ordinary+challenging)/2",
+    "incomplete": "No primary score for missing cases or infrastructure failure"
+  },
+  "feedback_policy": {
+    "private_reference_access": false,
+    "public_numeric_feedback": false,
+    "description": "No numerical feedback is available for any case, including the public demos."
+  },
+  "qualification_stages": [
+    "technical_admission",
+    "agent_smoke",
+    "formal_launch_admission",
+    "formal_eval"
+  ],
+  "corpus_version": "c2-core12-v1",
+  "demo_cases": [
+    "B0_matched",
+    "D2_pitch",
+    "D3_sway",
+    "D5_twist",
+    "T1_combo",
+    "T2_replant"
+  ],
+  "case_groups": {
+    "ordinary": [
+      "ordinary_pitch_0p97",
+      "ordinary_pitch_1p03",
+      "ordinary_sway_0p97",
+      "ordinary_sway_1p03",
+      "ordinary_twist_0p97",
+      "ordinary_twist_1p03"
+    ],
+    "challenge": [
+      "V1",
+      "challenge_combo_1p03",
+      "challenge_replant_0p97",
+      "V2",
+      "challenge_combo_0p94",
+      "challenge_combo_1p06"
+    ]
+  },
+  "case_weights": {
+    "ordinary_pitch_0p97": 0.08333333333333333,
+    "ordinary_pitch_1p03": 0.08333333333333333,
+    "ordinary_sway_0p97": 0.08333333333333333,
+    "ordinary_sway_1p03": 0.08333333333333333,
+    "ordinary_twist_0p97": 0.08333333333333333,
+    "ordinary_twist_1p03": 0.08333333333333333,
+    "V1": 0.08333333333333333,
+    "challenge_combo_1p03": 0.08333333333333333,
+    "challenge_replant_0p97": 0.08333333333333333,
+    "V2": 0.08333333333333333,
+    "challenge_combo_0p94": 0.08333333333333333,
+    "challenge_combo_1p06": 0.08333333333333333
+  },
+  "required_reading": [
+    "contract.json",
+    "inputs.json",
+    "TASK_DETAILS.md",
+    "SDK.md",
+    "METRIC.md"
+  ],
+  "publication_version": "harbor-c2-public-v1",
+  "harbor_stages": {
+    "development": {
+      "stage_id": "development",
+      "kind": "development",
+      "role": "untrusted_agent",
+      "active_seconds": 3600,
+      "resources": {
+        "cpu_limit": 16,
+        "cpu_request": 16,
+        "gpu_count": 1,
+        "gpu_types": [
+          "H100 80GB"
+        ],
+        "memory_limit_mib": 32768,
+        "memory_request_mib": 32768,
+        "runtime_mib": 24576,
+        "workspace_mib": 65536
+      },
+      "resource_group": "development",
+      "budget_scope": "development",
+      "concurrency": 1,
+      "depends_on": [
+        "prepare"
+      ],
+      "inner_limits": {
+        "accounting": "Both partitions are contained in this single outer 16 CPU/32 GiB/1 GPU allocation, not separate full Pods.",
+        "learner": {
+          "cpu_limit": 1,
+          "cpu_seconds": 1200,
+          "gpu_count": 0,
+          "max_file_bytes": 16777216,
+          "max_files": 128,
+          "max_support_calls": 500000,
+          "memory_limit_mib": 2048,
+          "processes": 1,
+          "scratch_mib": 64,
+          "threads": 1,
+          "wall_seconds": 1200
+        },
+        "support": {
+          "cpu_limit": 15,
+          "gpu_count": 1,
+          "memory_limit_mib": 30720
+        }
+      }
+    },
+    "execution": {
+      "stage_id": "execution",
+      "kind": "simulator",
+      "role": "untrusted_program",
+      "active_seconds": 1200,
+      "resources": {
+        "cpu_limit": 16,
+        "cpu_request": 16,
+        "gpu_count": 1,
+        "gpu_types": [
+          "H100 80GB"
+        ],
+        "memory_limit_mib": 32768,
+        "memory_request_mib": 32768,
+        "runtime_mib": 24576,
+        "workspace_mib": 65536
+      },
+      "resource_group": "execution",
+      "budget_scope": "case_execution",
+      "shared_scope_limit_seconds": 1200,
+      "concurrency": 1,
+      "depends_on": [
+        "development"
+      ],
+      "inner_limits": {
+        "accounting": "Both partitions are contained in this single outer 16 CPU/32 GiB/1 GPU allocation, not separate full Pods.",
+        "learner": {
+          "cpu_limit": 1,
+          "cpu_seconds": 1200,
+          "gpu_count": 0,
+          "max_file_bytes": 16777216,
+          "max_files": 128,
+          "max_support_calls": 500000,
+          "memory_limit_mib": 2048,
+          "processes": 1,
+          "scratch_mib": 64,
+          "threads": 1,
+          "wall_seconds": 1200
+        },
+        "support": {
+          "cpu_limit": 15,
+          "gpu_count": 1,
+          "memory_limit_mib": 30720
+        }
+      }
+    },
+    "judge": {
+      "stage_id": "judge",
+      "kind": "judge",
+      "role": "trusted_scorer",
+      "active_seconds": 600,
+      "resources": {
+        "cpu_limit": 16,
+        "cpu_request": 16,
+        "gpu_count": 1,
+        "gpu_types": [
+          "H100 80GB"
+        ],
+        "memory_limit_mib": 32768,
+        "memory_request_mib": 32768,
+        "runtime_mib": 24576,
+        "workspace_mib": 65536
+      },
+      "resource_group": "judge",
+      "budget_scope": "judge_case",
+      "concurrency": 1,
+      "depends_on": [
+        "execution"
+      ],
+      "algorithm_device": "CPU",
+      "requires_previous_resource_release": true
+    }
+  },
+  "harbor_runtime_qualified": false,
+  "harbor_budget_policy": {
+    "revision": "d5-time-20261109-v1",
+    "execution_seconds": 1200,
+    "judge_seconds": 600,
+    "case_chain_slots": 1,
+    "resource_time": "Stage and subprocess ceilings consume the original scope; retries do not reset it.",
+    "interface_validity": "Original submission, output, callback and file limits remain in force.",
+    "scoring": "Original physical clocks, metrics, validity gates and fixed twelve-case denominator remain in force.",
+    "learner_limits": {
+      "cpu_limit": 1,
+      "cpu_seconds": 1200,
+      "gpu_count": 0,
+      "max_file_bytes": 16777216,
+      "max_files": 128,
+      "max_support_calls": 500000,
+      "memory_limit_mib": 2048,
+      "processes": 1,
+      "scratch_mib": 64,
+      "threads": 1,
+      "wall_seconds": 1200
+    },
+    "public_run_seconds": "min(1200, remaining active development seconds)"
+  }
+}

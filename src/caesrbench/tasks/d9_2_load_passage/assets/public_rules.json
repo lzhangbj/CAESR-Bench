@@ -1,0 +1,126 @@
+{
+  "schema_version": "c3-scene-public-v1",
+  "task_id": "D9.2",
+  "robot": {
+    "model": "Unitree G1 with dexterous hands",
+    "mass_kg": 34.394,
+    "controller": "Pinned recurrent 12-leg-joint velocity controller; finite response, no instantaneous stop",
+    "upper_target_slew_rad_s": 1.5
+  },
+  "object": {
+    "mass_kg": 2.0,
+    "dimensions_m": [
+      0.25,
+      0.55,
+      0.2
+    ],
+    "initial_state": "Already physically held; no weld or grasp assist"
+  },
+  "family": {
+    "development_cases": [
+      "dev_1",
+      "dev_2",
+      "dev_3"
+    ],
+    "held_out_case_count": 3,
+    "variation": {
+      "door_width_m": [
+        0.78,
+        0.9
+      ],
+      "door_rear_to_centerline_corner_m": [
+        1.15,
+        1.55
+      ],
+      "turn": [
+        "left 90 degrees",
+        "right 90 degrees"
+      ],
+      "second_straight_length_m": [
+        2.6,
+        3.1
+      ]
+    },
+    "relationships": "W,D,turn,L may combine independently. Fixed centerline corner (2.5,0); door center x=2.40-D, thickness 0.20 m. Second straight starts at signed y=0.60; end=L+0.60; goal center y=turn_sign*(L+0.05), x=2.5; size 1.0 by 0.9 m, far edge 0.10 m before end. Door motion also changes initial-to-door distance. Other parameters fixed.",
+    "aggregate": "Equal mean of all six cases, plus separate dev/hidden means and success rates; case identities withheld from final policy"
+  },
+  "terminal_conditions": [
+    {
+      "code": "fallen",
+      "affected": "robot",
+      "rule": "Base height < 0.45 m, tilt > 1 rad, or non-foot ground normal force > 10 N continuously for 0.10 s."
+    },
+    {
+      "code": "load_dropped",
+      "affected": "box",
+      "rule": "Box center height < 0.45 m or box-ground normal force > 1 N."
+    },
+    {
+      "code": "released_load",
+      "affected": "box",
+      "rule": "Total hand-box normal force < 1 N continuously for 0.10 s."
+    },
+    {
+      "code": "environment_support",
+      "affected": "robot or box",
+      "rule": "Upward environment support > 10% robot weight or > 20% box weight for accumulated 0.50 s in a rolling 1 s window; normal foot-ground support excluded."
+    },
+    {
+      "code": "outside_passage",
+      "affected": "robot or box",
+      "rule": "Actual collision geometry extends outside the marked passage polygon by more than 0.02 m."
+    }
+  ],
+  "subgoals": [
+    {
+      "name": "door",
+      "weight": 1,
+      "points": 20,
+      "description": "Entire robot and held box beyond door rear; legitimate historical credit"
+    },
+    {
+      "name": "corner",
+      "weight": 1,
+      "points": 20,
+      "description": "Entire robot and held box beyond turn entry after door; legitimate historical credit"
+    },
+    {
+      "name": "arrival",
+      "weight": 1,
+      "points": 20,
+      "description": "Current entire robot and held box inside goal; no physical failure"
+    }
+  ],
+  "scoring": {
+    "id": "d92-arrival-v4",
+    "formula": "20*C_door+20*C_corner+20*C_arrival+40*G*min(1,500/max(N,1))",
+    "reference_ticks": 500,
+    "exponent_k": 1,
+    "control_dt_s": 0.02,
+    "success_bonus": 0,
+    "efficiency_max": 40,
+    "completion_max": 60,
+    "window_seconds": 0,
+    "reference_status": "Chosen normalization; six-case reference solutions deferred"
+  },
+  "feedback": {
+    "configuration_file": "feedback.json",
+    "terminal_notification": true
+  },
+  "timing": {
+    "physics_dt_s": 0.002,
+    "control_dt_s": 0.02,
+    "max_batch": 50,
+    "final_action_limit": 10000,
+    "dev_wall_seconds": 6000
+  },
+  "termination_semantics": "Failure wins same-substep checkpoint ties. Failure preserves first two checkpoints only. A failure inside an action counts that executed action and reports actual substep time. Infrastructure faults roll back incomplete actions and invalidate the run. None/max_steps/policy_fault are stops, not physical failures. Dev rewind restores current-branch history and ticks.",
+  "profile": "d92-load-passage-policy",
+  "protocol": "d9-agent-simulator-v1",
+  "feedback_defaults": {
+    "task_success": true,
+    "task_progress": false,
+    "task_failure_details": false,
+    "allow_rewind": true
+  }
+}

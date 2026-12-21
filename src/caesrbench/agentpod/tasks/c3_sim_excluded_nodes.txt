@@ -1,0 +1,6 @@
+# Nodes on which no C3 simulator Pod may be scheduled (read by tasks_c3.sim_bad_nodes()).
+# One node name per line; '#' starts a comment. Give each entry a dated reason.
+#
+# Empty on purpose. A first-render stall follows individual GPUs, not nodes (the same node can
+# have good and bad GPUs), so excluding nodes does not help; the simulator companion runs a
+# pre-flight render and re-creates the Pod when it fails.

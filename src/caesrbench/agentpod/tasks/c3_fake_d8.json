@@ -1,0 +1,49 @@
+{
+ "steps": [
+  {
+   "op": "message",
+   "text": "fake agent for any D8 task: a rejected empty submission, the task's own SDK example over the network, public_check, an accepted submission, a change, a second accepted submission, then caesrbench-finish"
+  },
+  {
+   "op": "run",
+   "cmd": "rm -rf /work/submission && mkdir -p /work/submission"
+  },
+  {
+   "op": "write",
+   "path": "/work/submission/submission.json",
+   "text": "{}"
+  },
+  {
+   "op": "submit",
+   "stop_if_accepted": false
+  },
+  {
+   "op": "run",
+   "cmd": "rm -f /work/submission/submission.json; ls -la /work/submission"
+  },
+  {
+   "op": "run",
+   "cmd": "python3 /opt/caesrbench/cli/fake/c3_fake_demo.py"
+  },
+  {
+   "op": "run",
+   "cmd": "caesrbench-time; sha256sum /public/TASK.md /public/AGENT_INSTRUCTIONS.md /public/INTERFACE.md /public/budget.json /public/public_check.py /public/c3_rpc.py"
+  },
+  {
+   "op": "submit",
+   "stop_if_accepted": false
+  },
+  {
+   "op": "run",
+   "cmd": "printf \"second version\\n\" > /work/submission/summary.md; ls -la /work/submission; caesrbench-time"
+  },
+  {
+   "op": "submit",
+   "stop_if_accepted": false
+  },
+  {
+   "op": "finish"
+  }
+ ],
+ "exit_code": 0
+}

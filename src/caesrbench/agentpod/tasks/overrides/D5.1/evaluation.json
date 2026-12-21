@@ -1,0 +1,3430 @@
+{
+  "aggregation": "phase_mean_point_distance_then_curve_then_global_lower_tail_equal_cases",
+  "initial_state_scored": false,
+  "invalid_state": "zero_entire_case",
+  "metric_version": "c2-observable-v1:D5.1",
+  "objects": {
+    "body_000": {
+      "bounding_box_diagonal_m": 0.8346228390358411,
+      "symmetry_audit": {
+        "method": "actual_convex_vertex_set_finite_rotation_audit",
+        "tolerance_local_m": 1e-05,
+        "candidates": [
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 0.0
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              -0.9987954562051724,
+              0.04906767432741801
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 3.775166431889533e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              -0.9951847266721968,
+              0.09801714032956065
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 4.685680459230494e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              -0.989176509964781,
+              0.14673047445536164
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 3.908020529499657e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              -0.9807852804032304,
+              0.1950903220161282
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 3.973993651728112e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              -0.970031253194544,
+              0.24298017990326387
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 3.677613769070831e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              -0.9569403357322089,
+              0.29028467725446216
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 6.628005886499562e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              -0.9415440651830208,
+              0.33688985339221994
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 4.0245584642661925e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              -0.9238795325112867,
+              0.3826834323650897
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 3.6506759942727966e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              -0.9039892931234434,
+              0.42755509343028186
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 6.77599954797753e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              -0.881921264348355,
+              0.47139673682599764
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 2.9893669801409083e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              -0.8577286100002721,
+              0.5141027441932216
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 4.335559509131367e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              -0.8314696123025455,
+              0.555570233019602
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 7.005190574351762e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              -0.8032075314806448,
+              0.5956993044924332
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 3.554447978966673e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              -0.7730104533627371,
+              0.6343932841636454
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 5.23691153334427e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              -0.7409511253549589,
+              0.6715589548470184
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 5.721958498152797e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              -0.7071067811865477,
+              0.7071067811865475
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 4.75098925995612e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              -0.6715589548470187,
+              0.740951125354959
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 6.304854800243424e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              -0.6343932841636455,
+              0.773010453362737
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 4.002966042486721e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              -0.5956993044924335,
+              0.8032075314806448
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 6.036837696399289e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              -0.5555702330196022,
+              0.8314696123025453
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 3.554447978966673e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              -0.5141027441932218,
+              0.857728610000272
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 3.775166431889533e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              -0.4713967368259978,
+              0.8819212643483548
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 5.959374814064025e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              -0.42755509343028203,
+              0.9039892931234433
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 3.925231146709438e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              -0.3826834323650899,
+              0.9238795325112866
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 6.473657049138938e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              -0.33688985339222033,
+              0.9415440651830207
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 6.550551057807856e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              -0.2902846772544624,
+              0.9569403357322088
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 3.1031676915590914e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              -0.24298017990326407,
+              0.970031253194544
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 5.900916318210353e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              -0.19509032201612858,
+              0.9807852804032303
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 6.425880329391634e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              -0.1467304744553618,
+              0.9891765099647809
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 3.445075221571561e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              -0.09801714032956083,
+              0.9951847266721968
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 6.304854800243424e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              -0.049067674327417966,
+              0.9987954562051724
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 3.510833468576701e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              0.049067674327418015,
+              0.9987954562051724
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 3.1401849173675503e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              0.0980171403295606,
+              0.9951847266721968
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 3.775166431889533e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              0.14673047445536175,
+              0.9891765099647809
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 3.7470027081099033e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              0.19509032201612825,
+              0.9807852804032304
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 3.974587607516585e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              0.24298017990326387,
+              0.970031253194544
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 4.75098925995612e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              0.29028467725446233,
+              0.9569403357322088
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 4.126162952233366e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              0.33688985339222005,
+              0.9415440651830207
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 3.775166431889533e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              0.3826834323650898,
+              0.9238795325112867
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 5.266250202865052e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              0.4275550934302821,
+              0.9039892931234433
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 3.775166431889533e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              0.47139673682599764,
+              0.8819212643483549
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 4.1540741810552243e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              0.5141027441932216,
+              0.8577286100002721
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 6.280369834735101e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              0.5555702330196022,
+              0.8314696123025452
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 3.554447978966673e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              0.5956993044924332,
+              0.8032075314806448
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 4.002966042486721e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              0.6343932841636455,
+              0.773010453362737
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 3.925231146709438e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              0.6715589548470183,
+              0.7409511253549591
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 3.510833468576701e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              0.7071067811865475,
+              0.7071067811865477
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 5.026748538604307e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              0.7409511253549591,
+              0.6715589548470183
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 3.2487068343022356e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              0.773010453362737,
+              0.6343932841636455
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 4.236704743275018e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              0.8032075314806448,
+              0.5956993044924335
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 5.321276633229411e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              0.8314696123025451,
+              0.5555702330196023
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 5.235922406443081e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              0.8577286100002721,
+              0.5141027441932216
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 4.484050470211362e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              0.8819212643483549,
+              0.4713967368259978
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 5.134781488891349e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              0.9039892931234433,
+              0.4275550934302822
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 4.2276033262255756e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              0.9238795325112867,
+              0.3826834323650899
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 4.47545209131181e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              0.9415440651830207,
+              0.33688985339222005
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 4.552252871008668e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              0.9569403357322088,
+              0.2902846772544623
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 5.125396027766235e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              0.970031253194544,
+              0.24298017990326398
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 4.335559509131367e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              0.9807852804032304,
+              0.19509032201612833
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 3.775166431889533e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              0.9891765099647809,
+              0.14673047445536175
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 4.002966042486721e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              0.9951847266721968,
+              0.09801714032956076
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 5.822058658345461e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              0.9987954562051724,
+              0.049067674327418126
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 3.973993651728112e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 2.9893669801409083e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 4.2276033262255756e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.04906767432741801,
+              -0.9987954562051724,
+              0.0,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 4.002966042486721e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.049067674327418126,
+              0.9987954562051724,
+              0.0,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 4.002966042486721e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.09801714032956065,
+              -0.9951847266721968,
+              0.0,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 6.335327934766281e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.09801714032956077,
+              0.9951847266721968,
+              0.0,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 3.576728904403046e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.14673047445536164,
+              -0.989176509964781,
+              0.0,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 3.7238012298709097e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.14673047445536175,
+              0.9891765099647809,
+              0.0,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 5.551115123125783e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.1950903220161282,
+              -0.9807852804032304,
+              0.0,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 4.041272810440265e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.19509032201612833,
+              0.9807852804032304,
+              0.0,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 3.8513082133730226e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.24298017990326387,
+              -0.970031253194544,
+              0.0,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 6.23728986632994e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.24298017990326398,
+              0.970031253194544,
+              0.0,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 3.925231146709438e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.29028467725446216,
+              -0.9569403357322089,
+              0.0,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 4.443059973708341e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.29028467725446233,
+              0.9569403357322088,
+              0.0,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 5.770557056164968e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.33688985339221994,
+              -0.9415440651830208,
+              0.0,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 4.002966042486721e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.33688985339222005,
+              0.9415440651830207,
+              0.0,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 3.554447978966673e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.3826834323650897,
+              -0.9238795325112867,
+              0.0,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 7.021666937153402e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.3826834323650899,
+              0.9238795325112867,
+              0.0,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 5.959374814064025e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.42755509343028186,
+              -0.9039892931234434,
+              0.0,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 4.002966042486721e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.4275550934302822,
+              0.9039892931234433,
+              0.0,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 4.002966042486721e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.4713967368259977,
+              -0.8819212643483549,
+              0.0,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 6.798699777552592e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.4713967368259978,
+              0.8819212643483549,
+              0.0,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 3.5135752366389115e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.5141027441932216,
+              -0.8577286100002721,
+              0.0,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 4.484050470211362e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.5141027441932216,
+              0.8577286100002721,
+              0.0,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 7.889616961715915e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.555570233019602,
+              -0.8314696123025455,
+              0.0,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 4.47545209131181e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.5555702330196023,
+              0.8314696123025451,
+              0.0,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 3.3306690738754696e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.5956993044924332,
+              -0.8032075314806448,
+              0.0,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 5.898059818321144e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.5956993044924335,
+              0.8032075314806448,
+              0.0,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 3.1031676915590914e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.6343932841636454,
+              -0.7730104533627371,
+              0.0,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 3.554447978966673e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.6343932841636455,
+              0.773010453362737,
+              0.0,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 5.715222817774257e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.6715589548470183,
+              0.7409511253549591,
+              0.0,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 4.484050470211362e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.6715589548470186,
+              -0.740951125354959,
+              0.0,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 7.135936359693696e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.7071067811865475,
+              -0.7071067811865477,
+              0.0,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 2.797157557069881e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.7071067811865477,
+              0.7071067811865475,
+              0.0,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 3.510833468576701e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.7409511253549588,
+              -0.6715589548470187,
+              0.0,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 5.822058658345461e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.7409511253549591,
+              0.6715589548470183,
+              0.0,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 4.2276033262255756e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.773010453362737,
+              -0.6343932841636455,
+              0.0,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 6.206335383118183e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.773010453362737,
+              0.6343932841636455,
+              0.0,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 3.510833468576701e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.8032075314806448,
+              -0.5956993044924335,
+              0.0,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 3.576728904403046e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.8032075314806448,
+              0.5956993044924332,
+              0.0,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 3.554447978966673e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.8314696123025452,
+              0.5555702330196022,
+              0.0,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 3.608224830031759e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.8314696123025453,
+              -0.5555702330196022,
+              0.0,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 5.495323605393213e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.857728610000272,
+              -0.5141027441932218,
+              0.0,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 5.551115123125783e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.8577286100002721,
+              0.5141027441932216,
+              0.0,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 2.9893669801409083e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.8819212643483548,
+              -0.4713967368259978,
+              0.0,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 4.002966042486721e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.8819212643483549,
+              0.47139673682599764,
+              0.0,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 5.3533015581491455e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.9039892931234433,
+              -0.42755509343028203,
+              0.0,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 5.933464366067994e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.9039892931234433,
+              0.4275550934302821,
+              0.0,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 3.7238012298709097e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.9238795325112866,
+              -0.3826834323650899,
+              0.0,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 5.474255194514172e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.9238795325112867,
+              0.3826834323650898,
+              0.0,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 4.484050470211362e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.9415440651830207,
+              -0.33688985339222033,
+              0.0,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 4.236704743275018e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.9415440651830207,
+              0.33688985339222005,
+              0.0,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 5.117875266520903e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.9569403357322088,
+              -0.2902846772544624,
+              0.0,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 5.79553433516819e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.9569403357322088,
+              0.2902846772544624,
+              0.0,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 4.484050470211362e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.970031253194544,
+              -0.24298017990326407,
+              0.0,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 3.236828524569469e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.970031253194544,
+              0.24298017990326387,
+              0.0,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 3.7238012298709097e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.9807852804032303,
+              -0.1950903220161286,
+              0.0,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 5.446037196307369e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.9807852804032304,
+              0.19509032201612825,
+              0.0,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 4.002966042486721e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.9891765099647809,
+              -0.1467304744553618,
+              0.0,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 2.9893669801409083e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.9891765099647809,
+              0.14673047445536175,
+              0.0,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 4.718447854656915e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.9951847266721968,
+              -0.09801714032956084,
+              0.0,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 3.8956806801599406e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.9951847266721968,
+              0.0980171403295606,
+              0.0,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 5.214799211354908e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.9987954562051724,
+              -0.049067674327417966,
+              0.0,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 4.965068306494546e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.9987954562051724,
+              0.049067674327418015,
+              0.0,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 3.2487068343022356e-16
+          },
+          {
+            "quaternion_xyzw": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 3.64275408404521e-16
+          }
+        ]
+      },
+      "symmetry_quaternions_xyzw": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0,
+          -0.9987954562051724,
+          0.04906767432741801
+        ],
+        [
+          0.0,
+          0.0,
+          -0.9951847266721968,
+          0.09801714032956065
+        ],
+        [
+          0.0,
+          0.0,
+          -0.989176509964781,
+          0.14673047445536164
+        ],
+        [
+          0.0,
+          0.0,
+          -0.9807852804032304,
+          0.1950903220161282
+        ],
+        [
+          0.0,
+          0.0,
+          -0.970031253194544,
+          0.24298017990326387
+        ],
+        [
+          0.0,
+          0.0,
+          -0.9569403357322089,
+          0.29028467725446216
+        ],
+        [
+          0.0,
+          0.0,
+          -0.9415440651830208,
+          0.33688985339221994
+        ],
+        [
+          0.0,
+          0.0,
+          -0.9238795325112867,
+          0.3826834323650897
+        ],
+        [
+          0.0,
+          0.0,
+          -0.9039892931234434,
+          0.42755509343028186
+        ],
+        [
+          0.0,
+          0.0,
+          -0.881921264348355,
+          0.47139673682599764
+        ],
+        [
+          0.0,
+          0.0,
+          -0.8577286100002721,
+          0.5141027441932216
+        ],
+        [
+          0.0,
+          0.0,
+          -0.8314696123025455,
+          0.555570233019602
+        ],
+        [
+          0.0,
+          0.0,
+          -0.8032075314806448,
+          0.5956993044924332
+        ],
+        [
+          0.0,
+          0.0,
+          -0.7730104533627371,
+          0.6343932841636454
+        ],
+        [
+          0.0,
+          0.0,
+          -0.7409511253549589,
+          0.6715589548470184
+        ],
+        [
+          0.0,
+          0.0,
+          -0.7071067811865477,
+          0.7071067811865475
+        ],
+        [
+          0.0,
+          0.0,
+          -0.6715589548470187,
+          0.740951125354959
+        ],
+        [
+          0.0,
+          0.0,
+          -0.6343932841636455,
+          0.773010453362737
+        ],
+        [
+          0.0,
+          0.0,
+          -0.5956993044924335,
+          0.8032075314806448
+        ],
+        [
+          0.0,
+          0.0,
+          -0.5555702330196022,
+          0.8314696123025453
+        ],
+        [
+          0.0,
+          0.0,
+          -0.5141027441932218,
+          0.857728610000272
+        ],
+        [
+          0.0,
+          0.0,
+          -0.4713967368259978,
+          0.8819212643483548
+        ],
+        [
+          0.0,
+          0.0,
+          -0.42755509343028203,
+          0.9039892931234433
+        ],
+        [
+          0.0,
+          0.0,
+          -0.3826834323650899,
+          0.9238795325112866
+        ],
+        [
+          0.0,
+          0.0,
+          -0.33688985339222033,
+          0.9415440651830207
+        ],
+        [
+          0.0,
+          0.0,
+          -0.2902846772544624,
+          0.9569403357322088
+        ],
+        [
+          0.0,
+          0.0,
+          -0.24298017990326407,
+          0.970031253194544
+        ],
+        [
+          0.0,
+          0.0,
+          -0.19509032201612858,
+          0.9807852804032303
+        ],
+        [
+          0.0,
+          0.0,
+          -0.1467304744553618,
+          0.9891765099647809
+        ],
+        [
+          0.0,
+          0.0,
+          -0.09801714032956083,
+          0.9951847266721968
+        ],
+        [
+          0.0,
+          0.0,
+          -0.049067674327417966,
+          0.9987954562051724
+        ],
+        [
+          0.0,
+          0.0,
+          0.049067674327418015,
+          0.9987954562051724
+        ],
+        [
+          0.0,
+          0.0,
+          0.0980171403295606,
+          0.9951847266721968
+        ],
+        [
+          0.0,
+          0.0,
+          0.14673047445536175,
+          0.9891765099647809
+        ],
+        [
+          0.0,
+          0.0,
+          0.19509032201612825,
+          0.9807852804032304
+        ],
+        [
+          0.0,
+          0.0,
+          0.24298017990326387,
+          0.970031253194544
+        ],
+        [
+          0.0,
+          0.0,
+          0.29028467725446233,
+          0.9569403357322088
+        ],
+        [
+          0.0,
+          0.0,
+          0.33688985339222005,
+          0.9415440651830207
+        ],
+        [
+          0.0,
+          0.0,
+          0.3826834323650898,
+          0.9238795325112867
+        ],
+        [
+          0.0,
+          0.0,
+          0.4275550934302821,
+          0.9039892931234433
+        ],
+        [
+          0.0,
+          0.0,
+          0.47139673682599764,
+          0.8819212643483549
+        ],
+        [
+          0.0,
+          0.0,
+          0.5141027441932216,
+          0.8577286100002721
+        ],
+        [
+          0.0,
+          0.0,
+          0.5555702330196022,
+          0.8314696123025452
+        ],
+        [
+          0.0,
+          0.0,
+          0.5956993044924332,
+          0.8032075314806448
+        ],
+        [
+          0.0,
+          0.0,
+          0.6343932841636455,
+          0.773010453362737
+        ],
+        [
+          0.0,
+          0.0,
+          0.6715589548470183,
+          0.7409511253549591
+        ],
+        [
+          0.0,
+          0.0,
+          0.7071067811865475,
+          0.7071067811865477
+        ],
+        [
+          0.0,
+          0.0,
+          0.7409511253549591,
+          0.6715589548470183
+        ],
+        [
+          0.0,
+          0.0,
+          0.773010453362737,
+          0.6343932841636455
+        ],
+        [
+          0.0,
+          0.0,
+          0.8032075314806448,
+          0.5956993044924335
+        ],
+        [
+          0.0,
+          0.0,
+          0.8314696123025451,
+          0.5555702330196023
+        ],
+        [
+          0.0,
+          0.0,
+          0.8577286100002721,
+          0.5141027441932216
+        ],
+        [
+          0.0,
+          0.0,
+          0.8819212643483549,
+          0.4713967368259978
+        ],
+        [
+          0.0,
+          0.0,
+          0.9039892931234433,
+          0.4275550934302822
+        ],
+        [
+          0.0,
+          0.0,
+          0.9238795325112867,
+          0.3826834323650899
+        ],
+        [
+          0.0,
+          0.0,
+          0.9415440651830207,
+          0.33688985339222005
+        ],
+        [
+          0.0,
+          0.0,
+          0.9569403357322088,
+          0.2902846772544623
+        ],
+        [
+          0.0,
+          0.0,
+          0.970031253194544,
+          0.24298017990326398
+        ],
+        [
+          0.0,
+          0.0,
+          0.9807852804032304,
+          0.19509032201612833
+        ],
+        [
+          0.0,
+          0.0,
+          0.9891765099647809,
+          0.14673047445536175
+        ],
+        [
+          0.0,
+          0.0,
+          0.9951847266721968,
+          0.09801714032956076
+        ],
+        [
+          0.0,
+          0.0,
+          0.9987954562051724,
+          0.049067674327418126
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.04906767432741801,
+          -0.9987954562051724,
+          0.0,
+          0.0
+        ],
+        [
+          0.049067674327418126,
+          0.9987954562051724,
+          0.0,
+          0.0
+        ],
+        [
+          0.09801714032956065,
+          -0.9951847266721968,
+          0.0,
+          0.0
+        ],
+        [
+          0.09801714032956077,
+          0.9951847266721968,
+          0.0,
+          0.0
+        ],
+        [
+          0.14673047445536164,
+          -0.989176509964781,
+          0.0,
+          0.0
+        ],
+        [
+          0.14673047445536175,
+          0.9891765099647809,
+          0.0,
+          0.0
+        ],
+        [
+          0.1950903220161282,
+          -0.9807852804032304,
+          0.0,
+          0.0
+        ],
+        [
+          0.19509032201612833,
+          0.9807852804032304,
+          0.0,
+          0.0
+        ],
+        [
+          0.24298017990326387,
+          -0.970031253194544,
+          0.0,
+          0.0
+        ],
+        [
+          0.24298017990326398,
+          0.970031253194544,
+          0.0,
+          0.0
+        ],
+        [
+          0.29028467725446216,
+          -0.9569403357322089,
+          0.0,
+          0.0
+        ],
+        [
+          0.29028467725446233,
+          0.9569403357322088,
+          0.0,
+          0.0
+        ],
+        [
+          0.33688985339221994,
+          -0.9415440651830208,
+          0.0,
+          0.0
+        ],
+        [
+          0.33688985339222005,
+          0.9415440651830207,
+          0.0,
+          0.0
+        ],
+        [
+          0.3826834323650897,
+          -0.9238795325112867,
+          0.0,
+          0.0
+        ],
+        [
+          0.3826834323650899,
+          0.9238795325112867,
+          0.0,
+          0.0
+        ],
+        [
+          0.42755509343028186,
+          -0.9039892931234434,
+          0.0,
+          0.0
+        ],
+        [
+          0.4275550934302822,
+          0.9039892931234433,
+          0.0,
+          0.0
+        ],
+        [
+          0.4713967368259977,
+          -0.8819212643483549,
+          0.0,
+          0.0
+        ],
+        [
+          0.4713967368259978,
+          0.8819212643483549,
+          0.0,
+          0.0
+        ],
+        [
+          0.5141027441932216,
+          -0.8577286100002721,
+          0.0,
+          0.0
+        ],
+        [
+          0.5141027441932216,
+          0.8577286100002721,
+          0.0,
+          0.0
+        ],
+        [
+          0.555570233019602,
+          -0.8314696123025455,
+          0.0,
+          0.0
+        ],
+        [
+          0.5555702330196023,
+          0.8314696123025451,
+          0.0,
+          0.0
+        ],
+        [
+          0.5956993044924332,
+          -0.8032075314806448,
+          0.0,
+          0.0
+        ],
+        [
+          0.5956993044924335,
+          0.8032075314806448,
+          0.0,
+          0.0
+        ],
+        [
+          0.6343932841636454,
+          -0.7730104533627371,
+          0.0,
+          0.0
+        ],
+        [
+          0.6343932841636455,
+          0.773010453362737,
+          0.0,
+          0.0
+        ],
+        [
+          0.6715589548470183,
+          0.7409511253549591,
+          0.0,
+          0.0
+        ],
+        [
+          0.6715589548470186,
+          -0.740951125354959,
+          0.0,
+          0.0
+        ],
+        [
+          0.7071067811865475,
+          -0.7071067811865477,
+          0.0,
+          0.0
+        ],
+        [
+          0.7071067811865477,
+          0.7071067811865475,
+          0.0,
+          0.0
+        ],
+        [
+          0.7409511253549588,
+          -0.6715589548470187,
+          0.0,
+          0.0
+        ],
+        [
+          0.7409511253549591,
+          0.6715589548470183,
+          0.0,
+          0.0
+        ],
+        [
+          0.773010453362737,
+          -0.6343932841636455,
+          0.0,
+          0.0
+        ],
+        [
+          0.773010453362737,
+          0.6343932841636455,
+          0.0,
+          0.0
+        ],
+        [
+          0.8032075314806448,
+          -0.5956993044924335,
+          0.0,
+          0.0
+        ],
+        [
+          0.8032075314806448,
+          0.5956993044924332,
+          0.0,
+          0.0
+        ],
+        [
+          0.8314696123025452,
+          0.5555702330196022,
+          0.0,
+          0.0
+        ],
+        [
+          0.8314696123025453,
+          -0.5555702330196022,
+          0.0,
+          0.0
+        ],
+        [
+          0.857728610000272,
+          -0.5141027441932218,
+          0.0,
+          0.0
+        ],
+        [
+          0.8577286100002721,
+          0.5141027441932216,
+          0.0,
+          0.0
+        ],
+        [
+          0.8819212643483548,
+          -0.4713967368259978,
+          0.0,
+          0.0
+        ],
+        [
+          0.8819212643483549,
+          0.47139673682599764,
+          0.0,
+          0.0
+        ],
+        [
+          0.9039892931234433,
+          -0.42755509343028203,
+          0.0,
+          0.0
+        ],
+        [
+          0.9039892931234433,
+          0.4275550934302821,
+          0.0,
+          0.0
+        ],
+        [
+          0.9238795325112866,
+          -0.3826834323650899,
+          0.0,
+          0.0
+        ],
+        [
+          0.9238795325112867,
+          0.3826834323650898,
+          0.0,
+          0.0
+        ],
+        [
+          0.9415440651830207,
+          -0.33688985339222033,
+          0.0,
+          0.0
+        ],
+        [
+          0.9415440651830207,
+          0.33688985339222005,
+          0.0,
+          0.0
+        ],
+        [
+          0.9569403357322088,
+          -0.2902846772544624,
+          0.0,
+          0.0
+        ],
+        [
+          0.9569403357322088,
+          0.2902846772544624,
+          0.0,
+          0.0
+        ],
+        [
+          0.970031253194544,
+          -0.24298017990326407,
+          0.0,
+          0.0
+        ],
+        [
+          0.970031253194544,
+          0.24298017990326387,
+          0.0,
+          0.0
+        ],
+        [
+          0.9807852804032303,
+          -0.1950903220161286,
+          0.0,
+          0.0
+        ],
+        [
+          0.9807852804032304,
+          0.19509032201612825,
+          0.0,
+          0.0
+        ],
+        [
+          0.9891765099647809,
+          -0.1467304744553618,
+          0.0,
+          0.0
+        ],
+        [
+          0.9891765099647809,
+          0.14673047445536175,
+          0.0,
+          0.0
+        ],
+        [
+          0.9951847266721968,
+          -0.09801714032956084,
+          0.0,
+          0.0
+        ],
+        [
+          0.9951847266721968,
+          0.0980171403295606,
+          0.0,
+          0.0
+        ],
+        [
+          0.9987954562051724,
+          -0.049067674327417966,
+          0.0,
+          0.0
+        ],
+        [
+          0.9987954562051724,
+          0.049067674327418015,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "visual_mesh_sha256": "e3ff3ab93d72b883f5c4368aacc1cf442dc15011a22487ce9eb3da51ebb2cfc4",
+      "surface_samples": "evaluation_geometry/body_000.json",
+      "sample_count": 756,
+      "surface_samples_sha256": "e725fd947feb6733ba98fd7bf8c7170a449556b0073dffa57531ab4b8695fbce",
+      "point_samples": "evaluation_geometry/body_000_points.json",
+      "point_sample_count": 256,
+      "point_samples_sha256": "905038943258198742bed2472f5a97eda84d8b4c216a3a0157ff3e72f74cfdb1"
+    },
+    "body_003": {
+      "bounding_box_diagonal_m": 0.6577448732907545,
+      "symmetry_audit": {
+        "method": "actual_convex_vertex_set_finite_rotation_audit",
+        "tolerance_local_m": 1e-05,
+        "candidates": [
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 0.0
+          },
+          {
+            "quaternion_xyzw": [
+              -0.7071067811865475,
+              0.0,
+              0.0,
+              0.7071067811865477
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 3.510833468576701e-16
+          },
+          {
+            "quaternion_xyzw": [
+              -0.5,
+              -0.5,
+              -0.5,
+              0.5
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 0.0
+          },
+          {
+            "quaternion_xyzw": [
+              -0.5,
+              -0.5,
+              0.5,
+              0.5
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 0.0
+          },
+          {
+            "quaternion_xyzw": [
+              -0.5,
+              0.5,
+              -0.5,
+              0.5
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 0.0
+          },
+          {
+            "quaternion_xyzw": [
+              -0.5,
+              0.5,
+              0.5,
+              0.5
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 0.0
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              -0.7071067811865475,
+              0.0,
+              0.7071067811865477
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 3.510833468576701e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              -0.7071067811865475,
+              0.7071067811865477
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 3.510833468576701e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              0.7071067811865475,
+              0.7071067811865477
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 3.510833468576701e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 0.0
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.7071067811865475,
+              -0.7071067811865477,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 3.510833468576701e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.7071067811865475,
+              0.0,
+              0.7071067811865477
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 3.510833468576701e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.7071067811865475,
+              0.7071067811865477,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 3.510833468576701e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 0.0
+          },
+          {
+            "quaternion_xyzw": [
+              0.5,
+              -0.5,
+              -0.5,
+              0.5
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 0.0
+          },
+          {
+            "quaternion_xyzw": [
+              0.5,
+              -0.5,
+              0.5,
+              0.5
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 0.0
+          },
+          {
+            "quaternion_xyzw": [
+              0.5,
+              0.5,
+              -0.5,
+              0.5
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 0.0
+          },
+          {
+            "quaternion_xyzw": [
+              0.5,
+              0.5,
+              0.5,
+              0.5
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 0.0
+          },
+          {
+            "quaternion_xyzw": [
+              0.7071067811865475,
+              -0.7071067811865477,
+              0.0,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 3.510833468576701e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.7071067811865475,
+              0.0,
+              -0.7071067811865477,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 3.510833468576701e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.7071067811865475,
+              0.0,
+              0.0,
+              0.7071067811865477
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 3.510833468576701e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.7071067811865475,
+              0.0,
+              0.7071067811865477,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 3.510833468576701e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.7071067811865475,
+              0.7071067811865477,
+              0.0,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 3.510833468576701e-16
+          },
+          {
+            "quaternion_xyzw": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 0.0
+          }
+        ]
+      },
+      "symmetry_quaternions_xyzw": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          -0.7071067811865475,
+          0.0,
+          0.0,
+          0.7071067811865477
+        ],
+        [
+          -0.5,
+          -0.5,
+          -0.5,
+          0.5
+        ],
+        [
+          -0.5,
+          -0.5,
+          0.5,
+          0.5
+        ],
+        [
+          -0.5,
+          0.5,
+          -0.5,
+          0.5
+        ],
+        [
+          -0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        [
+          0.0,
+          -0.7071067811865475,
+          0.0,
+          0.7071067811865477
+        ],
+        [
+          0.0,
+          0.0,
+          -0.7071067811865475,
+          0.7071067811865477
+        ],
+        [
+          0.0,
+          0.0,
+          0.7071067811865475,
+          0.7071067811865477
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.7071067811865475,
+          -0.7071067811865477,
+          0.0
+        ],
+        [
+          0.0,
+          0.7071067811865475,
+          0.0,
+          0.7071067811865477
+        ],
+        [
+          0.0,
+          0.7071067811865475,
+          0.7071067811865477,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.5,
+          -0.5,
+          -0.5,
+          0.5
+        ],
+        [
+          0.5,
+          -0.5,
+          0.5,
+          0.5
+        ],
+        [
+          0.5,
+          0.5,
+          -0.5,
+          0.5
+        ],
+        [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        [
+          0.7071067811865475,
+          -0.7071067811865477,
+          0.0,
+          0.0
+        ],
+        [
+          0.7071067811865475,
+          0.0,
+          -0.7071067811865477,
+          0.0
+        ],
+        [
+          0.7071067811865475,
+          0.0,
+          0.0,
+          0.7071067811865477
+        ],
+        [
+          0.7071067811865475,
+          0.0,
+          0.7071067811865477,
+          0.0
+        ],
+        [
+          0.7071067811865475,
+          0.7071067811865477,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "visual_mesh_sha256": "55b4f1f437ac2b15b990801dc538d9b0e487fbca77d87b8c569a548d88ba963f",
+      "surface_samples": "evaluation_geometry/body_003.json",
+      "sample_count": 36,
+      "surface_samples_sha256": "cbb9b09083376c5977ead6bdc343096f89a87eaa7d3f032511beb2467f189676",
+      "point_samples": "evaluation_geometry/body_003_points.json",
+      "point_sample_count": 256,
+      "point_samples_sha256": "a6580a94548dcbea36d6368ef7bb2d87bd03149cd4a348a48dd78e4f457a5091"
+    },
+    "body_004": {
+      "bounding_box_diagonal_m": 0.5857344384420837,
+      "symmetry_audit": {
+        "method": "actual_convex_vertex_set_finite_rotation_audit",
+        "tolerance_local_m": 1e-05,
+        "candidates": [
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 0.0
+          },
+          {
+            "quaternion_xyzw": [
+              -0.7071067811865475,
+              0.0,
+              0.0,
+              0.7071067811865477
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 3.510833468576701e-16
+          },
+          {
+            "quaternion_xyzw": [
+              -0.5,
+              -0.5,
+              -0.5,
+              0.5
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 0.0
+          },
+          {
+            "quaternion_xyzw": [
+              -0.5,
+              -0.5,
+              0.5,
+              0.5
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 0.0
+          },
+          {
+            "quaternion_xyzw": [
+              -0.5,
+              0.5,
+              -0.5,
+              0.5
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 0.0
+          },
+          {
+            "quaternion_xyzw": [
+              -0.5,
+              0.5,
+              0.5,
+              0.5
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 0.0
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              -0.7071067811865475,
+              0.0,
+              0.7071067811865477
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 3.510833468576701e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              -0.7071067811865475,
+              0.7071067811865477
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 3.510833468576701e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              0.7071067811865475,
+              0.7071067811865477
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 3.510833468576701e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 0.0
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.7071067811865475,
+              -0.7071067811865477,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 3.510833468576701e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.7071067811865475,
+              0.0,
+              0.7071067811865477
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 3.510833468576701e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.7071067811865475,
+              0.7071067811865477,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 3.510833468576701e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 0.0
+          },
+          {
+            "quaternion_xyzw": [
+              0.5,
+              -0.5,
+              -0.5,
+              0.5
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 0.0
+          },
+          {
+            "quaternion_xyzw": [
+              0.5,
+              -0.5,
+              0.5,
+              0.5
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 0.0
+          },
+          {
+            "quaternion_xyzw": [
+              0.5,
+              0.5,
+              -0.5,
+              0.5
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 0.0
+          },
+          {
+            "quaternion_xyzw": [
+              0.5,
+              0.5,
+              0.5,
+              0.5
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 0.0
+          },
+          {
+            "quaternion_xyzw": [
+              0.7071067811865475,
+              -0.7071067811865477,
+              0.0,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 3.510833468576701e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.7071067811865475,
+              0.0,
+              -0.7071067811865477,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 3.510833468576701e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.7071067811865475,
+              0.0,
+              0.0,
+              0.7071067811865477
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 3.510833468576701e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.7071067811865475,
+              0.0,
+              0.7071067811865477,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 3.510833468576701e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.7071067811865475,
+              0.7071067811865477,
+              0.0,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 3.510833468576701e-16
+          },
+          {
+            "quaternion_xyzw": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 0.0
+          }
+        ]
+      },
+      "symmetry_quaternions_xyzw": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          -0.7071067811865475,
+          0.0,
+          0.0,
+          0.7071067811865477
+        ],
+        [
+          -0.5,
+          -0.5,
+          -0.5,
+          0.5
+        ],
+        [
+          -0.5,
+          -0.5,
+          0.5,
+          0.5
+        ],
+        [
+          -0.5,
+          0.5,
+          -0.5,
+          0.5
+        ],
+        [
+          -0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        [
+          0.0,
+          -0.7071067811865475,
+          0.0,
+          0.7071067811865477
+        ],
+        [
+          0.0,
+          0.0,
+          -0.7071067811865475,
+          0.7071067811865477
+        ],
+        [
+          0.0,
+          0.0,
+          0.7071067811865475,
+          0.7071067811865477
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.7071067811865475,
+          -0.7071067811865477,
+          0.0
+        ],
+        [
+          0.0,
+          0.7071067811865475,
+          0.0,
+          0.7071067811865477
+        ],
+        [
+          0.0,
+          0.7071067811865475,
+          0.7071067811865477,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.5,
+          -0.5,
+          -0.5,
+          0.5
+        ],
+        [
+          0.5,
+          -0.5,
+          0.5,
+          0.5
+        ],
+        [
+          0.5,
+          0.5,
+          -0.5,
+          0.5
+        ],
+        [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        [
+          0.7071067811865475,
+          -0.7071067811865477,
+          0.0,
+          0.0
+        ],
+        [
+          0.7071067811865475,
+          0.0,
+          -0.7071067811865477,
+          0.0
+        ],
+        [
+          0.7071067811865475,
+          0.0,
+          0.0,
+          0.7071067811865477
+        ],
+        [
+          0.7071067811865475,
+          0.0,
+          0.7071067811865477,
+          0.0
+        ],
+        [
+          0.7071067811865475,
+          0.7071067811865477,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "visual_mesh_sha256": "55b4f1f437ac2b15b990801dc538d9b0e487fbca77d87b8c569a548d88ba963f",
+      "surface_samples": "evaluation_geometry/body_004.json",
+      "sample_count": 36,
+      "surface_samples_sha256": "f411c3b2a0590ff967234d33250854a228609015de56b9866aeb83099421bfd8",
+      "point_samples": "evaluation_geometry/body_004_points.json",
+      "point_sample_count": 256,
+      "point_samples_sha256": "bc508032adf5e87e9412e4ffa17ad0a6ce64dbd48313928b76eee5642dd47843"
+    },
+    "body_005": {
+      "bounding_box_diagonal_m": 0.8523434511846616,
+      "symmetry_audit": {
+        "method": "actual_convex_vertex_set_finite_rotation_audit",
+        "tolerance_local_m": 1e-05,
+        "candidates": [
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 0.0
+          },
+          {
+            "quaternion_xyzw": [
+              -0.7071067811865475,
+              0.0,
+              0.0,
+              0.7071067811865477
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 3.510833468576701e-16
+          },
+          {
+            "quaternion_xyzw": [
+              -0.5,
+              -0.5,
+              -0.5,
+              0.5
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 0.0
+          },
+          {
+            "quaternion_xyzw": [
+              -0.5,
+              -0.5,
+              0.5,
+              0.5
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 0.0
+          },
+          {
+            "quaternion_xyzw": [
+              -0.5,
+              0.5,
+              -0.5,
+              0.5
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 0.0
+          },
+          {
+            "quaternion_xyzw": [
+              -0.5,
+              0.5,
+              0.5,
+              0.5
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 0.0
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              -0.7071067811865475,
+              0.0,
+              0.7071067811865477
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 3.510833468576701e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              -0.7071067811865475,
+              0.7071067811865477
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 3.510833468576701e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              0.7071067811865475,
+              0.7071067811865477
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 3.510833468576701e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 0.0
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.7071067811865475,
+              -0.7071067811865477,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 3.510833468576701e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.7071067811865475,
+              0.0,
+              0.7071067811865477
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 3.510833468576701e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              0.7071067811865475,
+              0.7071067811865477,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 3.510833468576701e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 0.0
+          },
+          {
+            "quaternion_xyzw": [
+              0.5,
+              -0.5,
+              -0.5,
+              0.5
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 0.0
+          },
+          {
+            "quaternion_xyzw": [
+              0.5,
+              -0.5,
+              0.5,
+              0.5
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 0.0
+          },
+          {
+            "quaternion_xyzw": [
+              0.5,
+              0.5,
+              -0.5,
+              0.5
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 0.0
+          },
+          {
+            "quaternion_xyzw": [
+              0.5,
+              0.5,
+              0.5,
+              0.5
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 0.0
+          },
+          {
+            "quaternion_xyzw": [
+              0.7071067811865475,
+              -0.7071067811865477,
+              0.0,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 3.510833468576701e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.7071067811865475,
+              0.0,
+              -0.7071067811865477,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 3.510833468576701e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.7071067811865475,
+              0.0,
+              0.0,
+              0.7071067811865477
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 3.510833468576701e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.7071067811865475,
+              0.0,
+              0.7071067811865477,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 3.510833468576701e-16
+          },
+          {
+            "quaternion_xyzw": [
+              0.7071067811865475,
+              0.7071067811865477,
+              0.0,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 3.510833468576701e-16
+          },
+          {
+            "quaternion_xyzw": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "accepted": true,
+            "vertex_hausdorff_local_m": 0.0
+          }
+        ]
+      },
+      "symmetry_quaternions_xyzw": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          -0.7071067811865475,
+          0.0,
+          0.0,
+          0.7071067811865477
+        ],
+        [
+          -0.5,
+          -0.5,
+          -0.5,
+          0.5
+        ],
+        [
+          -0.5,
+          -0.5,
+          0.5,
+          0.5
+        ],
+        [
+          -0.5,
+          0.5,
+          -0.5,
+          0.5
+        ],
+        [
+          -0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        [
+          0.0,
+          -0.7071067811865475,
+          0.0,
+          0.7071067811865477
+        ],
+        [
+          0.0,
+          0.0,
+          -0.7071067811865475,
+          0.7071067811865477
+        ],
+        [
+          0.0,
+          0.0,
+          0.7071067811865475,
+          0.7071067811865477
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.7071067811865475,
+          -0.7071067811865477,
+          0.0
+        ],
+        [
+          0.0,
+          0.7071067811865475,
+          0.0,
+          0.7071067811865477
+        ],
+        [
+          0.0,
+          0.7071067811865475,
+          0.7071067811865477,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.5,
+          -0.5,
+          -0.5,
+          0.5
+        ],
+        [
+          0.5,
+          -0.5,
+          0.5,
+          0.5
+        ],
+        [
+          0.5,
+          0.5,
+          -0.5,
+          0.5
+        ],
+        [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        [
+          0.7071067811865475,
+          -0.7071067811865477,
+          0.0,
+          0.0
+        ],
+        [
+          0.7071067811865475,
+          0.0,
+          -0.7071067811865477,
+          0.0
+        ],
+        [
+          0.7071067811865475,
+          0.0,
+          0.0,
+          0.7071067811865477
+        ],
+        [
+          0.7071067811865475,
+          0.0,
+          0.7071067811865477,
+          0.0
+        ],
+        [
+          0.7071067811865475,
+          0.7071067811865477,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "visual_mesh_sha256": "55b4f1f437ac2b15b990801dc538d9b0e487fbca77d87b8c569a548d88ba963f",
+      "surface_samples": "evaluation_geometry/body_005.json",
+      "sample_count": 36,
+      "surface_samples_sha256": "b08fb60c6c4001c63608ac87e028c4deaa7f6b28485233a8fc0e56a289da87cf",
+      "point_samples": "evaluation_geometry/body_005_points.json",
+      "point_sample_count": 256,
+      "point_samples_sha256": "eea592e908b234db45adfd962234fcaf444328ab994b074457e4ce42809fc61f"
+    }
+  },
+  "output_hz": 30,
+  "score_range": [
+    0,
+    100
+  ],
+  "status": "absolute point metric; readiness tracked separately",
+  "symmetry_selection": "minimum_whole_body_surface_rms_first_on_tie",
+  "quadrature": "triangle_degree2_three_point_area_quadrature",
+  "horizon_s_by_family": {
+    "support_mode_change": 5.0,
+    "pair_feedback": 5.0,
+    "single_body": 5.0,
+    "fence_load_release": 5.0
+  },
+  "future_samples_by_family": {
+    "support_mode_change": 150,
+    "pair_feedback": 150,
+    "single_body": 150,
+    "fence_load_release": 150
+  },
+  "phase_policy": {
+    "boundaries": "case control.times_s",
+    "conditioning_weight": 0.05,
+    "remaining_control_intervals_total_weight": 0.95,
+    "remaining_intervals": "equal weight",
+    "bodies": "equal point counts; global tail, no subsequent per-body average",
+    "cases": "equal case mean; three cases per family"
+  },
+  "timestamp_tolerance_s": 1e-06,
+  "scored_body_ids_by_family": {
+    "single_body": [
+      "body_000"
+    ],
+    "pair_feedback": [
+      "body_003",
+      "body_004",
+      "body_005"
+    ],
+    "fence_load_release": [
+      "body_004",
+      "body_005"
+    ],
+    "support_mode_change": [
+      "body_004",
+      "body_005"
+    ]
+  },
+  "scored_body_ids_by_test": {
+    "000": [
+      "body_000"
+    ],
+    "001": [
+      "body_000"
+    ],
+    "003": [
+      "body_003",
+      "body_004",
+      "body_005"
+    ],
+    "006": [
+      "body_004",
+      "body_005"
+    ],
+    "007": [
+      "body_004",
+      "body_005"
+    ],
+    "009": [
+      "body_003",
+      "body_004",
+      "body_005"
+    ],
+    "challenge_000": [
+      "body_000"
+    ],
+    "challenge_002": [
+      "body_000"
+    ],
+    "challenge_003": [
+      "body_003",
+      "body_004",
+      "body_005"
+    ],
+    "challenge_006": [
+      "body_004",
+      "body_005"
+    ],
+    "challenge_008": [
+      "body_004",
+      "body_005"
+    ],
+    "challenge_010": [
+      "body_004",
+      "body_005"
+    ]
+  },
+  "scored_body_ids_by_demo": {
+    "000": [
+      "body_000"
+    ],
+    "001": [
+      "body_000"
+    ],
+    "002": [
+      "body_003",
+      "body_004",
+      "body_005"
+    ],
+    "004": [
+      "body_004",
+      "body_005"
+    ],
+    "006": [
+      "body_003",
+      "body_004",
+      "body_005"
+    ],
+    "007": [
+      "body_004",
+      "body_005"
+    ]
+  },
+  "points_per_body": 256,
+  "tau_mm": 27.44506248609959,
+  "exponent": 1.0,
+  "tail_fraction": 0.25,
+  "point_sampling": "fixed_seed_area_uniform_equal_count_per_body",
+  "tail_order": "ascending_object_id_then_stored_point_index_stable_ties",
+  "evaluation_split": "core12: ordinary/challenge equally weighted",
+  "case_groups": {
+    "ordinary": [
+      "000",
+      "001",
+      "003",
+      "006",
+      "007",
+      "009"
+    ],
+    "challenge": [
+      "challenge_000",
+      "challenge_002",
+      "challenge_003",
+      "challenge_006",
+      "challenge_008",
+      "challenge_010"
+    ]
+  },
+  "overall": "equal mean of all 24 case scores",
+  "group_reporting": "regular and challenge means for analysis",
+  "corpus_version": "c2-core12-v1"
+}

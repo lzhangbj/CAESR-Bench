@@ -1,0 +1,98 @@
+{
+  "task_id": "D9.5",
+  "profile": "d95-absolem-policy",
+  "status": "Shared-interface candidate; all six cases verified traversable by a privileged-state maintainer reference policy",
+  "family": {
+    "development_cases": [
+      "dev_1",
+      "dev_2",
+      "dev_3"
+    ],
+    "heldout_count": 3,
+    "variations": {
+      "order": [
+        "ABC",
+        "ACB",
+        "BAC",
+        "BCA",
+        "CAB",
+        "CBA"
+      ],
+      "turn": [
+        -1,
+        1
+      ],
+      "riser_m": [
+        0.09,
+        0.1
+      ],
+      "tread_m": [
+        0.32,
+        0.38
+      ],
+      "last_tread_m": [
+        0.24,
+        0.36
+      ],
+      "landing_m": [
+        0.85,
+        1.0
+      ],
+      "width_m": [
+        1.05,
+        1.15
+      ],
+      "turn_room_m": [
+        1.05,
+        1.1
+      ],
+      "turn_width_m": [
+        0.75,
+        0.77
+      ]
+    },
+    "constraints": "One upstairs A, one 90-degree turn B, one equal-bank gap C; each order once per case. Listed dimensions are independently within closed ranges; no claim all combinations are solved.",
+    "fixed": {
+      "stair_count": 3,
+      "gap_width_m": 0.57,
+      "gap_lane_width_m": 0.68,
+      "pit_depth_m": 0.5,
+      "approach_m": 0.8,
+      "recovery_m": 1.2,
+      "transition_m": 0.65
+    },
+    "invariant": "All other initialization settings, robot, sensors, physics and scoring stay fixed; runtime state evolves. Per-case geometry truth is not provided."
+  },
+  "scoring": {
+    "scoring_id": "d95-absolem-checkpoints-linear-v5",
+    "formula": "completion_score + 40*success*min(1,500/max(ticks,1))",
+    "checkpoint_points": {
+      "stairs": 10,
+      "turn": 10,
+      "gap": 10,
+      "goal": 15,
+      "stopped": 15
+    },
+    "reference_ticks": 500,
+    "exponent_k": 1.0,
+    "completion_max": 60,
+    "efficiency_max": 40,
+    "success_bonus": 0,
+    "status": "User-selected efficiency scale; 500-tick full success not demonstrated"
+  },
+  "subgoals": [
+    "stairs",
+    "turn",
+    "gap",
+    "goal",
+    "stopped"
+  ],
+  "terminal_conditions": [
+    "Rollover over 75 degrees",
+    "Fall into gap",
+    "10000 control ticks",
+    "6000 second policy wall limit, bounded by remaining development time",
+    "Voluntary stop"
+  ],
+  "protocol": "d9-agent-simulator-v1"
+}

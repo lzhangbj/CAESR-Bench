@@ -1,0 +1,35 @@
+{
+  "units": [
+    "planar chassis distance m",
+    "wrapped heading distance deg"
+  ],
+  "temporal_operator": "mean distance in history/probe, then equal phase mean",
+  "phases": [
+    "0 < t < 32",
+    "t >= 32"
+  ],
+  "phase_weights": [
+    0.5,
+    0.5
+  ],
+  "initial_frame": "excluded",
+  "scales": [
+    0.2329052095870097,
+    1.2125164516771856
+  ],
+  "spatial_weights": "two equal response channels; exact weight-mass tail",
+  "invalid_granularity": "whole case zero",
+  "corpus": "eight equal cases per independent trial; original four gates separate",
+  "metric_version": "c2-observable-v1:D6.3",
+  "core_version": "c2-observable-v1",
+  "curve": "100/(1+error/scale)",
+  "tail_fraction": 0.25,
+  "auxiliary_tail_fractions": [
+    0.1,
+    0.5,
+    1.0
+  ],
+  "time_sampling": "fixed task output samples; arithmetic phase means; no playback-fps weighting",
+  "hidden_state_scored": false,
+  "scale_basis": "max(3 x p, 0.05 x m) per scored group (p: size of one demo-video pixel at the object; m: error of the memoryless baseline; quantities without a pixel equivalent: 0.05 x m alone); not fitted to agent scores"
+}

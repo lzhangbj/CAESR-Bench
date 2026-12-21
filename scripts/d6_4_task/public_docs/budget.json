@@ -1,0 +1,17 @@
+{
+  "development_seconds": 6000,
+  "evaluation_seconds_per_case": 2400,
+  "cpu_affinity": 8,
+  "gpu": false,
+  "network": false,
+  "ram_limit_gib": null,
+  "workspace_limit_gib": null,
+  "profile": "local-pilot-v1; RAM/disk not separately quota-enforced",
+  "per_tool_seconds": 900,
+  "scoring_seconds_per_case": 600,
+  "packaging_seconds": 30,
+  "packaging_in_development": true,
+  "model_request_limit": null,
+  "cumulative_model_seconds": null,
+  "policy": "d6-unified-time-20261031"
+}

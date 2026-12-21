@@ -1,0 +1,28 @@
+{
+  "version": "c4-instructions-v1",
+  "task_id": "D11.1",
+  "title": "D11.1 — Inspect the changed rod: match the hidden world",
+  "supplied": "The complete executable public simulator source (`/public/src/caesrbench/tasks/d11_1_inspection_lamp/`), geometry/assets, actuator laws, initial state and camera calibration are supplied. interface.json describes the controls and observations. A separately isolated changed world is available through the task FileClient. Target values, files and internal state are private.",
+  "boundaries": "The arm, its controls, the cameras, the cradles, the initial state and the numerical integration settings are the same in the hidden world. The hidden world is built by the same code with some numbers changed. Manipulation success and action count carry no additional score.",
+  "interface_sections": [
+    {
+      "title": "Physical interaction and observations",
+      "text": "The lamp is a continuous round shaft with asymmetric orange/navy ends and four\nthin axial colour lines. Local +x points to the navy end, +y to green and +z to\nred. The fixed local origin x=0 is a coordinate datum, with no special grip\nfeature.\n\nTwo independent, fixed, upward-open U-shaped cradles locate the rod for pickup\nand return. They have no springs, balance beam, gimbal or weighing scale. Their\ngeometry and contact laws are public. Design experiments through the gripper:\ngrasp, lift, reorient, accelerate, disturb, release and observe the rod and arm.\nContact is unilateral: no weld or attachment keeps the rod in the hand or cradles.\nThe tray catches a dropped rod. Hidden reset is disabled; plan one continuous experiment.\n\nControl eight values: seven Panda joint targets in radians and total finger\nopening in metres [0, 0.08]. Joint limits are in the model. The commanded targets\nslew at at most 0.5 rad/s and 0.04 m/s. From 80 mm opening, reaching a zero\nopening target takes at least 2 simulated seconds; commanding zero does not\nclose the fingers instantly. The published gripper servo has a finite 80 N\nactuator-force limit. Each action advances 0.020 s, using exactly\n80 MuJoCo 3.3.2 steps of 0.00025 s (implicitfast, elliptic cone, 80 iterations,\n1e-10 tolerance). Initialization performs the same 3 s of passive settling in\nall worlds. Do not expect exactly zero velocity after settling.\n\nEvery target observation contains two RGB views, `overview` and `wrist`, each\n960×720, and only command-derived bookkeeping: tick, simulation time and applied\nslew-limited target. There is no measured joint position, velocity, force,\ntorque, touch, support displacement, object pose, depth, grasp/success label or\nmeasured wrist extrinsics. Camera intrinsics, overview pose and wrist attachment\nare in the public model. `applied_target` is a command, not measured motion.\nRobot motion under load must also be read from images. Physical falls, workspace exits and failed grasps do not shorten execution or return\nnumeric threshold labels. Rendering is instantaneous at the completed tick;\nthe world pauses between calls. Repeated observations are cached while paused.\n\nThe trusted endpoint is reached over the network through the task FileClient:\n\n```python\nfrom caesrbench.tasks.d11_1_inspection_lamp.file_client import FileClient\nclient = FileClient()  # one request at a time\nobservation = client.observe()\n# client.step([q1, q2, q3, q4, q5, q6, q7, width])\n# client.execute([...])  # 1–500 actions; returns only the final observation\n```\n\n`get_time()` and `finish()` are also available. Hidden reset and rewind are disabled. Invalid\nbatches are rejected before execution. Keep the same request ID when retrying an\nuncertain RPC; IDs are idempotent within a session. Older evicted replies return\n`response_expired` and do not repeat actions. Use observe to obtain current state.\nAn infrastructure failure is not evidence about the rod. Responses are published as soon as simulation, rendering, encoding and packet writing complete. No artificial minimum response delay is added. Transport and all computation consume the existing wall-clock deadline. Infrastructure failures are reported separately; retries do not renew the deadline."
+    },
+    {
+      "title": "Local hypotheses",
+      "text": "```python\nfrom caesrbench.tasks.d11_1_inspection_lamp.world import World\nwith World() as original:\n    observation = original.observe()\n```\n\n`World(render=False)` permits fast numerical-only local simulation. To test a modified copy,\ncopy the package directory (for example to /work/submission/sim) and import it from there as a\npackage (insert its parent directory at the front of sys.path); its `model.py` finds the robot\nassets at /public/data/d11_1_inspection_lamp/panda by itself, or at `$CAESRBENCH_D111_ROBOT`.\n\nLocal diagnostic sensors are not returned by the target."
+    }
+  ],
+  "quickstart": "from caesrbench.tasks.d11_1_inspection_lamp.file_client import FileClient\nclient = FileClient()\nreply = client.observe()  # live target; choose subsequent experiments yourself",
+  "evidence_sources": [
+    "interface.json"
+  ],
+  "samples": 8,
+  "response_release": "immediate-v1",
+  "interaction_policy": "c4-hidden-no-reset-v1",
+  "optimization_guidance": "c4-optimization-v2",
+  "development_seconds": 3600,
+  "module": "d11_1_inspection_lamp",
+  "submission_path": "/work/submission/sim"
+}

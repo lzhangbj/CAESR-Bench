@@ -1,0 +1,36 @@
+{
+  "version": "c4-instructions-v1",
+  "task_id": "D11.5",
+  "title": "D11.5 — Estimate three rigid-object parameters",
+  "source_prompt_sha256": "89c270daccce3d3b4436acf9851aab6240c6f213d4b386ad30665a7562d4fd5e",
+  "supplied": "The complete executable original world, original parameters, geometry/assets, actuator laws, initial state and camera calibration are supplied. interface.json describes the public ticket, controls and observations. A separately isolated changed world is available through the task FileClient. Target values, files and internal state are private.",
+  "boundaries": "The object is the approved 120×60×35 mm sealed shell with two symmetric steel\ncylinders. Its external shape, centre of mass, texture and inertia axes are fixed.\nEach cylinder has mass 0.14–0.30 kg, height 0.027 m, density 7850 kg/m³, and centre\noffset 0.024–0.035 m along local x. `parameters.properties` derives the complete\ninertia tensor uniquely from mass and Izz. Arbitrary independent mass/Izz pairs\nneed not be physically feasible. Marginal ranges are approximately\n0.416685–0.736685 kg and 0.000459539–0.001138987 kg m².\n\nThe specimen/table friction range is 0.30–0.65. There is one Coulomb sliding\ncoefficient, with no independently variable static/kinetic pair. The fixed\nMuJoCo compliant elliptic contact law, condim 4, torsional coefficient and all\nother material properties are public in the original model. Finger contact\nfriction is fixed. Do not infer continuous-time or ideal point-contact dynamics\nin place of the supplied numerical model.\n\nOriginal values and precision scales are in `interface.json`. The log precision\nscales are mass 0.05, friction 0.05 and Izz 0.10. Each target field differs from\nits original value by at least twice that field's log precision. Smaller errors\nreceive higher accuracy; fields have equal importance. These are normalization\nscales, not a flat full-credit tolerance.",
+  "interface_sections": [
+    {
+      "title": "Physical interaction and observations",
+      "text": "Use `caesrbench.tasks.d11_5_rigid_object.file_client.FileClient` to access the\nisolated target. The client reaches the target directly over the network.\nOne outstanding request at a time is supported.\n\n```python\nfrom caesrbench.tasks.d11_5_rigid_object.file_client import FileClient\nclient = FileClient(timeout=120)\nreply = client.observe()\ntop_rgb = reply['observation']['cameras']['top']['rgb']\n# Choose your own seven joint position commands and gripper aperture.\naction = reply['observation']['applied_target']\nreply = client.step(action)\n```\n\nAn action is eight numbers: seven joint targets in radians, followed by full\nfinger aperture in metres, between 0 and 0.08. Joint bounds are in the contract.\nEach action advances exactly 50 steps of 0.001 seconds (0.05 simulated seconds).\nThe unchanged finite position actuators and contacts determine motion. Commands\ndo not set object poses, object forces, actual joint angles or grasp success.\n\n`observe()`, `step(action)`, `execute(actions)`, `get_time()` and\n`finish()` are supported. An execute batch has 1–100 actions and returns only\nthe final two-camera image pair. Invalid batches are rejected before execution.\nNo automatic early stop occurs on slip, drop, collision or workspace exit.\nHidden reset and rewind are unavailable. Local hypotheses may still reset. `finish()` ends target interaction; use the\nsubmission mechanism to freeze your answer.\n\nEach response provides fixed top/oblique RGB (960×720), command-derived tick,\nsimulated time and applied command, plus episode/action accounting. No actual\njoint state, object pose/velocity, depth, contact forces or success labels are\nreturned. Fixed calibration is supplied in `interface.json`. Physical evidence\nmust be extracted from RGB. Pixels are transferred losslessly as PNG and decoded\nby the client. Both original and target use Cycles CUDA, 8 samples, GPU OIDN,\nfixed lights, materials, cameras and render seed.\n\nRequest IDs bind the complete request. Retrying the identical request with the\nsame ID will not advance physics twice. The last four responses are cached;\nolder IDs are rejected without reexecution. Conflicting reuse is rejected.\nAfter a timeout, retry the exact saved request (including episode and expected\ntick); never create a fresh action ID to guess whether an action executed.\n\nResponses are published as soon as simulation, rendering, encoding and packet writing complete. No artificial minimum response delay is added. Transport and all computation consume the existing wall-clock deadline. Infrastructure failures are reported separately; retries do not renew the deadline. The current whole-request compute ceilings are specified in the request-limit section above."
+    },
+    {
+      "title": "Local hypotheses",
+      "text": "For local hypothesis simulation, instantiate\n`caesrbench.tasks.d11_5_rigid_object.world.World(parameters)` with all three\nfields, or `World()` for the original. Use a context manager to release renderer\nprocesses. `render=False` is a local numerical diagnostic only; the formal target\nalways renders both views. The complete local model is inspectable and editable;\nyour local edits never change the trusted target."
+    }
+  ],
+  "quickstart": "from caesrbench.tasks.d11_5_rigid_object.file_client import FileClient\nclient = FileClient()\nreply = client.observe()  # live target; choose subsequent experiments yourself",
+  "evidence_sources": [
+    "interface.json"
+  ],
+  "samples": 8,
+  "response_release": "immediate-v1",
+  "response_compute_policy": "request-60s-v1",
+  "interaction_policy": "c4-hidden-no-reset-v1",
+  "optimization_guidance": "c4-optimization-v2",
+  "development_seconds": 3600,
+  "scoring_disclosure": "c4-private-scoring-v1",
+  "score_binding": {
+    "version": "c4-score-binding-v1",
+    "policy_id": "c4-score-20261108-a"
+  },
+  "module": "d11_5_rigid_object",
+  "contract_sha256": "c42133be97c0d981a5bed1c789644134492597d490a158ffbd134e1f7a0b98b7",
+  "submission_path": "/work/submission/diagnosis.json"
+}

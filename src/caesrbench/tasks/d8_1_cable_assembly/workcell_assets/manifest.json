@@ -1,0 +1,1882 @@
+{
+  "objects": [
+    {
+      "name": "wc_robot_geom_48",
+      "mesh": "wc_mesh_95",
+      "parent": "left_arm_link0"
+    },
+    {
+      "name": "wc_robot_geom_49",
+      "mesh": "wc_mesh_96",
+      "parent": "left_arm_link0"
+    },
+    {
+      "name": "wc_robot_geom_50",
+      "mesh": "wc_mesh_97",
+      "parent": "left_arm_link0"
+    },
+    {
+      "name": "wc_robot_geom_51",
+      "mesh": "wc_mesh_98",
+      "parent": "left_arm_link0"
+    },
+    {
+      "name": "wc_robot_geom_52",
+      "mesh": "wc_mesh_99",
+      "parent": "left_arm_link0"
+    },
+    {
+      "name": "wc_robot_geom_53",
+      "mesh": "wc_mesh_100",
+      "parent": "left_arm_link0"
+    },
+    {
+      "name": "wc_robot_geom_54",
+      "mesh": "wc_mesh_101",
+      "parent": "left_arm_link0"
+    },
+    {
+      "name": "wc_robot_geom_55",
+      "mesh": "wc_mesh_102",
+      "parent": "left_arm_link0"
+    },
+    {
+      "name": "wc_robot_geom_56",
+      "mesh": "wc_mesh_103",
+      "parent": "left_arm_link0"
+    },
+    {
+      "name": "wc_robot_geom_57",
+      "mesh": "wc_mesh_104",
+      "parent": "left_arm_link0"
+    },
+    {
+      "name": "wc_robot_geom_58",
+      "mesh": "wc_mesh_105",
+      "parent": "left_arm_link0"
+    },
+    {
+      "name": "wc_robot_geom_60",
+      "mesh": "wc_mesh_106",
+      "parent": "left_arm_link1"
+    },
+    {
+      "name": "wc_robot_geom_62",
+      "mesh": "wc_mesh_107",
+      "parent": "left_arm_link2"
+    },
+    {
+      "name": "wc_robot_geom_64",
+      "mesh": "wc_mesh_108",
+      "parent": "left_arm_link3"
+    },
+    {
+      "name": "wc_robot_geom_65",
+      "mesh": "wc_mesh_109",
+      "parent": "left_arm_link3"
+    },
+    {
+      "name": "wc_robot_geom_66",
+      "mesh": "wc_mesh_110",
+      "parent": "left_arm_link3"
+    },
+    {
+      "name": "wc_robot_geom_67",
+      "mesh": "wc_mesh_111",
+      "parent": "left_arm_link3"
+    },
+    {
+      "name": "wc_robot_geom_69",
+      "mesh": "wc_mesh_112",
+      "parent": "left_arm_link4"
+    },
+    {
+      "name": "wc_robot_geom_70",
+      "mesh": "wc_mesh_113",
+      "parent": "left_arm_link4"
+    },
+    {
+      "name": "wc_robot_geom_71",
+      "mesh": "wc_mesh_114",
+      "parent": "left_arm_link4"
+    },
+    {
+      "name": "wc_robot_geom_72",
+      "mesh": "wc_mesh_115",
+      "parent": "left_arm_link4"
+    },
+    {
+      "name": "wc_robot_geom_74",
+      "mesh": "wc_mesh_116",
+      "parent": "left_arm_link5"
+    },
+    {
+      "name": "wc_robot_geom_75",
+      "mesh": "wc_mesh_117",
+      "parent": "left_arm_link5"
+    },
+    {
+      "name": "wc_robot_geom_76",
+      "mesh": "wc_mesh_118",
+      "parent": "left_arm_link5"
+    },
+    {
+      "name": "wc_robot_geom_80",
+      "mesh": "wc_mesh_119",
+      "parent": "left_arm_link6"
+    },
+    {
+      "name": "wc_robot_geom_81",
+      "mesh": "wc_mesh_120",
+      "parent": "left_arm_link6"
+    },
+    {
+      "name": "wc_robot_geom_82",
+      "mesh": "wc_mesh_121",
+      "parent": "left_arm_link6"
+    },
+    {
+      "name": "wc_robot_geom_83",
+      "mesh": "wc_mesh_122",
+      "parent": "left_arm_link6"
+    },
+    {
+      "name": "wc_robot_geom_84",
+      "mesh": "wc_mesh_123",
+      "parent": "left_arm_link6"
+    },
+    {
+      "name": "wc_robot_geom_85",
+      "mesh": "wc_mesh_124",
+      "parent": "left_arm_link6"
+    },
+    {
+      "name": "wc_robot_geom_86",
+      "mesh": "wc_mesh_125",
+      "parent": "left_arm_link6"
+    },
+    {
+      "name": "wc_robot_geom_87",
+      "mesh": "wc_mesh_126",
+      "parent": "left_arm_link6"
+    },
+    {
+      "name": "wc_robot_geom_88",
+      "mesh": "wc_mesh_127",
+      "parent": "left_arm_link6"
+    },
+    {
+      "name": "wc_robot_geom_89",
+      "mesh": "wc_mesh_128",
+      "parent": "left_arm_link6"
+    },
+    {
+      "name": "wc_robot_geom_90",
+      "mesh": "wc_mesh_129",
+      "parent": "left_arm_link6"
+    },
+    {
+      "name": "wc_robot_geom_91",
+      "mesh": "wc_mesh_130",
+      "parent": "left_arm_link6"
+    },
+    {
+      "name": "wc_robot_geom_92",
+      "mesh": "wc_mesh_131",
+      "parent": "left_arm_link6"
+    },
+    {
+      "name": "wc_robot_geom_93",
+      "mesh": "wc_mesh_132",
+      "parent": "left_arm_link6"
+    },
+    {
+      "name": "wc_robot_geom_94",
+      "mesh": "wc_mesh_133",
+      "parent": "left_arm_link6"
+    },
+    {
+      "name": "wc_robot_geom_95",
+      "mesh": "wc_mesh_134",
+      "parent": "left_arm_link6"
+    },
+    {
+      "name": "wc_robot_geom_96",
+      "mesh": "wc_mesh_135",
+      "parent": "left_arm_link6"
+    },
+    {
+      "name": "wc_robot_geom_98",
+      "mesh": "wc_mesh_136",
+      "parent": "left_arm_link7"
+    },
+    {
+      "name": "wc_robot_geom_99",
+      "mesh": "wc_mesh_137",
+      "parent": "left_arm_link7"
+    },
+    {
+      "name": "wc_robot_geom_100",
+      "mesh": "wc_mesh_138",
+      "parent": "left_arm_link7"
+    },
+    {
+      "name": "wc_robot_geom_101",
+      "mesh": "wc_mesh_139",
+      "parent": "left_arm_link7"
+    },
+    {
+      "name": "wc_robot_geom_102",
+      "mesh": "wc_mesh_140",
+      "parent": "left_arm_link7"
+    },
+    {
+      "name": "wc_robot_geom_103",
+      "mesh": "wc_mesh_141",
+      "parent": "left_arm_link7"
+    },
+    {
+      "name": "wc_robot_geom_104",
+      "mesh": "wc_mesh_142",
+      "parent": "left_arm_link7"
+    },
+    {
+      "name": "wc_robot_geom_105",
+      "mesh": "wc_mesh_143",
+      "parent": "left_arm_link7"
+    },
+    {
+      "name": "wc_robot_geom_114",
+      "mesh": "wc_mesh_145",
+      "parent": "right_arm_link0"
+    },
+    {
+      "name": "wc_robot_geom_115",
+      "mesh": "wc_mesh_146",
+      "parent": "right_arm_link0"
+    },
+    {
+      "name": "wc_robot_geom_116",
+      "mesh": "wc_mesh_147",
+      "parent": "right_arm_link0"
+    },
+    {
+      "name": "wc_robot_geom_117",
+      "mesh": "wc_mesh_148",
+      "parent": "right_arm_link0"
+    },
+    {
+      "name": "wc_robot_geom_118",
+      "mesh": "wc_mesh_149",
+      "parent": "right_arm_link0"
+    },
+    {
+      "name": "wc_robot_geom_119",
+      "mesh": "wc_mesh_150",
+      "parent": "right_arm_link0"
+    },
+    {
+      "name": "wc_robot_geom_120",
+      "mesh": "wc_mesh_151",
+      "parent": "right_arm_link0"
+    },
+    {
+      "name": "wc_robot_geom_121",
+      "mesh": "wc_mesh_152",
+      "parent": "right_arm_link0"
+    },
+    {
+      "name": "wc_robot_geom_122",
+      "mesh": "wc_mesh_153",
+      "parent": "right_arm_link0"
+    },
+    {
+      "name": "wc_robot_geom_123",
+      "mesh": "wc_mesh_154",
+      "parent": "right_arm_link0"
+    },
+    {
+      "name": "wc_robot_geom_124",
+      "mesh": "wc_mesh_155",
+      "parent": "right_arm_link0"
+    },
+    {
+      "name": "wc_robot_geom_126",
+      "mesh": "wc_mesh_156",
+      "parent": "right_arm_link1"
+    },
+    {
+      "name": "wc_robot_geom_128",
+      "mesh": "wc_mesh_157",
+      "parent": "right_arm_link2"
+    },
+    {
+      "name": "wc_robot_geom_130",
+      "mesh": "wc_mesh_158",
+      "parent": "right_arm_link3"
+    },
+    {
+      "name": "wc_robot_geom_131",
+      "mesh": "wc_mesh_159",
+      "parent": "right_arm_link3"
+    },
+    {
+      "name": "wc_robot_geom_132",
+      "mesh": "wc_mesh_160",
+      "parent": "right_arm_link3"
+    },
+    {
+      "name": "wc_robot_geom_133",
+      "mesh": "wc_mesh_161",
+      "parent": "right_arm_link3"
+    },
+    {
+      "name": "wc_robot_geom_135",
+      "mesh": "wc_mesh_162",
+      "parent": "right_arm_link4"
+    },
+    {
+      "name": "wc_robot_geom_136",
+      "mesh": "wc_mesh_163",
+      "parent": "right_arm_link4"
+    },
+    {
+      "name": "wc_robot_geom_137",
+      "mesh": "wc_mesh_164",
+      "parent": "right_arm_link4"
+    },
+    {
+      "name": "wc_robot_geom_138",
+      "mesh": "wc_mesh_165",
+      "parent": "right_arm_link4"
+    },
+    {
+      "name": "wc_robot_geom_140",
+      "mesh": "wc_mesh_166",
+      "parent": "right_arm_link5"
+    },
+    {
+      "name": "wc_robot_geom_141",
+      "mesh": "wc_mesh_167",
+      "parent": "right_arm_link5"
+    },
+    {
+      "name": "wc_robot_geom_142",
+      "mesh": "wc_mesh_168",
+      "parent": "right_arm_link5"
+    },
+    {
+      "name": "wc_robot_geom_146",
+      "mesh": "wc_mesh_169",
+      "parent": "right_arm_link6"
+    },
+    {
+      "name": "wc_robot_geom_147",
+      "mesh": "wc_mesh_170",
+      "parent": "right_arm_link6"
+    },
+    {
+      "name": "wc_robot_geom_148",
+      "mesh": "wc_mesh_171",
+      "parent": "right_arm_link6"
+    },
+    {
+      "name": "wc_robot_geom_149",
+      "mesh": "wc_mesh_172",
+      "parent": "right_arm_link6"
+    },
+    {
+      "name": "wc_robot_geom_150",
+      "mesh": "wc_mesh_173",
+      "parent": "right_arm_link6"
+    },
+    {
+      "name": "wc_robot_geom_151",
+      "mesh": "wc_mesh_174",
+      "parent": "right_arm_link6"
+    },
+    {
+      "name": "wc_robot_geom_152",
+      "mesh": "wc_mesh_175",
+      "parent": "right_arm_link6"
+    },
+    {
+      "name": "wc_robot_geom_153",
+      "mesh": "wc_mesh_176",
+      "parent": "right_arm_link6"
+    },
+    {
+      "name": "wc_robot_geom_154",
+      "mesh": "wc_mesh_177",
+      "parent": "right_arm_link6"
+    },
+    {
+      "name": "wc_robot_geom_155",
+      "mesh": "wc_mesh_178",
+      "parent": "right_arm_link6"
+    },
+    {
+      "name": "wc_robot_geom_156",
+      "mesh": "wc_mesh_179",
+      "parent": "right_arm_link6"
+    },
+    {
+      "name": "wc_robot_geom_157",
+      "mesh": "wc_mesh_180",
+      "parent": "right_arm_link6"
+    },
+    {
+      "name": "wc_robot_geom_158",
+      "mesh": "wc_mesh_181",
+      "parent": "right_arm_link6"
+    },
+    {
+      "name": "wc_robot_geom_159",
+      "mesh": "wc_mesh_182",
+      "parent": "right_arm_link6"
+    },
+    {
+      "name": "wc_robot_geom_160",
+      "mesh": "wc_mesh_183",
+      "parent": "right_arm_link6"
+    },
+    {
+      "name": "wc_robot_geom_161",
+      "mesh": "wc_mesh_184",
+      "parent": "right_arm_link6"
+    },
+    {
+      "name": "wc_robot_geom_162",
+      "mesh": "wc_mesh_185",
+      "parent": "right_arm_link6"
+    },
+    {
+      "name": "wc_robot_geom_164",
+      "mesh": "wc_mesh_186",
+      "parent": "right_arm_link7"
+    },
+    {
+      "name": "wc_robot_geom_165",
+      "mesh": "wc_mesh_187",
+      "parent": "right_arm_link7"
+    },
+    {
+      "name": "wc_robot_geom_166",
+      "mesh": "wc_mesh_188",
+      "parent": "right_arm_link7"
+    },
+    {
+      "name": "wc_robot_geom_167",
+      "mesh": "wc_mesh_189",
+      "parent": "right_arm_link7"
+    },
+    {
+      "name": "wc_robot_geom_168",
+      "mesh": "wc_mesh_190",
+      "parent": "right_arm_link7"
+    },
+    {
+      "name": "wc_robot_geom_169",
+      "mesh": "wc_mesh_191",
+      "parent": "right_arm_link7"
+    },
+    {
+      "name": "wc_robot_geom_170",
+      "mesh": "wc_mesh_192",
+      "parent": "right_arm_link7"
+    },
+    {
+      "name": "wc_robot_geom_171",
+      "mesh": "wc_mesh_193",
+      "parent": "right_arm_link7"
+    },
+    {
+      "name": "wc_Plate identity",
+      "mesh": "wc_mesh_221",
+      "parent": "world"
+    },
+    {
+      "name": "wc_Plate cable dimension",
+      "mesh": "wc_mesh_222",
+      "parent": "world"
+    },
+    {
+      "name": "wc_Source label",
+      "mesh": "wc_mesh_231",
+      "parent": "world"
+    },
+    {
+      "name": "wc_left camera rim",
+      "mesh": "wc_mesh_262",
+      "parent": "left_hand_palm"
+    },
+    {
+      "name": "wc_left camera glass",
+      "mesh": "wc_mesh_263",
+      "parent": "left_hand_palm"
+    },
+    {
+      "name": "wc_right camera rim",
+      "mesh": "wc_mesh_278",
+      "parent": "right_hand_palm"
+    },
+    {
+      "name": "wc_right camera glass",
+      "mesh": "wc_mesh_279",
+      "parent": "right_hand_palm"
+    },
+    {
+      "name": "wc_Socket label",
+      "mesh": "wc_mesh_284",
+      "parent": "world"
+    },
+    {
+      "name": "wc_wire_B_first jacket",
+      "mesh": "wc_mesh_288",
+      "parent": "wire_B_first"
+    },
+    {
+      "name": "wc_wire_B_1 jacket",
+      "mesh": "wc_mesh_289",
+      "parent": "wire_B_1"
+    },
+    {
+      "name": "wc_wire_B_2 jacket",
+      "mesh": "wc_mesh_290",
+      "parent": "wire_B_2"
+    },
+    {
+      "name": "wc_wire_B_3 jacket",
+      "mesh": "wc_mesh_291",
+      "parent": "wire_B_3"
+    },
+    {
+      "name": "wc_wire_B_4 jacket",
+      "mesh": "wc_mesh_292",
+      "parent": "wire_B_4"
+    },
+    {
+      "name": "wc_wire_B_5 jacket",
+      "mesh": "wc_mesh_293",
+      "parent": "wire_B_5"
+    },
+    {
+      "name": "wc_wire_B_6 jacket",
+      "mesh": "wc_mesh_294",
+      "parent": "wire_B_6"
+    },
+    {
+      "name": "wc_wire_B_7 jacket",
+      "mesh": "wc_mesh_295",
+      "parent": "wire_B_7"
+    },
+    {
+      "name": "wc_wire_B_8 jacket",
+      "mesh": "wc_mesh_296",
+      "parent": "wire_B_8"
+    },
+    {
+      "name": "wc_wire_B_9 jacket",
+      "mesh": "wc_mesh_297",
+      "parent": "wire_B_9"
+    },
+    {
+      "name": "wc_wire_B_10 jacket",
+      "mesh": "wc_mesh_298",
+      "parent": "wire_B_10"
+    },
+    {
+      "name": "wc_wire_B_11 jacket",
+      "mesh": "wc_mesh_299",
+      "parent": "wire_B_11"
+    },
+    {
+      "name": "wc_wire_B_12 jacket",
+      "mesh": "wc_mesh_300",
+      "parent": "wire_B_12"
+    },
+    {
+      "name": "wc_wire_B_13 jacket",
+      "mesh": "wc_mesh_301",
+      "parent": "wire_B_13"
+    },
+    {
+      "name": "wc_wire_B_14 jacket",
+      "mesh": "wc_mesh_302",
+      "parent": "wire_B_14"
+    },
+    {
+      "name": "wc_wire_B_15 jacket",
+      "mesh": "wc_mesh_303",
+      "parent": "wire_B_15"
+    },
+    {
+      "name": "wc_wire_B_16 jacket",
+      "mesh": "wc_mesh_304",
+      "parent": "wire_B_16"
+    },
+    {
+      "name": "wc_wire_B_17 jacket",
+      "mesh": "wc_mesh_305",
+      "parent": "wire_B_17"
+    },
+    {
+      "name": "wc_wire_B_18 jacket",
+      "mesh": "wc_mesh_306",
+      "parent": "wire_B_18"
+    },
+    {
+      "name": "wc_wire_B_19 jacket",
+      "mesh": "wc_mesh_307",
+      "parent": "wire_B_19"
+    },
+    {
+      "name": "wc_wire_B_20 jacket",
+      "mesh": "wc_mesh_308",
+      "parent": "wire_B_20"
+    },
+    {
+      "name": "wc_wire_B_21 jacket",
+      "mesh": "wc_mesh_309",
+      "parent": "wire_B_21"
+    },
+    {
+      "name": "wc_wire_B_22 jacket",
+      "mesh": "wc_mesh_310",
+      "parent": "wire_B_22"
+    },
+    {
+      "name": "wc_wire_B_23 jacket",
+      "mesh": "wc_mesh_311",
+      "parent": "wire_B_23"
+    },
+    {
+      "name": "wc_wire_B_24 jacket",
+      "mesh": "wc_mesh_312",
+      "parent": "wire_B_24"
+    },
+    {
+      "name": "wc_wire_B_25 jacket",
+      "mesh": "wc_mesh_313",
+      "parent": "wire_B_25"
+    },
+    {
+      "name": "wc_wire_B_26 jacket",
+      "mesh": "wc_mesh_314",
+      "parent": "wire_B_26"
+    },
+    {
+      "name": "wc_wire_B_27 jacket",
+      "mesh": "wc_mesh_315",
+      "parent": "wire_B_27"
+    },
+    {
+      "name": "wc_wire_B_28 jacket",
+      "mesh": "wc_mesh_316",
+      "parent": "wire_B_28"
+    },
+    {
+      "name": "wc_wire_B_29 jacket",
+      "mesh": "wc_mesh_317",
+      "parent": "wire_B_29"
+    },
+    {
+      "name": "wc_wire_B_30 jacket",
+      "mesh": "wc_mesh_318",
+      "parent": "wire_B_30"
+    },
+    {
+      "name": "wc_wire_B_31 jacket",
+      "mesh": "wc_mesh_319",
+      "parent": "wire_B_31"
+    },
+    {
+      "name": "wc_wire_B_32 jacket",
+      "mesh": "wc_mesh_320",
+      "parent": "wire_B_32"
+    },
+    {
+      "name": "wc_wire_B_33 jacket",
+      "mesh": "wc_mesh_321",
+      "parent": "wire_B_33"
+    },
+    {
+      "name": "wc_wire_B_34 jacket",
+      "mesh": "wc_mesh_322",
+      "parent": "wire_B_34"
+    },
+    {
+      "name": "wc_wire_B_35 jacket",
+      "mesh": "wc_mesh_323",
+      "parent": "wire_B_35"
+    },
+    {
+      "name": "wc_wire_B_36 jacket",
+      "mesh": "wc_mesh_324",
+      "parent": "wire_B_36"
+    },
+    {
+      "name": "wc_wire_B_37 jacket",
+      "mesh": "wc_mesh_325",
+      "parent": "wire_B_37"
+    },
+    {
+      "name": "wc_wire_B_38 jacket",
+      "mesh": "wc_mesh_326",
+      "parent": "wire_B_38"
+    },
+    {
+      "name": "wc_wire_B_39 jacket",
+      "mesh": "wc_mesh_327",
+      "parent": "wire_B_39"
+    },
+    {
+      "name": "wc_wire_B_40 jacket",
+      "mesh": "wc_mesh_328",
+      "parent": "wire_B_40"
+    },
+    {
+      "name": "wc_wire_B_41 jacket",
+      "mesh": "wc_mesh_329",
+      "parent": "wire_B_41"
+    },
+    {
+      "name": "wc_wire_B_42 jacket",
+      "mesh": "wc_mesh_330",
+      "parent": "wire_B_42"
+    },
+    {
+      "name": "wc_wire_B_43 jacket",
+      "mesh": "wc_mesh_331",
+      "parent": "wire_B_43"
+    },
+    {
+      "name": "wc_wire_B_44 jacket",
+      "mesh": "wc_mesh_332",
+      "parent": "wire_B_44"
+    },
+    {
+      "name": "wc_wire_B_45 jacket",
+      "mesh": "wc_mesh_333",
+      "parent": "wire_B_45"
+    },
+    {
+      "name": "wc_wire_B_46 jacket",
+      "mesh": "wc_mesh_334",
+      "parent": "wire_B_46"
+    },
+    {
+      "name": "wc_study moulded grip",
+      "mesh": "wc_mesh_344",
+      "parent": "plug"
+    },
+    {
+      "name": "wc_study end ferrule",
+      "mesh": "wc_mesh_345",
+      "parent": "plug"
+    },
+    {
+      "name": "wc_study end ferrule.001",
+      "mesh": "wc_mesh_346",
+      "parent": "plug"
+    },
+    {
+      "name": "wc_study flat grip land",
+      "mesh": "wc_mesh_347",
+      "parent": "plug"
+    },
+    {
+      "name": "wc_study moulded grip rib",
+      "mesh": "wc_mesh_348",
+      "parent": "plug"
+    },
+    {
+      "name": "wc_study moulded grip rib.001",
+      "mesh": "wc_mesh_349",
+      "parent": "plug"
+    },
+    {
+      "name": "wc_study moulded grip rib.002",
+      "mesh": "wc_mesh_350",
+      "parent": "plug"
+    },
+    {
+      "name": "wc_study moulded grip rib.003",
+      "mesh": "wc_mesh_351",
+      "parent": "plug"
+    },
+    {
+      "name": "wc_study moulded grip rib.004",
+      "mesh": "wc_mesh_352",
+      "parent": "plug"
+    },
+    {
+      "name": "wc_study flat grip land.001",
+      "mesh": "wc_mesh_353",
+      "parent": "plug"
+    },
+    {
+      "name": "wc_study moulded grip rib.005",
+      "mesh": "wc_mesh_354",
+      "parent": "plug"
+    },
+    {
+      "name": "wc_study moulded grip rib.006",
+      "mesh": "wc_mesh_355",
+      "parent": "plug"
+    },
+    {
+      "name": "wc_study moulded grip rib.007",
+      "mesh": "wc_mesh_356",
+      "parent": "plug"
+    },
+    {
+      "name": "wc_study moulded grip rib.008",
+      "mesh": "wc_mesh_357",
+      "parent": "plug"
+    },
+    {
+      "name": "wc_study moulded grip rib.009",
+      "mesh": "wc_mesh_358",
+      "parent": "plug"
+    },
+    {
+      "name": "wc_study turned plug barrel",
+      "mesh": "wc_mesh_359",
+      "parent": "plug"
+    },
+    {
+      "name": "wc_study barrel witness groove",
+      "mesh": "wc_mesh_360",
+      "parent": "plug"
+    },
+    {
+      "name": "wc_study functional key",
+      "mesh": "wc_mesh_361",
+      "parent": "plug"
+    },
+    {
+      "name": "wc_study cable gland nut",
+      "mesh": "wc_mesh_362",
+      "parent": "plug"
+    },
+    {
+      "name": "wc_study locking sleeve",
+      "mesh": "wc_mesh_363",
+      "parent": "collar"
+    },
+    {
+      "name": "wc_study lock machining relief",
+      "mesh": "wc_mesh_364",
+      "parent": "collar"
+    },
+    {
+      "name": "wc_study lock machining relief.001",
+      "mesh": "wc_mesh_365",
+      "parent": "collar"
+    },
+    {
+      "name": "wc_study functional bayonet lug",
+      "mesh": "wc_mesh_366",
+      "parent": "collar"
+    },
+    {
+      "name": "wc_study functional bayonet lug.001",
+      "mesh": "wc_mesh_367",
+      "parent": "collar"
+    },
+    {
+      "name": "wc_study lock index",
+      "mesh": "wc_mesh_368",
+      "parent": "collar"
+    },
+    {
+      "name": "wc_study receptacle casting",
+      "mesh": "wc_mesh_369",
+      "parent": "socket"
+    },
+    {
+      "name": "wc_study housing fastener",
+      "mesh": "wc_mesh_370",
+      "parent": "socket"
+    },
+    {
+      "name": "wc_study housing fastener hex recess",
+      "mesh": "wc_mesh_371",
+      "parent": "socket"
+    },
+    {
+      "name": "wc_study housing fastener.001",
+      "mesh": "wc_mesh_372",
+      "parent": "socket"
+    },
+    {
+      "name": "wc_study housing fastener hex recess.001",
+      "mesh": "wc_mesh_373",
+      "parent": "socket"
+    },
+    {
+      "name": "wc_study housing fastener.002",
+      "mesh": "wc_mesh_374",
+      "parent": "socket"
+    },
+    {
+      "name": "wc_study housing fastener hex recess.002",
+      "mesh": "wc_mesh_375",
+      "parent": "socket"
+    },
+    {
+      "name": "wc_study housing fastener.003",
+      "mesh": "wc_mesh_376",
+      "parent": "socket"
+    },
+    {
+      "name": "wc_study housing fastener hex recess.003",
+      "mesh": "wc_mesh_377",
+      "parent": "socket"
+    },
+    {
+      "name": "wc_study tapered pedestal",
+      "mesh": "wc_mesh_378",
+      "parent": "socket"
+    },
+    {
+      "name": "wc_study mounting foot",
+      "mesh": "wc_mesh_379",
+      "parent": "socket"
+    },
+    {
+      "name": "wc_study mount bolt",
+      "mesh": "wc_mesh_380",
+      "parent": "socket"
+    },
+    {
+      "name": "wc_study mount bolt hex recess",
+      "mesh": "wc_mesh_381",
+      "parent": "socket"
+    },
+    {
+      "name": "wc_study mount bolt.001",
+      "mesh": "wc_mesh_382",
+      "parent": "socket"
+    },
+    {
+      "name": "wc_study mount bolt hex recess.001",
+      "mesh": "wc_mesh_383",
+      "parent": "socket"
+    },
+    {
+      "name": "wc_study mount bolt.002",
+      "mesh": "wc_mesh_384",
+      "parent": "socket"
+    },
+    {
+      "name": "wc_study mount bolt hex recess.002",
+      "mesh": "wc_mesh_385",
+      "parent": "socket"
+    },
+    {
+      "name": "wc_study mount bolt.003",
+      "mesh": "wc_mesh_386",
+      "parent": "socket"
+    },
+    {
+      "name": "wc_study mount bolt hex recess.003",
+      "mesh": "wc_mesh_387",
+      "parent": "socket"
+    },
+    {
+      "name": "wc_study retention ear",
+      "mesh": "wc_mesh_388",
+      "parent": "socket"
+    },
+    {
+      "name": "wc_study ear neck",
+      "mesh": "wc_mesh_389",
+      "parent": "socket"
+    },
+    {
+      "name": "wc_study ear rail",
+      "mesh": "wc_mesh_390",
+      "parent": "socket"
+    },
+    {
+      "name": "wc_study ear anchor",
+      "mesh": "wc_mesh_391",
+      "parent": "socket"
+    },
+    {
+      "name": "wc_study retention ear.001",
+      "mesh": "wc_mesh_392",
+      "parent": "socket"
+    },
+    {
+      "name": "wc_study ear neck.001",
+      "mesh": "wc_mesh_393",
+      "parent": "socket"
+    },
+    {
+      "name": "wc_study ear rail.001",
+      "mesh": "wc_mesh_394",
+      "parent": "socket"
+    },
+    {
+      "name": "wc_study ear anchor.001",
+      "mesh": "wc_mesh_395",
+      "parent": "socket"
+    },
+    {
+      "name": "wc_study left wrist flange",
+      "mesh": "wc_mesh_400",
+      "parent": "left_arm_attachment"
+    },
+    {
+      "name": "wc_study left adapter neck",
+      "mesh": "wc_mesh_401",
+      "parent": "left_arm_attachment"
+    },
+    {
+      "name": "wc_study left adapter flange",
+      "mesh": "wc_mesh_402",
+      "parent": "left_arm_attachment"
+    },
+    {
+      "name": "wc_study left rounded actuator body",
+      "mesh": "wc_mesh_403",
+      "parent": "left_hand_palm"
+    },
+    {
+      "name": "wc_study left actuator rear cap",
+      "mesh": "wc_mesh_404",
+      "parent": "left_hand_palm"
+    },
+    {
+      "name": "wc_study left end cover",
+      "mesh": "wc_mesh_405",
+      "parent": "left_hand_palm"
+    },
+    {
+      "name": "wc_study left cover bolt",
+      "mesh": "wc_mesh_406",
+      "parent": "left_hand_palm"
+    },
+    {
+      "name": "wc_study left cover bolt hex recess",
+      "mesh": "wc_mesh_407",
+      "parent": "left_hand_palm"
+    },
+    {
+      "name": "wc_study left cover bolt.001",
+      "mesh": "wc_mesh_408",
+      "parent": "left_hand_palm"
+    },
+    {
+      "name": "wc_study left cover bolt hex recess.001",
+      "mesh": "wc_mesh_409",
+      "parent": "left_hand_palm"
+    },
+    {
+      "name": "wc_study left end cover.001",
+      "mesh": "wc_mesh_410",
+      "parent": "left_hand_palm"
+    },
+    {
+      "name": "wc_study left cover bolt.002",
+      "mesh": "wc_mesh_411",
+      "parent": "left_hand_palm"
+    },
+    {
+      "name": "wc_study left cover bolt hex recess.002",
+      "mesh": "wc_mesh_412",
+      "parent": "left_hand_palm"
+    },
+    {
+      "name": "wc_study left cover bolt.003",
+      "mesh": "wc_mesh_413",
+      "parent": "left_hand_palm"
+    },
+    {
+      "name": "wc_study left cover bolt hex recess.003",
+      "mesh": "wc_mesh_414",
+      "parent": "left_hand_palm"
+    },
+    {
+      "name": "wc_study left guide rail",
+      "mesh": "wc_mesh_415",
+      "parent": "left_hand_palm"
+    },
+    {
+      "name": "wc_study left guide rail.001",
+      "mesh": "wc_mesh_416",
+      "parent": "left_hand_palm"
+    },
+    {
+      "name": "wc_study left rail wiper",
+      "mesh": "wc_mesh_417",
+      "parent": "left_hand_palm"
+    },
+    {
+      "name": "wc_study left rail wiper.001",
+      "mesh": "wc_mesh_418",
+      "parent": "left_hand_palm"
+    },
+    {
+      "name": "wc_study left carriage positive",
+      "mesh": "wc_mesh_419",
+      "parent": "left_hand_positive"
+    },
+    {
+      "name": "wc_study left finger heel positive",
+      "mesh": "wc_mesh_420",
+      "parent": "left_hand_positive"
+    },
+    {
+      "name": "wc_study left finger spine positive",
+      "mesh": "wc_mesh_421",
+      "parent": "left_hand_positive"
+    },
+    {
+      "name": "wc_study left finger tip positive",
+      "mesh": "wc_mesh_422",
+      "parent": "left_hand_positive"
+    },
+    {
+      "name": "wc_study left contact pad positive",
+      "mesh": "wc_mesh_423",
+      "parent": "left_hand_positive"
+    },
+    {
+      "name": "wc_study left jaw mount positive",
+      "mesh": "wc_mesh_424",
+      "parent": "left_hand_positive"
+    },
+    {
+      "name": "wc_study left jaw mount positive hex recess",
+      "mesh": "wc_mesh_425",
+      "parent": "left_hand_positive"
+    },
+    {
+      "name": "wc_study left jaw mount positive.001",
+      "mesh": "wc_mesh_426",
+      "parent": "left_hand_positive"
+    },
+    {
+      "name": "wc_study left jaw mount positive hex recess.001",
+      "mesh": "wc_mesh_427",
+      "parent": "left_hand_positive"
+    },
+    {
+      "name": "wc_study left carriage negative",
+      "mesh": "wc_mesh_428",
+      "parent": "left_hand_negative"
+    },
+    {
+      "name": "wc_study left finger heel negative",
+      "mesh": "wc_mesh_429",
+      "parent": "left_hand_negative"
+    },
+    {
+      "name": "wc_study left finger spine negative",
+      "mesh": "wc_mesh_430",
+      "parent": "left_hand_negative"
+    },
+    {
+      "name": "wc_study left finger tip negative",
+      "mesh": "wc_mesh_431",
+      "parent": "left_hand_negative"
+    },
+    {
+      "name": "wc_study left contact pad negative",
+      "mesh": "wc_mesh_432",
+      "parent": "left_hand_negative"
+    },
+    {
+      "name": "wc_study left jaw mount negative",
+      "mesh": "wc_mesh_433",
+      "parent": "left_hand_negative"
+    },
+    {
+      "name": "wc_study left jaw mount negative hex recess",
+      "mesh": "wc_mesh_434",
+      "parent": "left_hand_negative"
+    },
+    {
+      "name": "wc_study left jaw mount negative.001",
+      "mesh": "wc_mesh_435",
+      "parent": "left_hand_negative"
+    },
+    {
+      "name": "wc_study left jaw mount negative hex recess.001",
+      "mesh": "wc_mesh_436",
+      "parent": "left_hand_negative"
+    },
+    {
+      "name": "wc_study right wrist flange",
+      "mesh": "wc_mesh_437",
+      "parent": "right_arm_attachment"
+    },
+    {
+      "name": "wc_study right adapter neck",
+      "mesh": "wc_mesh_438",
+      "parent": "right_arm_attachment"
+    },
+    {
+      "name": "wc_study right adapter flange",
+      "mesh": "wc_mesh_439",
+      "parent": "right_arm_attachment"
+    },
+    {
+      "name": "wc_study right rounded actuator body",
+      "mesh": "wc_mesh_440",
+      "parent": "right_hand_palm"
+    },
+    {
+      "name": "wc_study right actuator rear cap",
+      "mesh": "wc_mesh_441",
+      "parent": "right_hand_palm"
+    },
+    {
+      "name": "wc_study right end cover",
+      "mesh": "wc_mesh_442",
+      "parent": "right_hand_palm"
+    },
+    {
+      "name": "wc_study right cover bolt",
+      "mesh": "wc_mesh_443",
+      "parent": "right_hand_palm"
+    },
+    {
+      "name": "wc_study right cover bolt hex recess",
+      "mesh": "wc_mesh_444",
+      "parent": "right_hand_palm"
+    },
+    {
+      "name": "wc_study right cover bolt.001",
+      "mesh": "wc_mesh_445",
+      "parent": "right_hand_palm"
+    },
+    {
+      "name": "wc_study right cover bolt hex recess.001",
+      "mesh": "wc_mesh_446",
+      "parent": "right_hand_palm"
+    },
+    {
+      "name": "wc_study right end cover.001",
+      "mesh": "wc_mesh_447",
+      "parent": "right_hand_palm"
+    },
+    {
+      "name": "wc_study right cover bolt.002",
+      "mesh": "wc_mesh_448",
+      "parent": "right_hand_palm"
+    },
+    {
+      "name": "wc_study right cover bolt hex recess.002",
+      "mesh": "wc_mesh_449",
+      "parent": "right_hand_palm"
+    },
+    {
+      "name": "wc_study right cover bolt.003",
+      "mesh": "wc_mesh_450",
+      "parent": "right_hand_palm"
+    },
+    {
+      "name": "wc_study right cover bolt hex recess.003",
+      "mesh": "wc_mesh_451",
+      "parent": "right_hand_palm"
+    },
+    {
+      "name": "wc_study right guide rail",
+      "mesh": "wc_mesh_452",
+      "parent": "right_hand_palm"
+    },
+    {
+      "name": "wc_study right guide rail.001",
+      "mesh": "wc_mesh_453",
+      "parent": "right_hand_palm"
+    },
+    {
+      "name": "wc_study right rail wiper",
+      "mesh": "wc_mesh_454",
+      "parent": "right_hand_palm"
+    },
+    {
+      "name": "wc_study right rail wiper.001",
+      "mesh": "wc_mesh_455",
+      "parent": "right_hand_palm"
+    },
+    {
+      "name": "wc_study right carriage positive",
+      "mesh": "wc_mesh_456",
+      "parent": "right_hand_positive"
+    },
+    {
+      "name": "wc_study right finger heel positive",
+      "mesh": "wc_mesh_457",
+      "parent": "right_hand_positive"
+    },
+    {
+      "name": "wc_study right finger spine positive",
+      "mesh": "wc_mesh_458",
+      "parent": "right_hand_positive"
+    },
+    {
+      "name": "wc_study right finger tip positive",
+      "mesh": "wc_mesh_459",
+      "parent": "right_hand_positive"
+    },
+    {
+      "name": "wc_study right contact pad positive",
+      "mesh": "wc_mesh_460",
+      "parent": "right_hand_positive"
+    },
+    {
+      "name": "wc_study right jaw mount positive",
+      "mesh": "wc_mesh_461",
+      "parent": "right_hand_positive"
+    },
+    {
+      "name": "wc_study right jaw mount positive hex recess",
+      "mesh": "wc_mesh_462",
+      "parent": "right_hand_positive"
+    },
+    {
+      "name": "wc_study right jaw mount positive.001",
+      "mesh": "wc_mesh_463",
+      "parent": "right_hand_positive"
+    },
+    {
+      "name": "wc_study right jaw mount positive hex recess.001",
+      "mesh": "wc_mesh_464",
+      "parent": "right_hand_positive"
+    },
+    {
+      "name": "wc_study right carriage negative",
+      "mesh": "wc_mesh_465",
+      "parent": "right_hand_negative"
+    },
+    {
+      "name": "wc_study right finger heel negative",
+      "mesh": "wc_mesh_466",
+      "parent": "right_hand_negative"
+    },
+    {
+      "name": "wc_study right finger spine negative",
+      "mesh": "wc_mesh_467",
+      "parent": "right_hand_negative"
+    },
+    {
+      "name": "wc_study right finger tip negative",
+      "mesh": "wc_mesh_468",
+      "parent": "right_hand_negative"
+    },
+    {
+      "name": "wc_study right contact pad negative",
+      "mesh": "wc_mesh_469",
+      "parent": "right_hand_negative"
+    },
+    {
+      "name": "wc_study right jaw mount negative",
+      "mesh": "wc_mesh_470",
+      "parent": "right_hand_negative"
+    },
+    {
+      "name": "wc_study right jaw mount negative hex recess",
+      "mesh": "wc_mesh_471",
+      "parent": "right_hand_negative"
+    },
+    {
+      "name": "wc_study right jaw mount negative.001",
+      "mesh": "wc_mesh_472",
+      "parent": "right_hand_negative"
+    },
+    {
+      "name": "wc_study right jaw mount negative hex recess.001",
+      "mesh": "wc_mesh_473",
+      "parent": "right_hand_negative"
+    },
+    {
+      "name": "wc_study guide_A mounting foot",
+      "mesh": "wc_mesh_474",
+      "parent": "guide_A"
+    },
+    {
+      "name": "wc_study guide_A upright",
+      "mesh": "wc_mesh_475",
+      "parent": "guide_A"
+    },
+    {
+      "name": "wc_study guide_A overhang",
+      "mesh": "wc_mesh_476",
+      "parent": "guide_A"
+    },
+    {
+      "name": "wc_study guide_A coloured ID strip",
+      "mesh": "wc_mesh_477",
+      "parent": "guide_A"
+    },
+    {
+      "name": "wc_guide_A identifier",
+      "mesh": "wc_mesh_478",
+      "parent": "guide_A"
+    },
+    {
+      "name": "wc_study guide_A foot bolt",
+      "mesh": "wc_mesh_479",
+      "parent": "guide_A"
+    },
+    {
+      "name": "wc_study guide_A foot bolt hex recess",
+      "mesh": "wc_mesh_480",
+      "parent": "guide_A"
+    },
+    {
+      "name": "wc_study guide_A foot bolt.001",
+      "mesh": "wc_mesh_481",
+      "parent": "guide_A"
+    },
+    {
+      "name": "wc_study guide_A foot bolt hex recess.001",
+      "mesh": "wc_mesh_482",
+      "parent": "guide_A"
+    },
+    {
+      "name": "wc_study guide_A foot bolt.002",
+      "mesh": "wc_mesh_483",
+      "parent": "guide_A"
+    },
+    {
+      "name": "wc_study guide_A foot bolt hex recess.002",
+      "mesh": "wc_mesh_484",
+      "parent": "guide_A"
+    },
+    {
+      "name": "wc_study guide_A foot bolt.003",
+      "mesh": "wc_mesh_485",
+      "parent": "guide_A"
+    },
+    {
+      "name": "wc_study guide_A foot bolt hex recess.003",
+      "mesh": "wc_mesh_486",
+      "parent": "guide_A"
+    },
+    {
+      "name": "wc_study guide_B mounting foot",
+      "mesh": "wc_mesh_487",
+      "parent": "guide_B"
+    },
+    {
+      "name": "wc_study guide_B upright",
+      "mesh": "wc_mesh_488",
+      "parent": "guide_B"
+    },
+    {
+      "name": "wc_study guide_B overhang",
+      "mesh": "wc_mesh_489",
+      "parent": "guide_B"
+    },
+    {
+      "name": "wc_study guide_B coloured ID strip",
+      "mesh": "wc_mesh_490",
+      "parent": "guide_B"
+    },
+    {
+      "name": "wc_guide_B identifier",
+      "mesh": "wc_mesh_491",
+      "parent": "guide_B"
+    },
+    {
+      "name": "wc_study guide_B foot bolt",
+      "mesh": "wc_mesh_492",
+      "parent": "guide_B"
+    },
+    {
+      "name": "wc_study guide_B foot bolt hex recess",
+      "mesh": "wc_mesh_493",
+      "parent": "guide_B"
+    },
+    {
+      "name": "wc_study guide_B foot bolt.001",
+      "mesh": "wc_mesh_494",
+      "parent": "guide_B"
+    },
+    {
+      "name": "wc_study guide_B foot bolt hex recess.001",
+      "mesh": "wc_mesh_495",
+      "parent": "guide_B"
+    },
+    {
+      "name": "wc_study guide_B foot bolt.002",
+      "mesh": "wc_mesh_496",
+      "parent": "guide_B"
+    },
+    {
+      "name": "wc_study guide_B foot bolt hex recess.002",
+      "mesh": "wc_mesh_497",
+      "parent": "guide_B"
+    },
+    {
+      "name": "wc_study guide_B foot bolt.003",
+      "mesh": "wc_mesh_498",
+      "parent": "guide_B"
+    },
+    {
+      "name": "wc_study guide_B foot bolt hex recess.003",
+      "mesh": "wc_mesh_499",
+      "parent": "guide_B"
+    },
+    {
+      "name": "wc_study tooling plate",
+      "mesh": "wc_mesh_500",
+      "parent": "world"
+    },
+    {
+      "name": "wc_study plate retention bolt",
+      "mesh": "wc_mesh_501",
+      "parent": "world"
+    },
+    {
+      "name": "wc_study plate retention bolt hex recess",
+      "mesh": "wc_mesh_502",
+      "parent": "world"
+    },
+    {
+      "name": "wc_study plate retention bolt.001",
+      "mesh": "wc_mesh_503",
+      "parent": "world"
+    },
+    {
+      "name": "wc_study plate retention bolt hex recess.001",
+      "mesh": "wc_mesh_504",
+      "parent": "world"
+    },
+    {
+      "name": "wc_study plate retention bolt.002",
+      "mesh": "wc_mesh_505",
+      "parent": "world"
+    },
+    {
+      "name": "wc_study plate retention bolt hex recess.002",
+      "mesh": "wc_mesh_506",
+      "parent": "world"
+    },
+    {
+      "name": "wc_study plate retention bolt.003",
+      "mesh": "wc_mesh_507",
+      "parent": "world"
+    },
+    {
+      "name": "wc_study plate retention bolt hex recess.003",
+      "mesh": "wc_mesh_508",
+      "parent": "world"
+    },
+    {
+      "name": "wc_study plate retention bolt.004",
+      "mesh": "wc_mesh_509",
+      "parent": "world"
+    },
+    {
+      "name": "wc_study plate retention bolt hex recess.004",
+      "mesh": "wc_mesh_510",
+      "parent": "world"
+    },
+    {
+      "name": "wc_study plate retention bolt.005",
+      "mesh": "wc_mesh_511",
+      "parent": "world"
+    },
+    {
+      "name": "wc_study plate retention bolt hex recess.005",
+      "mesh": "wc_mesh_512",
+      "parent": "world"
+    },
+    {
+      "name": "wc_study plate retention bolt.006",
+      "mesh": "wc_mesh_513",
+      "parent": "world"
+    },
+    {
+      "name": "wc_study plate retention bolt hex recess.006",
+      "mesh": "wc_mesh_514",
+      "parent": "world"
+    },
+    {
+      "name": "wc_study plate retention bolt.007",
+      "mesh": "wc_mesh_515",
+      "parent": "world"
+    },
+    {
+      "name": "wc_study plate retention bolt hex recess.007",
+      "mesh": "wc_mesh_516",
+      "parent": "world"
+    },
+    {
+      "name": "wc_study plate retention bolt.008",
+      "mesh": "wc_mesh_517",
+      "parent": "world"
+    },
+    {
+      "name": "wc_study plate retention bolt hex recess.008",
+      "mesh": "wc_mesh_518",
+      "parent": "world"
+    },
+    {
+      "name": "wc_study plate retention bolt.009",
+      "mesh": "wc_mesh_519",
+      "parent": "world"
+    },
+    {
+      "name": "wc_study plate retention bolt hex recess.009",
+      "mesh": "wc_mesh_520",
+      "parent": "world"
+    },
+    {
+      "name": "wc_study bench top",
+      "mesh": "wc_mesh_521",
+      "parent": "world"
+    },
+    {
+      "name": "wc_study extruded edge rail",
+      "mesh": "wc_mesh_522",
+      "parent": "world"
+    },
+    {
+      "name": "wc_study edge rail slot",
+      "mesh": "wc_mesh_523",
+      "parent": "world"
+    },
+    {
+      "name": "wc_study extruded edge rail.001",
+      "mesh": "wc_mesh_524",
+      "parent": "world"
+    },
+    {
+      "name": "wc_study edge rail slot.001",
+      "mesh": "wc_mesh_525",
+      "parent": "world"
+    },
+    {
+      "name": "wc_study bench end rail",
+      "mesh": "wc_mesh_526",
+      "parent": "world"
+    },
+    {
+      "name": "wc_study bench end rail.001",
+      "mesh": "wc_mesh_527",
+      "parent": "world"
+    },
+    {
+      "name": "wc_study bench leg",
+      "mesh": "wc_mesh_528",
+      "parent": "world"
+    },
+    {
+      "name": "wc_study leg channel",
+      "mesh": "wc_mesh_529",
+      "parent": "world"
+    },
+    {
+      "name": "wc_study levelling foot",
+      "mesh": "wc_mesh_530",
+      "parent": "world"
+    },
+    {
+      "name": "wc_study bench leg.001",
+      "mesh": "wc_mesh_531",
+      "parent": "world"
+    },
+    {
+      "name": "wc_study leg channel.001",
+      "mesh": "wc_mesh_532",
+      "parent": "world"
+    },
+    {
+      "name": "wc_study levelling foot.001",
+      "mesh": "wc_mesh_533",
+      "parent": "world"
+    },
+    {
+      "name": "wc_study bench leg.002",
+      "mesh": "wc_mesh_534",
+      "parent": "world"
+    },
+    {
+      "name": "wc_study leg channel.002",
+      "mesh": "wc_mesh_535",
+      "parent": "world"
+    },
+    {
+      "name": "wc_study levelling foot.002",
+      "mesh": "wc_mesh_536",
+      "parent": "world"
+    },
+    {
+      "name": "wc_study bench leg.003",
+      "mesh": "wc_mesh_537",
+      "parent": "world"
+    },
+    {
+      "name": "wc_study leg channel.003",
+      "mesh": "wc_mesh_538",
+      "parent": "world"
+    },
+    {
+      "name": "wc_study levelling foot.003",
+      "mesh": "wc_mesh_539",
+      "parent": "world"
+    },
+    {
+      "name": "wc_study source mounting foot",
+      "mesh": "wc_mesh_540",
+      "parent": "world"
+    },
+    {
+      "name": "wc_study source anchor upright",
+      "mesh": "wc_mesh_541",
+      "parent": "world"
+    },
+    {
+      "name": "wc_study source cable clamp",
+      "mesh": "wc_mesh_542",
+      "parent": "world"
+    },
+    {
+      "name": "wc_study source anchor screw",
+      "mesh": "wc_mesh_543",
+      "parent": "world"
+    },
+    {
+      "name": "wc_study source anchor screw hex recess",
+      "mesh": "wc_mesh_544",
+      "parent": "world"
+    },
+    {
+      "name": "wc_study source anchor screw.001",
+      "mesh": "wc_mesh_545",
+      "parent": "world"
+    },
+    {
+      "name": "wc_study source anchor screw hex recess.001",
+      "mesh": "wc_mesh_546",
+      "parent": "world"
+    }
+  ],
+  "world": "world",
+  "lights": [
+    {
+      "name": "study softbox",
+      "matrix": [
+        [
+          0.8792919516563416,
+          0.37758031487464905,
+          -0.2903081178665161,
+          0.0
+        ],
+        [
+          -0.4762832224369049,
+          0.6970711946487427,
+          -0.5359534025192261,
+          -0.3499999940395355
+        ],
+        [
+          -1.2014545802685461e-08,
+          0.6095283627510071,
+          0.7927642464637756,
+          0.800000011920929
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "energy": 48.0,
+      "size": 0.550000011920929,
+      "size_y": 0.2199999988079071,
+      "color": [
+        1.0,
+        0.9300000071525574,
+        0.8500000238418579
+      ]
+    },
+    {
+      "name": "study fill",
+      "matrix": [
+        [
+          -0.6343167424201965,
+          -0.5957379937171936,
+          0.4926849901676178,
+          0.6499999761581421
+        ],
+        [
+          0.7730732560157776,
+          -0.48881086707115173,
+          0.4042544960975647,
+          0.44999998807907104
+        ],
+        [
+          7.588938366609455e-09,
+          0.6373069882392883,
+          0.7706100344657898,
+          0.699999988079071
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "energy": 20.0,
+      "size": 0.44999998807907104,
+      "size_y": 0.18000000715255737,
+      "color": [
+        0.8399999737739563,
+        0.9100000262260437,
+        1.0
+      ]
+    },
+    {
+      "name": "study strip",
+      "matrix": [
+        [
+          -0.6757246851921082,
+          -0.6213389039039612,
+          0.3966536521911621,
+          0.5
+        ],
+        [
+          0.7371540665626526,
+          -0.5695608258247375,
+          0.36359912157058716,
+          0.3499999940395355
+        ],
+        [
+          9.698300118543557e-08,
+          0.538087785243988,
+          0.8428888320922852,
+          0.6000000238418579
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "energy": 15.0,
+      "size": 0.30000001192092896,
+      "size_y": 0.11999999731779099,
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  ],
+  "exposure": -0.3499999940395355,
+  "view_transform": "AgX",
+  "library_sha256": "3274cd73e1c32f2af522abe48df5f8f6d4986c72a9cef99caa183fa0ba55130e",
+  "source": "reviewed workcell study 2026-10-30"
+}

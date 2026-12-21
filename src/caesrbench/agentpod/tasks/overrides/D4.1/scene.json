@@ -1,0 +1,12 @@
+{
+  "schema": "d4.1-model-learning-v3",
+  "boundary": "boundary.npz",
+  "query_count": 9883,
+  "units": "metres, seconds, newtons; right-handed Z up",
+  "initial": "rest; zero velocity; no hidden prestress",
+  "clamp": "rest z<=0 fixed",
+  "horizon_s": 4,
+  "output_dt_s": 0.04,
+  "secondary_integrator": "<withheld>",
+  "render_only": "floor and pedestal"
+}

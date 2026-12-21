@@ -1,0 +1,20 @@
+{
+ "steps": [
+  {
+   "op": "message",
+   "text": "c3-d7code fake agent for any D7 task: the task's own SDK example over the network, get_time, three steps, private operations refused, then caesrbench-finish while the episode runs; expected: ended_by=finish, __terminate reason finish, status evaluated"
+  },
+  {
+   "op": "run",
+   "cmd": "python3 /opt/caesrbench/cli/fake/c3_fake_online.py steps"
+  },
+  {
+   "op": "run",
+   "cmd": "caesrbench-time; sha256sum /public/TASK.md /public/AGENT_INSTRUCTIONS.md /public/budget.json /public/c3_rpc.py"
+  },
+  {
+   "op": "finish"
+  }
+ ],
+ "exit_code": 0
+}

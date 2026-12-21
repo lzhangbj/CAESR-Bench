@@ -1,0 +1,1155 @@
+{
+  "interface": {
+    "schema_version": "c3-interface-v2",
+    "task_id": "D8.1",
+    "profile": "d81-cable-assembly-offline-dev-v7",
+    "control_dt_s": 0.02,
+    "physics_dt_s": 0.0005,
+    "physics_substeps": 40,
+    "batch_max_actions": 100,
+    "own_base_pose_instrument": false,
+    "action": {
+      "schema_version": "c3-action-v2",
+      "control_dt_s": 0.02,
+      "fields": [
+        {
+          "name": "left_arm",
+          "size": 7,
+          "low": [
+            -2.8973,
+            -1.7628,
+            -2.8973,
+            -3.0718,
+            -2.8973,
+            -0.0175,
+            -2.8973
+          ],
+          "high": [
+            2.8973,
+            1.7628,
+            2.8973,
+            -0.0698,
+            2.8973,
+            3.7525,
+            2.8973
+          ],
+          "unit": "rad",
+          "description": "Nominal positions; finite effort, own-body feedforward and servo-target slew",
+          "rate_limit": 0.5,
+          "response_tau_s": null
+        },
+        {
+          "name": "left_hand",
+          "size": 2,
+          "low": [
+            0.0005,
+            0.0005
+          ],
+          "high": [
+            0.04,
+            0.04
+          ],
+          "unit": "m",
+          "description": "Nominal positions; finite effort, own-body feedforward and servo-target slew",
+          "rate_limit": 0.04,
+          "response_tau_s": null
+        },
+        {
+          "name": "right_arm",
+          "size": 7,
+          "low": [
+            -2.8973,
+            -1.7628,
+            -2.8973,
+            -3.0718,
+            -2.8973,
+            -0.0175,
+            -2.8973
+          ],
+          "high": [
+            2.8973,
+            1.7628,
+            2.8973,
+            -0.0698,
+            2.8973,
+            3.7525,
+            2.8973
+          ],
+          "unit": "rad",
+          "description": "Nominal positions; finite effort, own-body feedforward and servo-target slew",
+          "rate_limit": 0.5,
+          "response_tau_s": null
+        },
+        {
+          "name": "right_hand",
+          "size": 2,
+          "low": [
+            0.0005,
+            0.0005
+          ],
+          "high": [
+            0.04,
+            0.04
+          ],
+          "unit": "m",
+          "description": "Nominal positions; finite effort, own-body feedforward and servo-target slew",
+          "rate_limit": 0.04,
+          "response_tau_s": null
+        }
+      ],
+      "columns": [
+        "left_arm[0]",
+        "left_arm[1]",
+        "left_arm[2]",
+        "left_arm[3]",
+        "left_arm[4]",
+        "left_arm[5]",
+        "left_arm[6]",
+        "left_hand[0]",
+        "left_hand[1]",
+        "right_arm[0]",
+        "right_arm[1]",
+        "right_arm[2]",
+        "right_arm[3]",
+        "right_arm[4]",
+        "right_arm[5]",
+        "right_arm[6]",
+        "right_hand[0]",
+        "right_hand[1]"
+      ],
+      "semantics": "Targets address actuators with the published bounds, rate limits and response dynamics; they never set body poses directly. Out-of-range values are rejected (recoverable protocol error)."
+    },
+    "observation": {
+      "schema_version": "c3-observation-v2",
+      "units": "SI; angles in radians unless a unit says degrees; RGB only",
+      "instruments": {
+        "left_arm_position": {
+          "size": 7,
+          "unit": "rad",
+          "kind": "float",
+          "description": "Joint encoder positions"
+        },
+        "left_arm_velocity": {
+          "size": 7,
+          "unit": "rad/s",
+          "kind": "float",
+          "description": "Joint encoder velocities"
+        },
+        "left_arm_effort": {
+          "size": 7,
+          "unit": "Nm",
+          "kind": "float",
+          "description": "Actuator effort"
+        },
+        "left_arm_servo_target": {
+          "size": 7,
+          "unit": "rad",
+          "kind": "float",
+          "description": "Actual rate-limited servo targets"
+        },
+        "left_hand_position": {
+          "size": 2,
+          "unit": "m",
+          "kind": "float",
+          "description": "Joint encoder positions"
+        },
+        "left_hand_velocity": {
+          "size": 2,
+          "unit": "m/s",
+          "kind": "float",
+          "description": "Joint encoder velocities"
+        },
+        "left_hand_effort": {
+          "size": 2,
+          "unit": "N",
+          "kind": "float",
+          "description": "Actuator effort"
+        },
+        "left_hand_servo_target": {
+          "size": 2,
+          "unit": "m",
+          "kind": "float",
+          "description": "Actual rate-limited servo targets"
+        },
+        "left_wrist_wrench": {
+          "size": 6,
+          "unit": "N, Nm",
+          "kind": "float",
+          "description": "Force xyz then torque xyz in palm frame, including gravity/inertia"
+        },
+        "left_pad_normal_load": {
+          "size": 2,
+          "unit": "N",
+          "kind": "float",
+          "description": "Positive/negative jaw local normal contact magnitude; no partner identities"
+        },
+        "right_arm_position": {
+          "size": 7,
+          "unit": "rad",
+          "kind": "float",
+          "description": "Joint encoder positions"
+        },
+        "right_arm_velocity": {
+          "size": 7,
+          "unit": "rad/s",
+          "kind": "float",
+          "description": "Joint encoder velocities"
+        },
+        "right_arm_effort": {
+          "size": 7,
+          "unit": "Nm",
+          "kind": "float",
+          "description": "Actuator effort"
+        },
+        "right_arm_servo_target": {
+          "size": 7,
+          "unit": "rad",
+          "kind": "float",
+          "description": "Actual rate-limited servo targets"
+        },
+        "right_hand_position": {
+          "size": 2,
+          "unit": "m",
+          "kind": "float",
+          "description": "Joint encoder positions"
+        },
+        "right_hand_velocity": {
+          "size": 2,
+          "unit": "m/s",
+          "kind": "float",
+          "description": "Joint encoder velocities"
+        },
+        "right_hand_effort": {
+          "size": 2,
+          "unit": "N",
+          "kind": "float",
+          "description": "Actuator effort"
+        },
+        "right_hand_servo_target": {
+          "size": 2,
+          "unit": "m",
+          "kind": "float",
+          "description": "Actual rate-limited servo targets"
+        },
+        "right_wrist_wrench": {
+          "size": 6,
+          "unit": "N, Nm",
+          "kind": "float",
+          "description": "Force xyz then torque xyz in palm frame, including gravity/inertia"
+        },
+        "right_pad_normal_load": {
+          "size": 2,
+          "unit": "N",
+          "kind": "float",
+          "description": "Positive/negative jaw local normal contact magnitude; no partner identities"
+        }
+      },
+      "cameras": {
+        "table_left": {
+          "rgb": {
+            "dtype": "uint8",
+            "shape": [
+              480,
+              640,
+              3
+            ]
+          },
+          "depth_m": null,
+          "every_ticks": 5,
+          "sensor_rate_hz": 10.0,
+          "fields": [
+            "rgb",
+            "tick",
+            "time_s",
+            "fresh"
+          ],
+          "note": "tick/time_s are the frame time; fresh is true when rendered at this tick; intermediate observations of a batch carry no arrays (omitted: true)"
+        },
+        "table_right": {
+          "rgb": {
+            "dtype": "uint8",
+            "shape": [
+              480,
+              640,
+              3
+            ]
+          },
+          "depth_m": null,
+          "every_ticks": 5,
+          "sensor_rate_hz": 10.0,
+          "fields": [
+            "rgb",
+            "tick",
+            "time_s",
+            "fresh"
+          ],
+          "note": "tick/time_s are the frame time; fresh is true when rendered at this tick; intermediate observations of a batch carry no arrays (omitted: true)"
+        },
+        "wrist_left": {
+          "rgb": {
+            "dtype": "uint8",
+            "shape": [
+              240,
+              320,
+              3
+            ]
+          },
+          "depth_m": null,
+          "every_ticks": 5,
+          "sensor_rate_hz": 10.0,
+          "fields": [
+            "rgb",
+            "tick",
+            "time_s",
+            "fresh"
+          ],
+          "note": "tick/time_s are the frame time; fresh is true when rendered at this tick; intermediate observations of a batch carry no arrays (omitted: true)"
+        },
+        "wrist_right": {
+          "rgb": {
+            "dtype": "uint8",
+            "shape": [
+              240,
+              320,
+              3
+            ]
+          },
+          "depth_m": null,
+          "every_ticks": 5,
+          "sensor_rate_hz": 10.0,
+          "fields": [
+            "rgb",
+            "tick",
+            "time_s",
+            "fresh"
+          ],
+          "note": "tick/time_s are the frame time; fresh is true when rendered at this tick; intermediate observations of a batch carry no arrays (omitted: true)"
+        }
+      },
+      "lifecycle_fields": [
+        "schema_version",
+        "episode_id",
+        "tick",
+        "time_s",
+        "feedback",
+        "budget"
+      ],
+      "feedback": {
+        "terminated": "Always: current episode ended",
+        "can_continue": "Always: further forward actions allowed",
+        "success": "Optional: task_success",
+        "subgoals": "Optional: task_progress",
+        "termination_reason": "Generic task_ended unless task_failure_details enabled"
+      },
+      "sdk_reply_fields": [
+        "ok",
+        "error",
+        "terminal",
+        "observation",
+        "observations"
+      ]
+    },
+    "cameras": [
+      {
+        "name": "table_left",
+        "width": 640,
+        "height": 480,
+        "fovy_deg": 55.0,
+        "mount_body": "world",
+        "every_ticks": 5,
+        "depth": false,
+        "description": "",
+        "intrinsics": {
+          "fx": 461.03571047307986,
+          "fy": 461.03571047307986,
+          "cx": 320.0,
+          "cy": 240.0,
+          "width": 640,
+          "height": 480,
+          "model": "pinhole, no distortion",
+          "depth": null
+        }
+      },
+      {
+        "name": "table_right",
+        "width": 640,
+        "height": 480,
+        "fovy_deg": 55.0,
+        "mount_body": "world",
+        "every_ticks": 5,
+        "depth": false,
+        "description": "",
+        "intrinsics": {
+          "fx": 461.03571047307986,
+          "fy": 461.03571047307986,
+          "cx": 320.0,
+          "cy": 240.0,
+          "width": 640,
+          "height": 480,
+          "model": "pinhole, no distortion",
+          "depth": null
+        }
+      },
+      {
+        "name": "wrist_left",
+        "width": 320,
+        "height": 240,
+        "fovy_deg": 75.0,
+        "mount_body": "left_hand_palm",
+        "every_ticks": 5,
+        "depth": false,
+        "description": "",
+        "intrinsics": {
+          "fx": 156.38704474094467,
+          "fy": 156.38704474094467,
+          "cx": 160.0,
+          "cy": 120.0,
+          "width": 320,
+          "height": 240,
+          "model": "pinhole, no distortion",
+          "depth": null
+        }
+      },
+      {
+        "name": "wrist_right",
+        "width": 320,
+        "height": 240,
+        "fovy_deg": 75.0,
+        "mount_body": "right_hand_palm",
+        "every_ticks": 5,
+        "depth": false,
+        "description": "",
+        "intrinsics": {
+          "fx": 156.38704474094467,
+          "fy": 156.38704474094467,
+          "cx": 160.0,
+          "cy": 120.0,
+          "width": 320,
+          "height": 240,
+          "model": "pinhole, no distortion",
+          "depth": null
+        }
+      }
+    ],
+    "notes": [
+      "Fixed scene; final artifact is fixed action data. Read the current TASK and EVALUATION.",
+      "Feedback switches fixed by trusted run configuration. No runtime efficiency or total score.",
+      "Wall-clock development; rewind only when enabled; no policy API."
+    ]
+  },
+  "scene": {
+    "schema_version": "c3-scene-public-v1",
+    "task_id": "D8.1",
+    "status": "Opt-in engineering candidate; full reference and agent qualification deferred",
+    "coordinates": "SI units; world Z up; fixture plate Z=0; surrounding tabletop Z=-0.008; calibration supplied separately",
+    "physics": {
+      "engine": "MuJoCo 3.3.2",
+      "gravity_m_s2": [
+        0,
+        0,
+        -9.81
+      ],
+      "default_geom_solref": [
+        0.002,
+        1
+      ],
+      "default_geom_solimp": [
+        0.95,
+        0.99,
+        0.001
+      ],
+      "default_geom_friction": [
+        0.5,
+        0.003,
+        0.0001
+      ],
+      "jaw_working_pad_friction": [
+        0.8,
+        0.003,
+        0.0001
+      ],
+      "contact_note": "Declared geom coefficients under the MuJoCo contact model; finite compliant contact, no snap or grasp helper"
+    },
+    "robot": {
+      "model": "Two fixed Panda arms with finite parallel jaws",
+      "arm_dof_per_side": 7,
+      "jaw_dof_per_side": 2,
+      "jaw_opening_m": [
+        0.001,
+        0.08
+      ],
+      "jaw_force_limit_N": 10,
+      "tcp_in_palm_m": [
+        0,
+        0,
+        0.065
+      ],
+      "finger_geometry": "Stepped fingers with rounded convex contact parts; see current robot_model.json"
+    },
+    "cable": {
+      "radius_m": 0.006,
+      "length_m": 0.78860001855,
+      "geom_density_parameter_kg_m3": 1100.0,
+      "total_segment_mass_kg": 0.14587968593495176,
+      "effective_linear_density_kg_m": 0.18498564862220135,
+      "mass_note": "Capsule end volumes contribute to segment inertia; the stated total includes the fixed source segment. Do not infer total mass from continuous-cylinder volume alone.",
+      "bend_Pa": 395061.7283950616,
+      "twist_Pa": 158024.69135802466,
+      "representation": "48 rigid capsule segments with elastic bend/twist joints; straight stress-free rod, not a stress-free initial curve",
+      "joint_damping_Nm_s": 0.0001,
+      "contact_friction": [
+        0.45,
+        0.002,
+        0.0001
+      ],
+      "source": "Permanently fixed",
+      "end": "Permanently joined to the plug; collar rotates independently",
+      "strain_relief_proxy_capsules": 6,
+      "end_contact_note": "Six curved-centreline capsules on the manufactured end segment; mass and elastic parameters retained"
+    },
+    "guides": {
+      "axis": "Local X",
+      "clear_height_m": 0.022,
+      "clear_width_m": 0.03,
+      "roof_length_m": 0.05,
+      "floor_size_m": [
+        0.07,
+        0.054,
+        0.008
+      ],
+      "A": {
+        "color": "metal channel with teal A identification strip",
+        "opening": "local +Y",
+        "origin_world_m": [
+          -0.12,
+          0.015,
+          0.0
+        ]
+      },
+      "B": {
+        "color": "metal channel with teal B identification strip",
+        "opening": "local -Y",
+        "origin_world_m": [
+          0.075,
+          -0.05,
+          0.0
+        ]
+      },
+      "behavior": "Rigid open channels; cable can enter sideways, slide and leave; no snap or latch",
+      "scoring": "Longest contiguous centreline portion inside the radius-eroded slot volume >=12 mm; no end-to-end traversal or ordering."
+    },
+    "connector": {
+      "axis": "Local X",
+      "plug_core_radius_m": 0.013,
+      "bore_width_m": 0.0276,
+      "key_width_m": 0.006,
+      "keyway_width_m": 0.007,
+      "key_direction": "Local +Z",
+      "plug_core_length_m": 0.048,
+      "key_size_m": [
+        0.015,
+        0.006,
+        0.006
+      ],
+      "plug_core_center_in_plug_m": [
+        0.014,
+        0,
+        0
+      ],
+      "key_center_in_plug_m": [
+        0.0295,
+        0,
+        0.015
+      ],
+      "collar_pivot_in_plug_m": [
+        0.014,
+        0,
+        0
+      ],
+      "socket_bore_axial_range_m": [
+        0.024,
+        0.046
+      ],
+      "plug_body_mass_kg": 0.054,
+      "collar_mass_kg": 0.02801,
+      "collar_axial_width_m": 0.014,
+      "collar_segments": 48,
+      "lug_size_m": [
+        0.006,
+        0.014,
+        0.01
+      ],
+      "lug_radial_center_m": 0.029,
+      "ear_size_m": [
+        0.008,
+        0.024,
+        0.008
+      ],
+      "ear_radial_center_m": 0.032,
+      "rear_grip_size_m": [
+        0.016,
+        0.04,
+        0.04
+      ],
+      "socket_center_height_m": 0.1,
+      "collar_range_rad": [
+        0,
+        1.5707963267948966
+      ],
+      "collar_friction_Nm": 0.008,
+      "collar_damping_Nm_s": 0.001,
+      "collar_armature_kg_m2": 1e-05,
+      "locking": "Lugs enter at +/-Y, turn +90 degrees about local +X behind the +/-Z ears",
+      "retention": "Physical contact only; no automatic insertion, locking or grasp constraint",
+      "collar_inner_radius_m": 0.018,
+      "collar_outer_radius_m": 0.02455,
+      "barrel_shoulder_radius_m": 0.0155,
+      "socket_origin_world_m": [
+        0.29,
+        0.06,
+        0.1
+      ]
+    },
+    "task": "Place cable inside both A and B slots in either order, seat the plug and physically lock its collar. Four current checkpoints earn partial credit. No release or hold required. Submit fixed actions for fresh replay.",
+    "subgoals": [
+      "Cable inside slot A",
+      "Cable inside slot B",
+      "Keyed plug seated",
+      "Both collar lugs retained behind the ears"
+    ],
+    "terminal_conditions": [
+      {
+        "code": "numerical_failure",
+        "classification": "invalid_run",
+        "contact_penetration_m": 0.004,
+        "also": [
+          "MuJoCo warning",
+          "nonfinite state"
+        ],
+        "recovery": "development rewind to last complete valid action or reset; no recovery in final replay"
+      }
+    ],
+    "scoring_semantics": "Four current checkpoints; no historical credit, order or hold. Success does not stop actions.",
+    "terminal_tolerances": {
+      "channel_tolerance_m": 0.00025,
+      "channel_min_inside_length_m": 0.012,
+      "plug_axial_tolerance_m": 0.004,
+      "plug_transverse_tolerance_m": 0.006,
+      "plug_angle_tolerance_rad": 0.1308996938995747,
+      "collar_min_rad": 1.3962634015954636,
+      "collar_max_rad": 1.7453292519943295
+    },
+    "interface": {
+      "schema_version": "c3-interface-v2",
+      "task_id": "D8.1",
+      "profile": "d81-cable-assembly-offline-dev-v7",
+      "control_dt_s": 0.02,
+      "physics_dt_s": 0.0005,
+      "physics_substeps": 40,
+      "batch_max_actions": 100,
+      "own_base_pose_instrument": false,
+      "action": {
+        "schema_version": "c3-action-v2",
+        "control_dt_s": 0.02,
+        "fields": [
+          {
+            "name": "left_arm",
+            "size": 7,
+            "low": [
+              -2.8973,
+              -1.7628,
+              -2.8973,
+              -3.0718,
+              -2.8973,
+              -0.0175,
+              -2.8973
+            ],
+            "high": [
+              2.8973,
+              1.7628,
+              2.8973,
+              -0.0698,
+              2.8973,
+              3.7525,
+              2.8973
+            ],
+            "unit": "rad",
+            "description": "Nominal positions; finite effort, own-body feedforward and servo-target slew",
+            "rate_limit": 0.5,
+            "response_tau_s": null
+          },
+          {
+            "name": "left_hand",
+            "size": 2,
+            "low": [
+              0.0005,
+              0.0005
+            ],
+            "high": [
+              0.04,
+              0.04
+            ],
+            "unit": "m",
+            "description": "Nominal positions; finite effort, own-body feedforward and servo-target slew",
+            "rate_limit": 0.04,
+            "response_tau_s": null
+          },
+          {
+            "name": "right_arm",
+            "size": 7,
+            "low": [
+              -2.8973,
+              -1.7628,
+              -2.8973,
+              -3.0718,
+              -2.8973,
+              -0.0175,
+              -2.8973
+            ],
+            "high": [
+              2.8973,
+              1.7628,
+              2.8973,
+              -0.0698,
+              2.8973,
+              3.7525,
+              2.8973
+            ],
+            "unit": "rad",
+            "description": "Nominal positions; finite effort, own-body feedforward and servo-target slew",
+            "rate_limit": 0.5,
+            "response_tau_s": null
+          },
+          {
+            "name": "right_hand",
+            "size": 2,
+            "low": [
+              0.0005,
+              0.0005
+            ],
+            "high": [
+              0.04,
+              0.04
+            ],
+            "unit": "m",
+            "description": "Nominal positions; finite effort, own-body feedforward and servo-target slew",
+            "rate_limit": 0.04,
+            "response_tau_s": null
+          }
+        ],
+        "columns": [
+          "left_arm[0]",
+          "left_arm[1]",
+          "left_arm[2]",
+          "left_arm[3]",
+          "left_arm[4]",
+          "left_arm[5]",
+          "left_arm[6]",
+          "left_hand[0]",
+          "left_hand[1]",
+          "right_arm[0]",
+          "right_arm[1]",
+          "right_arm[2]",
+          "right_arm[3]",
+          "right_arm[4]",
+          "right_arm[5]",
+          "right_arm[6]",
+          "right_hand[0]",
+          "right_hand[1]"
+        ],
+        "semantics": "Targets address actuators with the published bounds, rate limits and response dynamics; they never set body poses directly. Out-of-range values are rejected (recoverable protocol error)."
+      },
+      "observation": {
+        "schema_version": "c3-observation-v2",
+        "units": "SI; angles in radians unless a unit says degrees; RGB only",
+        "instruments": {
+          "left_arm_position": {
+            "size": 7,
+            "unit": "rad",
+            "kind": "float",
+            "description": "Joint encoder positions"
+          },
+          "left_arm_velocity": {
+            "size": 7,
+            "unit": "rad/s",
+            "kind": "float",
+            "description": "Joint encoder velocities"
+          },
+          "left_arm_effort": {
+            "size": 7,
+            "unit": "Nm",
+            "kind": "float",
+            "description": "Actuator effort"
+          },
+          "left_arm_servo_target": {
+            "size": 7,
+            "unit": "rad",
+            "kind": "float",
+            "description": "Actual rate-limited servo targets"
+          },
+          "left_hand_position": {
+            "size": 2,
+            "unit": "m",
+            "kind": "float",
+            "description": "Joint encoder positions"
+          },
+          "left_hand_velocity": {
+            "size": 2,
+            "unit": "m/s",
+            "kind": "float",
+            "description": "Joint encoder velocities"
+          },
+          "left_hand_effort": {
+            "size": 2,
+            "unit": "N",
+            "kind": "float",
+            "description": "Actuator effort"
+          },
+          "left_hand_servo_target": {
+            "size": 2,
+            "unit": "m",
+            "kind": "float",
+            "description": "Actual rate-limited servo targets"
+          },
+          "left_wrist_wrench": {
+            "size": 6,
+            "unit": "N, Nm",
+            "kind": "float",
+            "description": "Force xyz then torque xyz in palm frame, including gravity/inertia"
+          },
+          "left_pad_normal_load": {
+            "size": 2,
+            "unit": "N",
+            "kind": "float",
+            "description": "Positive/negative jaw local normal contact magnitude; no partner identities"
+          },
+          "right_arm_position": {
+            "size": 7,
+            "unit": "rad",
+            "kind": "float",
+            "description": "Joint encoder positions"
+          },
+          "right_arm_velocity": {
+            "size": 7,
+            "unit": "rad/s",
+            "kind": "float",
+            "description": "Joint encoder velocities"
+          },
+          "right_arm_effort": {
+            "size": 7,
+            "unit": "Nm",
+            "kind": "float",
+            "description": "Actuator effort"
+          },
+          "right_arm_servo_target": {
+            "size": 7,
+            "unit": "rad",
+            "kind": "float",
+            "description": "Actual rate-limited servo targets"
+          },
+          "right_hand_position": {
+            "size": 2,
+            "unit": "m",
+            "kind": "float",
+            "description": "Joint encoder positions"
+          },
+          "right_hand_velocity": {
+            "size": 2,
+            "unit": "m/s",
+            "kind": "float",
+            "description": "Joint encoder velocities"
+          },
+          "right_hand_effort": {
+            "size": 2,
+            "unit": "N",
+            "kind": "float",
+            "description": "Actuator effort"
+          },
+          "right_hand_servo_target": {
+            "size": 2,
+            "unit": "m",
+            "kind": "float",
+            "description": "Actual rate-limited servo targets"
+          },
+          "right_wrist_wrench": {
+            "size": 6,
+            "unit": "N, Nm",
+            "kind": "float",
+            "description": "Force xyz then torque xyz in palm frame, including gravity/inertia"
+          },
+          "right_pad_normal_load": {
+            "size": 2,
+            "unit": "N",
+            "kind": "float",
+            "description": "Positive/negative jaw local normal contact magnitude; no partner identities"
+          }
+        },
+        "cameras": {
+          "table_left": {
+            "rgb": {
+              "dtype": "uint8",
+              "shape": [
+                480,
+                640,
+                3
+              ]
+            },
+            "depth_m": null,
+            "every_ticks": 5,
+            "sensor_rate_hz": 10.0,
+            "fields": [
+              "rgb",
+              "tick",
+              "time_s",
+              "fresh"
+            ],
+            "note": "tick/time_s are the frame time; fresh is true when rendered at this tick; intermediate observations of a batch carry no arrays (omitted: true)"
+          },
+          "table_right": {
+            "rgb": {
+              "dtype": "uint8",
+              "shape": [
+                480,
+                640,
+                3
+              ]
+            },
+            "depth_m": null,
+            "every_ticks": 5,
+            "sensor_rate_hz": 10.0,
+            "fields": [
+              "rgb",
+              "tick",
+              "time_s",
+              "fresh"
+            ],
+            "note": "tick/time_s are the frame time; fresh is true when rendered at this tick; intermediate observations of a batch carry no arrays (omitted: true)"
+          },
+          "wrist_left": {
+            "rgb": {
+              "dtype": "uint8",
+              "shape": [
+                240,
+                320,
+                3
+              ]
+            },
+            "depth_m": null,
+            "every_ticks": 5,
+            "sensor_rate_hz": 10.0,
+            "fields": [
+              "rgb",
+              "tick",
+              "time_s",
+              "fresh"
+            ],
+            "note": "tick/time_s are the frame time; fresh is true when rendered at this tick; intermediate observations of a batch carry no arrays (omitted: true)"
+          },
+          "wrist_right": {
+            "rgb": {
+              "dtype": "uint8",
+              "shape": [
+                240,
+                320,
+                3
+              ]
+            },
+            "depth_m": null,
+            "every_ticks": 5,
+            "sensor_rate_hz": 10.0,
+            "fields": [
+              "rgb",
+              "tick",
+              "time_s",
+              "fresh"
+            ],
+            "note": "tick/time_s are the frame time; fresh is true when rendered at this tick; intermediate observations of a batch carry no arrays (omitted: true)"
+          }
+        },
+        "lifecycle_fields": [
+          "schema_version",
+          "episode_id",
+          "tick",
+          "time_s",
+          "feedback",
+          "budget"
+        ],
+        "feedback": {
+          "terminated": "Always: current episode ended",
+          "can_continue": "Always: further forward actions allowed",
+          "success": "Optional: task_success",
+          "subgoals": "Optional: task_progress",
+          "termination_reason": "Generic task_ended unless task_failure_details enabled"
+        },
+        "sdk_reply_fields": [
+          "ok",
+          "error",
+          "terminal",
+          "observation",
+          "observations"
+        ]
+      },
+      "cameras": [
+        {
+          "name": "table_left",
+          "width": 640,
+          "height": 480,
+          "fovy_deg": 55.0,
+          "mount_body": "world",
+          "every_ticks": 5,
+          "depth": false,
+          "description": "",
+          "intrinsics": {
+            "fx": 461.03571047307986,
+            "fy": 461.03571047307986,
+            "cx": 320.0,
+            "cy": 240.0,
+            "width": 640,
+            "height": 480,
+            "model": "pinhole, no distortion",
+            "depth": null
+          }
+        },
+        {
+          "name": "table_right",
+          "width": 640,
+          "height": 480,
+          "fovy_deg": 55.0,
+          "mount_body": "world",
+          "every_ticks": 5,
+          "depth": false,
+          "description": "",
+          "intrinsics": {
+            "fx": 461.03571047307986,
+            "fy": 461.03571047307986,
+            "cx": 320.0,
+            "cy": 240.0,
+            "width": 640,
+            "height": 480,
+            "model": "pinhole, no distortion",
+            "depth": null
+          }
+        },
+        {
+          "name": "wrist_left",
+          "width": 320,
+          "height": 240,
+          "fovy_deg": 75.0,
+          "mount_body": "left_hand_palm",
+          "every_ticks": 5,
+          "depth": false,
+          "description": "",
+          "intrinsics": {
+            "fx": 156.38704474094467,
+            "fy": 156.38704474094467,
+            "cx": 160.0,
+            "cy": 120.0,
+            "width": 320,
+            "height": 240,
+            "model": "pinhole, no distortion",
+            "depth": null
+          }
+        },
+        {
+          "name": "wrist_right",
+          "width": 320,
+          "height": 240,
+          "fovy_deg": 75.0,
+          "mount_body": "right_hand_palm",
+          "every_ticks": 5,
+          "depth": false,
+          "description": "",
+          "intrinsics": {
+            "fx": 156.38704474094467,
+            "fy": 156.38704474094467,
+            "cx": 160.0,
+            "cy": 120.0,
+            "width": 320,
+            "height": 240,
+            "model": "pinhole, no distortion",
+            "depth": null
+          }
+        }
+      ],
+      "notes": [
+        "Fixed scene; final artifact is fixed action data. Read the current TASK and EVALUATION.",
+        "Feedback switches fixed by trusted run configuration. No runtime efficiency or total score.",
+        "Wall-clock development; rewind only when enabled; no policy API."
+      ]
+    },
+    "scoring": {
+      "id": "d81-current-r1000-20261101",
+      "formula": "15*C+40*G*min(1,1000/max(N,1)); G=(C==4)",
+      "subgoals": [
+        {
+          "name": "guide_A",
+          "weight": 1.0,
+          "fraction": false,
+          "description": "Cable inside slot A"
+        },
+        {
+          "name": "guide_B",
+          "weight": 1.0,
+          "fraction": false,
+          "description": "Cable inside slot B"
+        },
+        {
+          "name": "plug_inserted",
+          "weight": 1.0,
+          "fraction": false,
+          "description": "Keyed plug seated"
+        },
+        {
+          "name": "locked",
+          "weight": 1.0,
+          "fraction": false,
+          "description": "Both collar lugs retained behind the ears"
+        }
+      ],
+      "reference_ticks": 1000,
+      "exponent_k": 1.0,
+      "control_dt_s": 0.02,
+      "window_samples": 1,
+      "window_seconds": 0.0,
+      "completion_max": 60.0,
+      "success_bonus": 0.0,
+      "efficiency_max": 40.0,
+      "partial_max": 45.0,
+      "full_success_min": 60.0,
+      "subgoal_role": "Current state only; no order, release, stability or historical credit",
+      "collision_penalty_max": 0,
+      "collision_terminates_execution": false,
+      "reference_status": "User-selected R; reference and agent runs deferred"
+    },
+    "profile": "d81-cable-assembly-offline-dev-v7",
+    "feedback_defaults": {
+      "task_success": true,
+      "task_progress": false,
+      "task_failure_details": false,
+      "allow_rewind": true
+    },
+    "protocol": "d8-fixed-actions-v1",
+    "visual_revision": "workcell-v7",
+    "physics_revision": "workcell-contact-v7",
+    "initial_servo_targets_rad_or_m": [
+      -0.7165999305,
+      -0.8055061998,
+      1.0683869323,
+      -3.0180738548,
+      0.8446040047,
+      2.4499285824,
+      -0.2682487486,
+      0.04,
+      0.04,
+      -0.5049526717,
+      -1.0989551546,
+      1.5499214463,
+      -2.4053057866,
+      1.0201404465,
+      1.950846276,
+      0.5710155428,
+      0.04,
+      0.04
+    ]
+  }
+}

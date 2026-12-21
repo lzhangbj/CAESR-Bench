@@ -1,0 +1,145 @@
+{
+  "task_id": "D1.4",
+  "profile": "d1.4-blend-v2-engineering",
+  "submission_format": "d1-blend-scene-v1",
+  "stages": {
+    "development": {
+      "role": "development",
+      "submission_format": "d1-blend-scene-v1",
+      "purpose": "development",
+      "active_seconds": 3600,
+      "execution": {
+        "cpu_cores": 8,
+        "memory_mib": 32768,
+        "workspace_mib": 65536,
+        "gpu_count": 1,
+        "workspace_medium": "Disk",
+        "cuda_cache_mib": 4096,
+        "runtime_storage_mib": 8192
+      },
+      "qualification": "pending",
+      "storage_enforcement": "kubernetes_ephemeral_storage_eviction_not_hard_quota",
+      "shared_memory_accounting": "included_in_pod_ram",
+      "cuda_cache_accounting": "included_in_workspace",
+      "readonly_runtime_storage_mib": 8192,
+      "runtime_storage_accounting": "separate_infrastructure_emptydir_outside_workspace_allowance",
+      "snapshot_storage_accounting": "trusted_snapshot_up_to_512_MiB_plus_compressed_copy_share_workspace",
+      "gpu_allocation": "one_whole_device_no_fractional_vram_quota",
+      "setup_counts_as_active_time": false,
+      "kind": "development",
+      "budget_scope": "development",
+      "shared_scope_limit_seconds": null,
+      "resources": {
+        "cpu_limit": 8,
+        "cpu_request": 8,
+        "gpu_count": 1,
+        "gpu_types": [
+          "H100 80GB"
+        ],
+        "memory_limit_mib": 32768,
+        "memory_request_mib": 32768,
+        "runtime_mib": 8192,
+        "workspace_mib": 65536
+      }
+    },
+    "build": {
+      "role": "build",
+      "submission_format": "d1-blend-scene-v1",
+      "purpose": "scene_preparation",
+      "executes_submission_program": false,
+      "active_seconds": 300,
+      "execution": {
+        "cpu_cores": 4,
+        "memory_mib": 32768,
+        "workspace_mib": 65536,
+        "gpu_count": 1,
+        "workspace_medium": "Disk",
+        "cuda_cache_mib": 4096,
+        "runtime_storage_mib": 8192
+      },
+      "qualification": "pending",
+      "storage_enforcement": "kubernetes_ephemeral_storage_eviction_not_hard_quota",
+      "shared_memory_accounting": "included_in_pod_ram",
+      "cuda_cache_accounting": "included_in_workspace",
+      "readonly_runtime_storage_mib": 8192,
+      "runtime_storage_accounting": "separate_infrastructure_emptydir_outside_workspace_allowance",
+      "snapshot_storage_accounting": "trusted_snapshot_up_to_16384_MiB_plus_compressed_copy_share_workspace",
+      "gpu_allocation": "one_whole_device_no_fractional_vram_quota",
+      "setup_counts_as_active_time": false,
+      "kind": "build",
+      "budget_scope": "case_execution",
+      "shared_scope_limit_seconds": null,
+      "resources": {
+        "cpu_limit": 4,
+        "cpu_request": 4,
+        "gpu_count": 1,
+        "gpu_types": [
+          "H100 80GB"
+        ],
+        "memory_limit_mib": 32768,
+        "memory_request_mib": 32768,
+        "runtime_mib": 8192,
+        "workspace_mib": 65536
+      }
+    },
+    "judge_score": {
+      "role": "judge",
+      "submission_format": "d1-blend-scene-v1",
+      "purpose": "judge",
+      "executes_submission_program": false,
+      "active_seconds": 1200,
+      "execution": {
+        "cpu_cores": 4,
+        "memory_mib": 32768,
+        "workspace_mib": 65536,
+        "gpu_count": 1,
+        "workspace_medium": "Disk",
+        "cuda_cache_mib": 4096,
+        "runtime_storage_mib": 8192
+      },
+      "qualification": "pending",
+      "storage_enforcement": "kubernetes_ephemeral_storage_eviction_not_hard_quota",
+      "shared_memory_accounting": "included_in_pod_ram",
+      "cuda_cache_accounting": "included_in_workspace",
+      "readonly_runtime_storage_mib": 8192,
+      "runtime_storage_accounting": "separate_infrastructure_emptydir_outside_workspace_allowance",
+      "snapshot_storage_accounting": "trusted_snapshot_up_to_16384_MiB_plus_compressed_copy_share_workspace",
+      "gpu_allocation": "one_whole_device_no_fractional_vram_quota",
+      "setup_counts_as_active_time": false,
+      "kind": "judge",
+      "budget_scope": "judge",
+      "shared_scope_limit_seconds": null,
+      "resources": {
+        "cpu_limit": 4,
+        "cpu_request": 4,
+        "gpu_count": 1,
+        "gpu_types": [
+          "H100 80GB"
+        ],
+        "memory_limit_mib": 32768,
+        "memory_request_mib": 32768,
+        "runtime_mib": 8192,
+        "workspace_mib": 65536
+      }
+    }
+  },
+  "source_bytes": 536870912,
+  "capture_bytes": 17179869184,
+  "public_bytes": 67108864,
+  "schema": "harbor-c1-public-v1",
+  "publication_version": "harbor-c1-public-v1",
+  "target_profile_sha256": "7310bb2aec7c46a826c479d43a1d0edfde2e6269981e1e0c1858c8d531483043",
+  "development_seconds": 3600,
+  "submission_bytes": 536870912,
+  "package_bytes": 536870912,
+  "agent_time_policy": "single-10m-notice-v1",
+  "reminder_interval_seconds": null,
+  "finalization_warning_seconds": 600,
+  "extra_five_minute_warning": false,
+  "submission_deadline_utc": null,
+  "setup_and_queue_excluded": true,
+  "retries_reset_deadline": false,
+  "benchmark_eligible": false,
+  "enforcement_qualified": false,
+  "qualification": "new_harbor_public_copy_requires_runtime_admission"
+}

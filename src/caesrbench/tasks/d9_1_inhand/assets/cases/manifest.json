@@ -1,0 +1,13 @@
+{
+  "cases": [
+    "dev_1",
+    "dev_2",
+    "dev_3",
+    "heldout_1",
+    "heldout_2",
+    "heldout_3"
+  ],
+  "version": "d91-flip-v3",
+  "reference_ticks": 400,
+  "status": "candidate; no solution qualification"
+}

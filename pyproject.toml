@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools==75.1.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "caesr-bench"
+version = "0.1.0"
+description = "CAESR-Bench: Benchmarking Coding Agents for Executable Scene Replication"
+requires-python = ">=3.12,<3.13"
+# Direct imports of the controller code only (the exact versions tested are in
+# requirements/constraints-py312.txt). Harbor drives the agent CLIs; LiteLLM prices Codex
+# trajectories (imported directly, also a Harbor dependency); PyYAML reads the credential file;
+# numpy: the C3 evaluation's host-side freeze imports the C3 runner and submission modules, which
+# import it; scipy: the D4.2 evaluation combines its cases on the controller with
+# caesrbench.tasks.d4_2_pneumatic.evaluate, which imports scipy.spatial.transform.
+dependencies = ["harbor==0.25.0", "litellm>=1.110.2", "PyYAML>=6.0.3", "numpy>=1.26,<2", "scipy>=1.13,<1.14"]
+
+[project.urls]
+Homepage = "https://caesr-bench.github.io/"
+Repository = "https://github.com/lzhangbj/CAESR-Bench"
+Paper = "https://arxiv.org/abs/2612.19738"
+
+[project.optional-dependencies]
+# pytest plus the packages the unit tests of the task simulators import
+test = ["pytest>=9.2.0", "mujoco==3.3.2", "jsbsim==1.2.3", "Pillow>=10.4", "trimesh>=4"]
+d4-simulation = ["numpy>=1.26,<2", "scipy>=1.13", "trimesh>=4", "rtree>=1", "pybullet==3.2.7", "Pillow>=10.4", "threadpoolctl>=3"]
+d3 = ["numpy>=1.26", "scipy>=1.13", "Pillow>=10.4", "python-fcl==0.7.0.11", "jsonschema==4.23.0"]
+d3-data = ["py7zr>=1", "shapely>=2", "mapbox-earcut>=2", "trimesh>=4", "scikit-image>=0.22"]
+d1-static = ["numpy==1.26.4", "scipy==1.15.3", "Pillow==11.3.0", "trimesh>=4", "rtree>=1", "requests>=2.32", "plyfile", "PyYAML"]
+d1-scannetpp = ["opencv-python-headless==4.11.0.86"]
+d2 = ["numpy>=1.26", "scipy>=1.13", "Pillow>=10.4", "python-fcl==0.7.0.11"]
+d2-physics = ["numpy>=1.26", "scipy>=1.13", "Pillow>=10.4", "pybullet==3.2.7"]
+d2-data = ["requests>=2.32", "huggingface-hub", "PyYAML", "pyarrow", "grpcio-tools", "google-crc32c", "google-auth", "google-cloud-storage", "opencv-python-headless"]
+
+[project.scripts]
+caesrbench-specification = "caesrbench.domains.construction_tool:main"
+caesrbench-construction = "caesrbench.domains.construction_tool:main"
+caesrbench-d1-static = "caesrbench.runtime.d1_cli:main"
+caesrbench-animation = "caesrbench.domains.reconstruction_tool:main"
+caesrbench-reconstruction = "caesrbench.domains.reconstruction_tool:main"
+
+[tool.setuptools]
+# The D5.2 gate imports this original scorer by its release-qualified name.
+# Keep its bytes and namespace, without installing campaign/build entrypoints.
+py-modules = ["scripts.d5_2.metric"]
+package-dir = {"" = "src", "scripts" = "scripts"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["caesrbench*"]
+
+[tool.setuptools.package-data]
+"caesrbench.harbor" = ["data/*.json"]
+"caesrbench.tasks.d8_1_cable_assembly" = ["contract.json"]
+# Every file of the package tree (task assets, agentpod cli_pins.json, guest commands, task catalogs,
+# d5_4_lib, overrides and simulator overlays, interface documents ...), so that a non-editable install
+# holds what the harness reads next to its modules.
+caesrbench = ["**/*"]
+
+[tool.setuptools.exclude-package-data]
+"*" = ["__pycache__/*", "*.pyc"]

@@ -1,0 +1,50 @@
+{
+  "metric_version": "c2-observable-v1",
+  "tail_fraction": 0.25,
+  "report_fractions": [
+    0.1,
+    0.25,
+    0.5,
+    1.0
+  ],
+  "unit_count": 20,
+  "units": "20 fixed x-axis bands of width 0.125 m within the initial [-1.25,1.25] m tank, exterior assigned to end bands. Per-band CIC/Gaussian (25 mm grid and 25 mm smoothing sigma) volume L1 normalized by V0/20 and averaged over all 193 frames, then 100/(1+E_band/0.01599). No predicted-mass normalization.",
+  "score_units": "percent",
+  "unit_weights": [
+    0.05,
+    0.05,
+    0.05,
+    0.05,
+    0.05,
+    0.05,
+    0.05,
+    0.05,
+    0.05,
+    0.05,
+    0.05,
+    0.05,
+    0.05,
+    0.05,
+    0.05,
+    0.05,
+    0.05,
+    0.05,
+    0.05,
+    0.05
+  ],
+  "observable_policy": {
+    "time_operator": "mean_within_phase_then_equal_phase_mean",
+    "phases": "one phase with all 193 frames",
+    "scales": [
+      0.015993872115823395
+    ],
+    "raw_units": [
+      "volume_L1/(V0/20)"
+    ],
+    "reset": "scored"
+  },
+  "curve": "100/(1+e/tau)",
+  "rounding": "ceil(N*fraction); stable ties",
+  "selection": "Once per complete trajectory, after error averaging and score mapping",
+  "case_aggregation": "Equal mean of 12 cases; do not select worst cases again"
+}

@@ -1,0 +1,448 @@
+{
+  "schema": "c2-public-inputs-2",
+  "task_id": "D6.5",
+  "demos": [
+    {
+      "demo_id": "D1",
+      "role": "complete_public_demonstration",
+      "files": [
+        "cases/D1/inputs.json",
+        "cases/D1/main.mp4",
+        "cases/D1/side.mp4",
+        "cases/D1/storyboard.png"
+      ]
+    },
+    {
+      "demo_id": "D2",
+      "role": "complete_public_demonstration",
+      "files": [
+        "cases/D2/inputs.json",
+        "cases/D2/main.mp4",
+        "cases/D2/side.mp4",
+        "cases/D2/storyboard.png"
+      ]
+    },
+    {
+      "demo_id": "D3",
+      "role": "complete_public_demonstration",
+      "files": [
+        "cases/D3/inputs.json",
+        "cases/D3/main.mp4",
+        "cases/D3/side.mp4",
+        "cases/D3/storyboard.png"
+      ]
+    },
+    {
+      "demo_id": "D4",
+      "role": "complete_public_demonstration",
+      "files": [
+        "cases/D4/inputs.json",
+        "cases/D4/main.mp4",
+        "cases/D4/side.mp4",
+        "cases/D4/storyboard.png"
+      ]
+    },
+    {
+      "demo_id": "D5",
+      "role": "complete_public_demonstration",
+      "files": [
+        "cases/D5/inputs.json",
+        "cases/D5/main.mp4",
+        "cases/D5/side.mp4",
+        "cases/D5/storyboard.png"
+      ]
+    },
+    {
+      "demo_id": "D6",
+      "role": "complete_public_demonstration",
+      "files": [
+        "cases/D6/inputs.json",
+        "cases/D6/main.mp4",
+        "cases/D6/side.mp4",
+        "cases/D6/storyboard.png"
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "cases/C1/inputs.json",
+      "role": "public_controls_or_clock_metadata",
+      "sha256": "d496b5c1f8bb3d75aaf283cf13e3488bf5ad27ced42e5a29a2fefb3389fe001f"
+    },
+    {
+      "path": "cases/C1/main.mp4",
+      "role": "observation_rgb",
+      "sha256": "d79cf0f1cc0d4f9d5250042ed8833493c5e02775f62008933cf05562db3ccf9d"
+    },
+    {
+      "path": "cases/C1/side.mp4",
+      "role": "observation_rgb",
+      "sha256": "fb60d4da337425ea780056e4c05fdf8df31c6df42aa7f75f98f6a6a990026548"
+    },
+    {
+      "path": "cases/C1/storyboard.png",
+      "role": "observation_rgb",
+      "sha256": "b24db99fa0df8bbac5e6e96228ca2f3430d72d999bce7a3651e3ed117b1f0dba"
+    },
+    {
+      "path": "cases/C2/inputs.json",
+      "role": "public_controls_or_clock_metadata",
+      "sha256": "6461c0f9005633c59275753a0a17e507e731dfda486b0e9d7fac82be0648957f"
+    },
+    {
+      "path": "cases/C2/main.mp4",
+      "role": "observation_rgb",
+      "sha256": "cee75cff922efaa4e8789cadb39fac038671f0dec73a3e7054a01ed58f8dbb30"
+    },
+    {
+      "path": "cases/C2/side.mp4",
+      "role": "observation_rgb",
+      "sha256": "cc233f06db4a9b36008570e0c6360605a3eba30f2bee0d2f8582e284b068b52c"
+    },
+    {
+      "path": "cases/C2/storyboard.png",
+      "role": "observation_rgb",
+      "sha256": "87ebb4871455ee226939ab8f4547bec0852aeb491de3b81880988afd3081e87e"
+    },
+    {
+      "path": "cases/C3/inputs.json",
+      "role": "public_controls_or_clock_metadata",
+      "sha256": "8cbfa6d324437b591a63c2d131a28d0567192676cf57e51513eed43253f79799"
+    },
+    {
+      "path": "cases/C3/main.mp4",
+      "role": "observation_rgb",
+      "sha256": "9e0072917ab0878bbad3716f1447090f60602e21fcfc528eef265b9d2209ed8b"
+    },
+    {
+      "path": "cases/C3/side.mp4",
+      "role": "observation_rgb",
+      "sha256": "4d1664f1625943022a04650b339e2825543eaf234a322fe83809380bbecb140c"
+    },
+    {
+      "path": "cases/C3/storyboard.png",
+      "role": "observation_rgb",
+      "sha256": "9e197c228a71f803ac156a78119424d41dd242b2d97e1f6fd9cbbef670419954"
+    },
+    {
+      "path": "cases/C4/inputs.json",
+      "role": "public_controls_or_clock_metadata",
+      "sha256": "83af5440578c9867d2f4fecff760afab0786a1bed00a995caa7b5942c577f715"
+    },
+    {
+      "path": "cases/C4/main.mp4",
+      "role": "observation_rgb",
+      "sha256": "b1d631e33545e9b75d57cfe4cddeec48c538d48cad87e2e0a2d3f7716d71af99"
+    },
+    {
+      "path": "cases/C4/side.mp4",
+      "role": "observation_rgb",
+      "sha256": "4d16ded4e17b1130907b4e07232bc36e18bd6881a2ea2c261efd9c31b9572722"
+    },
+    {
+      "path": "cases/C4/storyboard.png",
+      "role": "observation_rgb",
+      "sha256": "267ee1ce6a143a08aa9fd68e06f7c93916017457dfcfbd7550960caffc56f652"
+    },
+    {
+      "path": "cases/C5/inputs.json",
+      "role": "public_controls_or_clock_metadata",
+      "sha256": "ca192e33997ff88bda9ef8221ad2028b9463e0ce6b2c5b8a1bc4e4ddf195d658"
+    },
+    {
+      "path": "cases/C5/main.mp4",
+      "role": "observation_rgb",
+      "sha256": "a56a9a8bea4262a0eb3cb61dfc1e0a65a011d0bd9b0ddff2e9fa92d191bbe4e9"
+    },
+    {
+      "path": "cases/C5/side.mp4",
+      "role": "observation_rgb",
+      "sha256": "15bd7114b3a2825b052bfb07121c6c2c675a31c57349c8f10841338a96461bfb"
+    },
+    {
+      "path": "cases/C5/storyboard.png",
+      "role": "observation_rgb",
+      "sha256": "5c2338ec15e92cdc1fe56b1578913959316ff688f25ef349994120faf207b5b0"
+    },
+    {
+      "path": "cases/C6/inputs.json",
+      "role": "public_controls_or_clock_metadata",
+      "sha256": "a9a5608076d5bb3fb273273331f675a0a3ab49d9ea74bdfbd1c8b2cfeaff974f"
+    },
+    {
+      "path": "cases/C6/main.mp4",
+      "role": "observation_rgb",
+      "sha256": "9b9d1748db540358601a377625c287ed855d4818975a37cbb057f2e2801ee761"
+    },
+    {
+      "path": "cases/C6/side.mp4",
+      "role": "observation_rgb",
+      "sha256": "37d68489b2f6d0e9cc7691930263551668ffb7f282a547b00a975084d0b0231d"
+    },
+    {
+      "path": "cases/C6/storyboard.png",
+      "role": "observation_rgb",
+      "sha256": "a01a1f4ad3fe5fba972a51491de49d993cf07757f36989af0f24885f534e3936"
+    },
+    {
+      "path": "cases/D1/inputs.json",
+      "role": "public_controls_or_clock_metadata",
+      "sha256": "54c81b3cd9c316755019d31143be9eba028ae5e306e29e0c83cf9815856d5269"
+    },
+    {
+      "path": "cases/D1/main.mp4",
+      "role": "demonstration_rgb",
+      "sha256": "94f551113a71ab2e2fbc262f6190e29dba49907ec5dc3bdbe18f5e1c4984e97a"
+    },
+    {
+      "path": "cases/D1/side.mp4",
+      "role": "demonstration_rgb",
+      "sha256": "7a59157b1ae5508e9a416949f085a1bcb1a2f880d04b5c1e5be90cac4bc469d1"
+    },
+    {
+      "path": "cases/D1/storyboard.png",
+      "role": "demonstration_rgb",
+      "sha256": "9591e8dc3c24e1035ea96c12358c5e1088a36a13fab1ea6675cc0879ab7365cd"
+    },
+    {
+      "path": "cases/D2/inputs.json",
+      "role": "public_controls_or_clock_metadata",
+      "sha256": "0062ad8326f3cbea35600e092d59a9e5f59affd8d9fd944e00f144a4f9f0e896"
+    },
+    {
+      "path": "cases/D2/main.mp4",
+      "role": "demonstration_rgb",
+      "sha256": "50603cb01a41cab54de3b64a5df97c2b99d884eb6566a9898114989e1cdde2d9"
+    },
+    {
+      "path": "cases/D2/side.mp4",
+      "role": "demonstration_rgb",
+      "sha256": "444ed3bedde0885a0c9a50d3e1f829e61060806efb562017917e2daed4316faa"
+    },
+    {
+      "path": "cases/D2/storyboard.png",
+      "role": "demonstration_rgb",
+      "sha256": "7a0afd89e6f30b53092df05c46279e324fc00a1366ecacaf995b4def1bae5719"
+    },
+    {
+      "path": "cases/D3/inputs.json",
+      "role": "public_controls_or_clock_metadata",
+      "sha256": "aaed9ab882dbbe4f3472eb18db301882e20f1ad9f34618e8e72df2e57f62bce4"
+    },
+    {
+      "path": "cases/D3/main.mp4",
+      "role": "demonstration_rgb",
+      "sha256": "619da46eddabacd8c951a8fbb72cb23365b9e896fb5b141f2c832294c72713e7"
+    },
+    {
+      "path": "cases/D3/side.mp4",
+      "role": "demonstration_rgb",
+      "sha256": "d8c416ba916ce42bbee6ff2fda0ece11b5a4cab40d3058d18869e0024b15e8c8"
+    },
+    {
+      "path": "cases/D3/storyboard.png",
+      "role": "demonstration_rgb",
+      "sha256": "b4043a25777ffc10b44781a5287501fb7217399b2b86cbe8800e0b3445cf6946"
+    },
+    {
+      "path": "cases/D4/inputs.json",
+      "role": "public_controls_or_clock_metadata",
+      "sha256": "46f69913b81918f72dd7c93bd34d3b1bc899d071424888046757fc5730f27417"
+    },
+    {
+      "path": "cases/D4/main.mp4",
+      "role": "demonstration_rgb",
+      "sha256": "32fe7ce02ffea2138cb9118bb1d1e65f1514bcd1a4e5341196bf4662fe4ba596"
+    },
+    {
+      "path": "cases/D4/side.mp4",
+      "role": "demonstration_rgb",
+      "sha256": "56465c134d4ed341c827502f8af8c04e368be03bcc932b71a7587dda186d225a"
+    },
+    {
+      "path": "cases/D4/storyboard.png",
+      "role": "demonstration_rgb",
+      "sha256": "062c62c49f2532392543d4185c4738aba2ce706053fa0125906aee00018c7e08"
+    },
+    {
+      "path": "cases/D5/inputs.json",
+      "role": "public_controls_or_clock_metadata",
+      "sha256": "57f953bab90f1410f60e72a821709e5c196180fd9d6d63eeef48f6d6177efc64"
+    },
+    {
+      "path": "cases/D5/main.mp4",
+      "role": "demonstration_rgb",
+      "sha256": "835711b9a86dfb7b05821b79fa07780433a07d995318d704b30da6b24fc36bd8"
+    },
+    {
+      "path": "cases/D5/side.mp4",
+      "role": "demonstration_rgb",
+      "sha256": "d9c4b27a35b125afa9d99c21a5b9f774a4c99ad517c739b550f243eb1277e22a"
+    },
+    {
+      "path": "cases/D5/storyboard.png",
+      "role": "demonstration_rgb",
+      "sha256": "677e250e12161c13fe452a5ddde9bd2ab05a8b54f70433acb9bad8eb1e1b1cd9"
+    },
+    {
+      "path": "cases/D6/inputs.json",
+      "role": "public_controls_or_clock_metadata",
+      "sha256": "1eb4f906796ee15c486a6b1c249aa5b811b65e0a4f68c7b640e8f246fabe9199"
+    },
+    {
+      "path": "cases/D6/main.mp4",
+      "role": "demonstration_rgb",
+      "sha256": "6e5cc7d79e2806cfbc50b53e57c16552e4eeb6e6827f19cfbe8acb0a513359f4"
+    },
+    {
+      "path": "cases/D6/side.mp4",
+      "role": "demonstration_rgb",
+      "sha256": "60d019f11c826c2b5260fbb75c4495778447ae64b73dc1419f4b6f9985186957"
+    },
+    {
+      "path": "cases/D6/storyboard.png",
+      "role": "demonstration_rgb",
+      "sha256": "d3aa52306844fdaaed35c204982a9bb4677d6beb1a254ce64b9b39c428f68bb1"
+    },
+    {
+      "path": "cases/N1/inputs.json",
+      "role": "public_controls_or_clock_metadata",
+      "sha256": "d8a6e9e24307f53fe14d5edc0b94bc408a9b476f705f6f9b2360f6975e835758"
+    },
+    {
+      "path": "cases/N1/main.mp4",
+      "role": "observation_rgb",
+      "sha256": "e05d353af737c10b3ce975583e439967f8c47641389bd745713c99dae8505e44"
+    },
+    {
+      "path": "cases/N1/side.mp4",
+      "role": "observation_rgb",
+      "sha256": "35c7d32a7ee9618725dbcb250070a2a23b83dd8b559c5c16de524accc4fdc89a"
+    },
+    {
+      "path": "cases/N1/storyboard.png",
+      "role": "observation_rgb",
+      "sha256": "ca42b3a3ec8683d0d5319af2cab45abb506c3a6afa137f6750f55ac7fc6a7745"
+    },
+    {
+      "path": "cases/N2/inputs.json",
+      "role": "public_controls_or_clock_metadata",
+      "sha256": "1b15869683d2654238de7d0d25c87df74c425081612ea50ba464b5c04028a346"
+    },
+    {
+      "path": "cases/N2/main.mp4",
+      "role": "observation_rgb",
+      "sha256": "2f35982cd410c1a56fa3a456f5e88c0e5168ee31cd2ad00f8330ede4c24626ad"
+    },
+    {
+      "path": "cases/N2/side.mp4",
+      "role": "observation_rgb",
+      "sha256": "86bdec76d5f2676a973777250db5a854f79d6849ef076f6a70129b688ee38147"
+    },
+    {
+      "path": "cases/N2/storyboard.png",
+      "role": "observation_rgb",
+      "sha256": "5d95e0a1386638337a579c2c9c5659c17d195a1252ad8e1eb916517c12c27656"
+    },
+    {
+      "path": "cases/N3/inputs.json",
+      "role": "public_controls_or_clock_metadata",
+      "sha256": "172a95a51ce6529d628f52e1d799fbe6099b469c89eee4ca03f51fa7d3e548af"
+    },
+    {
+      "path": "cases/N3/main.mp4",
+      "role": "observation_rgb",
+      "sha256": "8303b3042c8febba08aa2586c1973495b7183a1616cc852aed52114c0d076971"
+    },
+    {
+      "path": "cases/N3/side.mp4",
+      "role": "observation_rgb",
+      "sha256": "1ac3933dd1b9f964ef837e379c38f4224f8e5803789030f76311e1ee565a11ab"
+    },
+    {
+      "path": "cases/N3/storyboard.png",
+      "role": "observation_rgb",
+      "sha256": "b8e5cce28da58c7c1ea1b8d7192ea3fcce76919ef8d6272783f02ef5829a8fbc"
+    },
+    {
+      "path": "cases/N4/inputs.json",
+      "role": "public_controls_or_clock_metadata",
+      "sha256": "89bd89ca81f261707f7e0ccafb33d823b1e26573aa236cd83d8cb106c84604b7"
+    },
+    {
+      "path": "cases/N4/main.mp4",
+      "role": "observation_rgb",
+      "sha256": "c52f4206511f312b61a47bf4b54f2e41526bbec658d9308b2ceec40ff7421a7d"
+    },
+    {
+      "path": "cases/N4/side.mp4",
+      "role": "observation_rgb",
+      "sha256": "2a48c5eb911860f1cb7204941120877b863450fbfab775587afc76cd4a34c1a7"
+    },
+    {
+      "path": "cases/N4/storyboard.png",
+      "role": "observation_rgb",
+      "sha256": "466a31271305276e4f737f3652e75b5610629bd30fdecad7514b034153a600e8"
+    },
+    {
+      "path": "cases/N5/inputs.json",
+      "role": "public_controls_or_clock_metadata",
+      "sha256": "e819896a817889efba083b45f1e3f2aaa495d49c8181940e7d9ac8c89200f207"
+    },
+    {
+      "path": "cases/N5/main.mp4",
+      "role": "observation_rgb",
+      "sha256": "707cd558dfbfb5374f50d921184d422cc9fedae61b060d8c97f4735724de45e2"
+    },
+    {
+      "path": "cases/N5/side.mp4",
+      "role": "observation_rgb",
+      "sha256": "da5e64a3eedbc82a6609c25d8a7722c86e26f1d37f3ce26b9d4cb35d91d52fb4"
+    },
+    {
+      "path": "cases/N5/storyboard.png",
+      "role": "observation_rgb",
+      "sha256": "e9f6d5f6d76045c32920283849af741d263605aae9dc01bd9df3f5933bb9d79a"
+    },
+    {
+      "path": "cases/N6/inputs.json",
+      "role": "public_controls_or_clock_metadata",
+      "sha256": "47b9812db6940df2feb563b3c9ebb274b27c30207aff36485650e35d7945a7dd"
+    },
+    {
+      "path": "cases/N6/main.mp4",
+      "role": "observation_rgb",
+      "sha256": "a3279eba14eec7dc2868394fdd9a79acee3acb440a28228922dcadfe17b49d26"
+    },
+    {
+      "path": "cases/N6/side.mp4",
+      "role": "observation_rgb",
+      "sha256": "8b316e96838e3f6c1d01ab678dacc18c0a556032665a50696cc27a00cccd0792"
+    },
+    {
+      "path": "cases/N6/storyboard.png",
+      "role": "observation_rgb",
+      "sha256": "aadc087fbbce3ef38be9912f611ed9fbe436a920949cc4398cb6ba9da185a558"
+    }
+  ],
+  "clocks": {
+    "physical": "quasistatic control increments; video fps is not material rate",
+    "output": "public frame indices; 40/80/120-step paths as declared",
+    "video": "rgb_frame_to_state_frame",
+    "history": "D demos complete; N/C prehistory RGB only; all known controls"
+  },
+  "coordinates": null,
+  "native_observation_metadata": {
+    "schema_version": 1,
+    "task_id": "D6.5",
+    "clocks": {
+      "physical": "quasistatic control increments; video fps is not material rate",
+      "output": "public frame indices; 40/80/120-step paths as declared",
+      "video": "rgb_frame_to_state_frame",
+      "history": "D demos complete; N/C prehistory RGB only; all known controls"
+    },
+    "private_references_included": false
+  },
+  "interpretation": "Only demos lists complete demonstrations; retain native roles for preparation/history and all other public observations.",
+  "private_references_included": false
+}

@@ -1,0 +1,1209 @@
+{
+  "interface": {
+    "accept_real_action_scalars": true,
+    "schema_version": "c3-interface-v2",
+    "task_id": "D8.2",
+    "profile": "d82-heavy-lift-offline-dev-v5",
+    "control_dt_s": 0.05,
+    "physics_dt_s": 0.001,
+    "physics_substeps": 50,
+    "batch_max_actions": 20,
+    "own_base_pose_instrument": false,
+    "action": {
+      "schema_version": "c3-action-v2",
+      "control_dt_s": 0.05,
+      "fields": [
+        {
+          "name": "pelvis_height_m",
+          "size": 1,
+          "low": [
+            0.66
+          ],
+          "high": [
+            0.79
+          ],
+          "unit": "m",
+          "description": "Own-body standing height target",
+          "rate_limit": 0.015,
+          "response_tau_s": null
+        },
+        {
+          "name": "pelvis_lean_rad",
+          "size": 2,
+          "low": [
+            -0.12,
+            -0.12
+          ],
+          "high": [
+            0.12,
+            0.12
+          ],
+          "unit": "rad",
+          "description": "Pelvis roll/pitch targets",
+          "rate_limit": 0.08,
+          "response_tau_s": null
+        },
+        {
+          "name": "support_shift_m",
+          "size": 2,
+          "low": [
+            -0.025,
+            -0.025
+          ],
+          "high": [
+            0.025,
+            0.025
+          ],
+          "unit": "m",
+          "description": "Support-centre xy offset about [0.035,0] m",
+          "rate_limit": 0.015,
+          "response_tau_s": null
+        },
+        {
+          "name": "upper_target_rad",
+          "size": 31,
+          "low": [
+            -2.618,
+            -0.52,
+            -0.52,
+            -3.0892,
+            -1.5882,
+            -2.618,
+            -1.0472,
+            -1.97222,
+            -1.61443,
+            -1.61443,
+            -1.0472,
+            -0.724312,
+            0.0,
+            -1.5708,
+            -1.74533,
+            -1.5708,
+            -1.74533,
+            -3.0892,
+            -2.2515,
+            -2.618,
+            -1.0472,
+            -1.97222,
+            -1.61443,
+            -1.61443,
+            -1.0472,
+            -1.0472,
+            -1.74533,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "high": [
+            2.618,
+            0.52,
+            0.52,
+            2.6704,
+            2.2515,
+            2.618,
+            2.0944,
+            1.97222,
+            1.61443,
+            1.61443,
+            1.0472,
+            1.0472,
+            1.74533,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            2.6704,
+            1.5882,
+            2.618,
+            2.0944,
+            1.97222,
+            1.61443,
+            1.61443,
+            1.0472,
+            0.724312,
+            0.0,
+            1.5708,
+            1.74533,
+            1.5708,
+            1.74533
+          ],
+          "unit": "rad",
+          "description": "waist_yaw_joint, waist_roll_joint, waist_pitch_joint, left_shoulder_pitch_joint, left_shoulder_roll_joint, left_shoulder_yaw_joint, left_elbow_joint, left_wrist_roll_joint, left_wrist_pitch_joint, left_wrist_yaw_joint, left_hand_thumb_0_joint, left_hand_thumb_1_joint, left_hand_thumb_2_joint, left_hand_middle_0_joint, left_hand_middle_1_joint, left_hand_index_0_joint, left_hand_index_1_joint, right_shoulder_pitch_joint, right_shoulder_roll_joint, right_shoulder_yaw_joint, right_elbow_joint, right_wrist_roll_joint, right_wrist_pitch_joint, right_wrist_yaw_joint, right_hand_thumb_0_joint, right_hand_thumb_1_joint, right_hand_thumb_2_joint, right_hand_index_0_joint, right_hand_index_1_joint, right_hand_middle_0_joint, right_hand_middle_1_joint",
+          "rate_limit": [
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0
+          ],
+          "response_tau_s": null
+        }
+      ],
+      "columns": [
+        "pelvis_height_m",
+        "pelvis_lean_rad[0]",
+        "pelvis_lean_rad[1]",
+        "support_shift_m[0]",
+        "support_shift_m[1]",
+        "upper_target_rad[0]",
+        "upper_target_rad[1]",
+        "upper_target_rad[2]",
+        "upper_target_rad[3]",
+        "upper_target_rad[4]",
+        "upper_target_rad[5]",
+        "upper_target_rad[6]",
+        "upper_target_rad[7]",
+        "upper_target_rad[8]",
+        "upper_target_rad[9]",
+        "upper_target_rad[10]",
+        "upper_target_rad[11]",
+        "upper_target_rad[12]",
+        "upper_target_rad[13]",
+        "upper_target_rad[14]",
+        "upper_target_rad[15]",
+        "upper_target_rad[16]",
+        "upper_target_rad[17]",
+        "upper_target_rad[18]",
+        "upper_target_rad[19]",
+        "upper_target_rad[20]",
+        "upper_target_rad[21]",
+        "upper_target_rad[22]",
+        "upper_target_rad[23]",
+        "upper_target_rad[24]",
+        "upper_target_rad[25]",
+        "upper_target_rad[26]",
+        "upper_target_rad[27]",
+        "upper_target_rad[28]",
+        "upper_target_rad[29]",
+        "upper_target_rad[30]"
+      ],
+      "semantics": "Targets address actuators with the published bounds, rate limits and response dynamics; they never set body poses directly. Out-of-range values are rejected (recoverable protocol error)."
+    },
+    "observation": {
+      "schema_version": "c3-observation-v2",
+      "units": "SI; angles in radians unless a unit says degrees; RGB only",
+      "instruments": {
+        "joint_position_rad": {
+          "size": 43,
+          "unit": "rad",
+          "kind": "float",
+          "description": "left_hip_pitch_joint, left_hip_roll_joint, left_hip_yaw_joint, left_knee_joint, left_ankle_pitch_joint, left_ankle_roll_joint, right_hip_pitch_joint, right_hip_roll_joint, right_hip_yaw_joint, right_knee_joint, right_ankle_pitch_joint, right_ankle_roll_joint, waist_yaw_joint, waist_roll_joint, waist_pitch_joint, left_shoulder_pitch_joint, left_shoulder_roll_joint, left_shoulder_yaw_joint, left_elbow_joint, left_wrist_roll_joint, left_wrist_pitch_joint, left_wrist_yaw_joint, left_hand_thumb_0_joint, left_hand_thumb_1_joint, left_hand_thumb_2_joint, left_hand_middle_0_joint, left_hand_middle_1_joint, left_hand_index_0_joint, left_hand_index_1_joint, right_shoulder_pitch_joint, right_shoulder_roll_joint, right_shoulder_yaw_joint, right_elbow_joint, right_wrist_roll_joint, right_wrist_pitch_joint, right_wrist_yaw_joint, right_hand_thumb_0_joint, right_hand_thumb_1_joint, right_hand_thumb_2_joint, right_hand_index_0_joint, right_hand_index_1_joint, right_hand_middle_0_joint, right_hand_middle_1_joint"
+        },
+        "joint_velocity_rad_s": {
+          "size": 43,
+          "unit": "rad/s",
+          "kind": "float",
+          "description": "Joint encoder rates, same order"
+        },
+        "pelvis_orientation_wxyz": {
+          "size": 4,
+          "unit": "unit quaternion",
+          "kind": "float",
+          "description": "Ideal IMU orientation in the initially calibrated world frame; no translational pose"
+        },
+        "pelvis_gyro_rad_s": {
+          "size": 3,
+          "unit": "rad/s",
+          "kind": "float",
+          "description": "Pelvis IMU local angular velocity"
+        },
+        "pelvis_accelerometer_m_s2": {
+          "size": 3,
+          "unit": "m/s^2",
+          "kind": "float",
+          "description": "Pelvis IMU local specific force, including support against gravity"
+        },
+        "foot_normal_force_N": {
+          "size": 2,
+          "unit": "N",
+          "kind": "float",
+          "description": "Left/right foot surface aggregate compressive contact force"
+        },
+        "wrist_wrench": {
+          "size": 12,
+          "unit": "N, N*m",
+          "kind": "float",
+          "description": "Left force xyz, torque xyz, right force xyz, torque xyz; wrist-yaw link frame; raw joint load including inertia/gravity"
+        },
+        "hand_touch_normal_force_N": {
+          "size": 16,
+          "unit": "N",
+          "kind": "float",
+          "description": "Left then right; aggregate normal force per local surface: wrist_yaw_link, hand_thumb_0_link, hand_thumb_1_link, hand_thumb_2_link, hand_index_0_link, hand_index_1_link, hand_middle_0_link, hand_middle_1_link"
+        },
+        "servo_target_rad": {
+          "size": 43,
+          "unit": "rad",
+          "kind": "float",
+          "description": "Current rate-limited joint targets"
+        },
+        "joint_effort_Nm": {
+          "size": 43,
+          "unit": "N*m",
+          "kind": "float",
+          "description": "Actuator effort estimate, encoder order"
+        }
+      },
+      "cameras": {
+        "head_left": {
+          "rgb": {
+            "dtype": "uint8",
+            "shape": [
+              480,
+              640,
+              3
+            ]
+          },
+          "depth_m": null,
+          "every_ticks": 4,
+          "sensor_rate_hz": 5.0,
+          "fields": [
+            "rgb",
+            "tick",
+            "time_s",
+            "fresh"
+          ],
+          "note": "tick/time_s are the frame time; fresh is true when rendered at this tick; intermediate observations of a batch carry no arrays (omitted: true)"
+        },
+        "head_right": {
+          "rgb": {
+            "dtype": "uint8",
+            "shape": [
+              480,
+              640,
+              3
+            ]
+          },
+          "depth_m": null,
+          "every_ticks": 4,
+          "sensor_rate_hz": 5.0,
+          "fields": [
+            "rgb",
+            "tick",
+            "time_s",
+            "fresh"
+          ],
+          "note": "tick/time_s are the frame time; fresh is true when rendered at this tick; intermediate observations of a batch carry no arrays (omitted: true)"
+        },
+        "wrist_left": {
+          "rgb": {
+            "dtype": "uint8",
+            "shape": [
+              240,
+              320,
+              3
+            ]
+          },
+          "depth_m": null,
+          "every_ticks": 4,
+          "sensor_rate_hz": 5.0,
+          "fields": [
+            "rgb",
+            "tick",
+            "time_s",
+            "fresh"
+          ],
+          "note": "tick/time_s are the frame time; fresh is true when rendered at this tick; intermediate observations of a batch carry no arrays (omitted: true)"
+        },
+        "wrist_right": {
+          "rgb": {
+            "dtype": "uint8",
+            "shape": [
+              240,
+              320,
+              3
+            ]
+          },
+          "depth_m": null,
+          "every_ticks": 4,
+          "sensor_rate_hz": 5.0,
+          "fields": [
+            "rgb",
+            "tick",
+            "time_s",
+            "fresh"
+          ],
+          "note": "tick/time_s are the frame time; fresh is true when rendered at this tick; intermediate observations of a batch carry no arrays (omitted: true)"
+        }
+      },
+      "lifecycle_fields": [
+        "schema_version",
+        "episode_id",
+        "tick",
+        "time_s",
+        "feedback",
+        "budget"
+      ],
+      "feedback": {
+        "terminated": "Always: current episode ended",
+        "can_continue": "Always: further forward actions allowed",
+        "success": "Optional: task_success",
+        "subgoals": "Optional: task_progress",
+        "termination_reason": "Generic task_ended unless task_failure_details enabled"
+      },
+      "sdk_reply_fields": [
+        "ok",
+        "error",
+        "terminal",
+        "observation",
+        "observations"
+      ]
+    },
+    "cameras": [
+      {
+        "name": "head_left",
+        "width": 640,
+        "height": 480,
+        "fovy_deg": 80.0,
+        "mount_body": "torso_link",
+        "every_ticks": 4,
+        "depth": false,
+        "description": "Rigid stereo head camera, 64 mm baseline, optical axis 55 degrees down from torso forward",
+        "intrinsics": {
+          "fx": 286.02086222261045,
+          "fy": 286.02086222261045,
+          "cx": 320.0,
+          "cy": 240.0,
+          "width": 640,
+          "height": 480,
+          "model": "pinhole, no distortion",
+          "depth": null
+        }
+      },
+      {
+        "name": "head_right",
+        "width": 640,
+        "height": 480,
+        "fovy_deg": 80.0,
+        "mount_body": "torso_link",
+        "every_ticks": 4,
+        "depth": false,
+        "description": "Rigid stereo head camera, 64 mm baseline, optical axis 55 degrees down from torso forward",
+        "intrinsics": {
+          "fx": 286.02086222261045,
+          "fy": 286.02086222261045,
+          "cx": 320.0,
+          "cy": 240.0,
+          "width": 640,
+          "height": 480,
+          "model": "pinhole, no distortion",
+          "depth": null
+        }
+      },
+      {
+        "name": "wrist_left",
+        "width": 320,
+        "height": 240,
+        "fovy_deg": 85.0,
+        "mount_body": "left_wrist_yaw_link",
+        "every_ticks": 4,
+        "depth": false,
+        "description": "Local wrist camera above the hand, looking 45 degrees down along local +x",
+        "intrinsics": {
+          "fx": 130.95702012831256,
+          "fy": 130.95702012831256,
+          "cx": 160.0,
+          "cy": 120.0,
+          "width": 320,
+          "height": 240,
+          "model": "pinhole, no distortion",
+          "depth": null
+        }
+      },
+      {
+        "name": "wrist_right",
+        "width": 320,
+        "height": 240,
+        "fovy_deg": 85.0,
+        "mount_body": "right_wrist_yaw_link",
+        "every_ticks": 4,
+        "depth": false,
+        "description": "Local wrist camera above the hand, looking 45 degrees down along local +x",
+        "intrinsics": {
+          "fx": 130.95702012831256,
+          "fy": 130.95702012831256,
+          "cx": 160.0,
+          "cy": 120.0,
+          "width": 320,
+          "height": 240,
+          "model": "pinhole, no distortion",
+          "depth": null
+        }
+      }
+    ],
+    "notes": [
+      "Fixed scene; final artifact is fixed action data. Read the current TASK and EVALUATION.",
+      "Feedback switches fixed by trusted run configuration. No runtime efficiency or total score.",
+      "Wall-clock development; rewind only when enabled; no policy API."
+    ]
+  },
+  "scene": {
+    "schema_version": "c3-scene-public-v1",
+    "task_id": "D8.2",
+    "robot": {
+      "model": "G1 with hands, pinned licensed asset",
+      "joint_names": [
+        "left_hip_pitch_joint",
+        "left_hip_roll_joint",
+        "left_hip_yaw_joint",
+        "left_knee_joint",
+        "left_ankle_pitch_joint",
+        "left_ankle_roll_joint",
+        "right_hip_pitch_joint",
+        "right_hip_roll_joint",
+        "right_hip_yaw_joint",
+        "right_knee_joint",
+        "right_ankle_pitch_joint",
+        "right_ankle_roll_joint",
+        "waist_yaw_joint",
+        "waist_roll_joint",
+        "waist_pitch_joint",
+        "left_shoulder_pitch_joint",
+        "left_shoulder_roll_joint",
+        "left_shoulder_yaw_joint",
+        "left_elbow_joint",
+        "left_wrist_roll_joint",
+        "left_wrist_pitch_joint",
+        "left_wrist_yaw_joint",
+        "left_hand_thumb_0_joint",
+        "left_hand_thumb_1_joint",
+        "left_hand_thumb_2_joint",
+        "left_hand_middle_0_joint",
+        "left_hand_middle_1_joint",
+        "left_hand_index_0_joint",
+        "left_hand_index_1_joint",
+        "right_shoulder_pitch_joint",
+        "right_shoulder_roll_joint",
+        "right_shoulder_yaw_joint",
+        "right_elbow_joint",
+        "right_wrist_roll_joint",
+        "right_wrist_pitch_joint",
+        "right_wrist_yaw_joint",
+        "right_hand_thumb_0_joint",
+        "right_hand_thumb_1_joint",
+        "right_hand_thumb_2_joint",
+        "right_hand_index_0_joint",
+        "right_hand_index_1_joint",
+        "right_hand_middle_0_joint",
+        "right_hand_middle_1_joint"
+      ],
+      "upper_joint_names": [
+        "waist_yaw_joint",
+        "waist_roll_joint",
+        "waist_pitch_joint",
+        "left_shoulder_pitch_joint",
+        "left_shoulder_roll_joint",
+        "left_shoulder_yaw_joint",
+        "left_elbow_joint",
+        "left_wrist_roll_joint",
+        "left_wrist_pitch_joint",
+        "left_wrist_yaw_joint",
+        "left_hand_thumb_0_joint",
+        "left_hand_thumb_1_joint",
+        "left_hand_thumb_2_joint",
+        "left_hand_middle_0_joint",
+        "left_hand_middle_1_joint",
+        "left_hand_index_0_joint",
+        "left_hand_index_1_joint",
+        "right_shoulder_pitch_joint",
+        "right_shoulder_roll_joint",
+        "right_shoulder_yaw_joint",
+        "right_elbow_joint",
+        "right_wrist_roll_joint",
+        "right_wrist_pitch_joint",
+        "right_wrist_yaw_joint",
+        "right_hand_thumb_0_joint",
+        "right_hand_thumb_1_joint",
+        "right_hand_thumb_2_joint",
+        "right_hand_index_0_joint",
+        "right_hand_index_1_joint",
+        "right_hand_middle_0_joint",
+        "right_hand_middle_1_joint"
+      ],
+      "leg_owner": "standing controller",
+      "upper_owner": "agent",
+      "floating_base": true,
+      "external_assistance": false,
+      "standing": {
+        "input": "joint encoders and ideal pelvis IMU orientation/angular velocity",
+        "height_range_m": [
+          0.66,
+          0.79
+        ],
+        "support_center_m": [
+          0.035,
+          0
+        ],
+        "shift_range_m": [
+          -0.025,
+          0.025
+        ],
+        "lean_range_rad": [
+          -0.12,
+          0.12
+        ],
+        "method": "Robot-only leg IK maintains initial foot references and own-body COM target; bounded IMU ankle correction. No object input or arm commands.",
+        "base_motion": "Pelvis is free and may translate as upper posture changes; support_shift is a COM reference offset, not a pelvis translation command. Targets are not measured pose.",
+        "ankle_feedback": {
+          "angle_gain": 0.7,
+          "angular_rate_gain": 0.12,
+          "maximum_correction_rad": 0.16
+        },
+        "reset": "Reset physics, servo targets, reference IK seed, COM reference, stance ramps and scoring state together"
+      }
+    },
+    "load": {
+      "mass_kg": 4.0,
+      "dimensions_m": [
+        0.18,
+        0.3,
+        0.18
+      ],
+      "com_offset_range_m": [
+        [
+          -0.0,
+          0.0
+        ],
+        [
+          -0.03,
+          0.03
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "friction": [
+        0.8,
+        0.005,
+        0.0001
+      ],
+      "actual_offset": "Fixed in this scene; not disclosed"
+    },
+    "fixtures": {
+      "world_fixed": true,
+      "collisions": true,
+      "platform_top_m": 0.65,
+      "platform_x_range_m": [
+        0.215,
+        0.73
+      ],
+      "integrated_rack": true,
+      "robot_fixture_contact_allowed": true,
+      "shelf_top_m": 1.0,
+      "shelf_front_m": 0.4,
+      "shelf_depth_m": 0.36,
+      "shelf_width_m": 0.72,
+      "front_lip_height_m": 0.025,
+      "front_lip_depth_m": 0.016
+    },
+    "physics": {
+      "engine": "MuJoCo 3.3.2",
+      "timestep_s": 0.001,
+      "cone": "elliptic",
+      "impratio": 10
+    },
+    "terminal_conditions": [
+      {
+        "name": "fallen",
+        "rule": "Pelvis below 0.45 m; finish current control action then stop. Earned points retained."
+      },
+      {
+        "name": "numerical_failure",
+        "rule": "Invalid infrastructure; no partial action committed; rewind/reset required."
+      }
+    ],
+    "subgoals": [
+      {
+        "name": "lifted",
+        "weight": 1,
+        "points": 20,
+        "fraction": false
+      },
+      {
+        "name": "placed",
+        "weight": 1,
+        "points": 20,
+        "fraction": false
+      },
+      {
+        "name": "released_stable",
+        "weight": 1,
+        "points": 20,
+        "fraction": false
+      }
+    ],
+    "scoring": {
+      "id": "d82-historical-r300-20261101",
+      "formula": "60*P + 40*G*min(1,300/max(N,1))",
+      "subgoals": [
+        {
+          "name": "lifted",
+          "weight": 1,
+          "points": 20,
+          "fraction": false
+        },
+        {
+          "name": "placed",
+          "weight": 1,
+          "points": 20,
+          "fraction": false
+        },
+        {
+          "name": "released_stable",
+          "weight": 1,
+          "points": 20,
+          "fraction": false
+        }
+      ],
+      "reference_ticks": 300,
+      "exponent_k": 1.0,
+      "completion_max": 60.0,
+      "success_bonus": 0.0,
+      "efficiency_max": 40.0,
+      "window_samples": 21,
+      "window_seconds": 1.0,
+      "control_dt_s": 0.05,
+      "stage_credit": "Historical milestones on the current effective branch; reset clears and rewind restores history.",
+      "success": "All milestones earned AND eligible branch AND current full stable terminal window.",
+      "reference_status": "R=300 is an efficiency target, not a demonstrated optimal solution.",
+      "thresholds": {
+        "control_dt_s": 0.05,
+        "physics_dt_s": 0.001,
+        "lift_clearance_m": 0.015,
+        "lift_seconds": 0.5,
+        "carry_x_min": 0.1,
+        "carry_x_max": 0.8,
+        "carry_y_abs_max": 0.4,
+        "carry_speed_m_s": 0.3,
+        "target_x_min": 0.418,
+        "target_x_max": 0.758,
+        "target_y_abs_max": 0.358,
+        "box_height_error_m": 0.003,
+        "box_tilt_rad": 0.15,
+        "shelf_weight_fraction": 0.8,
+        "box_speed_m_s": 0.02,
+        "box_spin_rad_s": 0.1,
+        "hand_gap_m": 0.015,
+        "pelvis_tilt_rad": 0.12,
+        "base_speed_m_s": 0.03,
+        "base_spin_rad_s": 0.15,
+        "window_samples": 21,
+        "foot_distance_m": 0.03,
+        "foot_duration_s": 0.1,
+        "fallen_height_m": 0.45,
+        "reference_ticks": 300,
+        "final_max_ticks": 6000,
+        "active_seconds": 6000,
+        "replay_seconds": 1800
+      }
+    },
+    "status": "engineering candidate; qualification incomplete",
+    "interface": {
+      "accept_real_action_scalars": true,
+      "schema_version": "c3-interface-v2",
+      "task_id": "D8.2",
+      "profile": "d82-heavy-lift-offline-dev-v5",
+      "control_dt_s": 0.05,
+      "physics_dt_s": 0.001,
+      "physics_substeps": 50,
+      "batch_max_actions": 20,
+      "own_base_pose_instrument": false,
+      "action": {
+        "schema_version": "c3-action-v2",
+        "control_dt_s": 0.05,
+        "fields": [
+          {
+            "name": "pelvis_height_m",
+            "size": 1,
+            "low": [
+              0.66
+            ],
+            "high": [
+              0.79
+            ],
+            "unit": "m",
+            "description": "Own-body standing height target",
+            "rate_limit": 0.015,
+            "response_tau_s": null
+          },
+          {
+            "name": "pelvis_lean_rad",
+            "size": 2,
+            "low": [
+              -0.12,
+              -0.12
+            ],
+            "high": [
+              0.12,
+              0.12
+            ],
+            "unit": "rad",
+            "description": "Pelvis roll/pitch targets",
+            "rate_limit": 0.08,
+            "response_tau_s": null
+          },
+          {
+            "name": "support_shift_m",
+            "size": 2,
+            "low": [
+              -0.025,
+              -0.025
+            ],
+            "high": [
+              0.025,
+              0.025
+            ],
+            "unit": "m",
+            "description": "Support-centre xy offset about [0.035,0] m",
+            "rate_limit": 0.015,
+            "response_tau_s": null
+          },
+          {
+            "name": "upper_target_rad",
+            "size": 31,
+            "low": [
+              -2.618,
+              -0.52,
+              -0.52,
+              -3.0892,
+              -1.5882,
+              -2.618,
+              -1.0472,
+              -1.97222,
+              -1.61443,
+              -1.61443,
+              -1.0472,
+              -0.724312,
+              0.0,
+              -1.5708,
+              -1.74533,
+              -1.5708,
+              -1.74533,
+              -3.0892,
+              -2.2515,
+              -2.618,
+              -1.0472,
+              -1.97222,
+              -1.61443,
+              -1.61443,
+              -1.0472,
+              -1.0472,
+              -1.74533,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "high": [
+              2.618,
+              0.52,
+              0.52,
+              2.6704,
+              2.2515,
+              2.618,
+              2.0944,
+              1.97222,
+              1.61443,
+              1.61443,
+              1.0472,
+              1.0472,
+              1.74533,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              2.6704,
+              1.5882,
+              2.618,
+              2.0944,
+              1.97222,
+              1.61443,
+              1.61443,
+              1.0472,
+              0.724312,
+              0.0,
+              1.5708,
+              1.74533,
+              1.5708,
+              1.74533
+            ],
+            "unit": "rad",
+            "description": "waist_yaw_joint, waist_roll_joint, waist_pitch_joint, left_shoulder_pitch_joint, left_shoulder_roll_joint, left_shoulder_yaw_joint, left_elbow_joint, left_wrist_roll_joint, left_wrist_pitch_joint, left_wrist_yaw_joint, left_hand_thumb_0_joint, left_hand_thumb_1_joint, left_hand_thumb_2_joint, left_hand_middle_0_joint, left_hand_middle_1_joint, left_hand_index_0_joint, left_hand_index_1_joint, right_shoulder_pitch_joint, right_shoulder_roll_joint, right_shoulder_yaw_joint, right_elbow_joint, right_wrist_roll_joint, right_wrist_pitch_joint, right_wrist_yaw_joint, right_hand_thumb_0_joint, right_hand_thumb_1_joint, right_hand_thumb_2_joint, right_hand_index_0_joint, right_hand_index_1_joint, right_hand_middle_0_joint, right_hand_middle_1_joint",
+            "rate_limit": [
+              1.5,
+              1.5,
+              1.5,
+              1.5,
+              1.5,
+              1.5,
+              1.5,
+              1.5,
+              1.5,
+              1.5,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              1.5,
+              1.5,
+              1.5,
+              1.5,
+              1.5,
+              1.5,
+              1.5,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0
+            ],
+            "response_tau_s": null
+          }
+        ],
+        "columns": [
+          "pelvis_height_m",
+          "pelvis_lean_rad[0]",
+          "pelvis_lean_rad[1]",
+          "support_shift_m[0]",
+          "support_shift_m[1]",
+          "upper_target_rad[0]",
+          "upper_target_rad[1]",
+          "upper_target_rad[2]",
+          "upper_target_rad[3]",
+          "upper_target_rad[4]",
+          "upper_target_rad[5]",
+          "upper_target_rad[6]",
+          "upper_target_rad[7]",
+          "upper_target_rad[8]",
+          "upper_target_rad[9]",
+          "upper_target_rad[10]",
+          "upper_target_rad[11]",
+          "upper_target_rad[12]",
+          "upper_target_rad[13]",
+          "upper_target_rad[14]",
+          "upper_target_rad[15]",
+          "upper_target_rad[16]",
+          "upper_target_rad[17]",
+          "upper_target_rad[18]",
+          "upper_target_rad[19]",
+          "upper_target_rad[20]",
+          "upper_target_rad[21]",
+          "upper_target_rad[22]",
+          "upper_target_rad[23]",
+          "upper_target_rad[24]",
+          "upper_target_rad[25]",
+          "upper_target_rad[26]",
+          "upper_target_rad[27]",
+          "upper_target_rad[28]",
+          "upper_target_rad[29]",
+          "upper_target_rad[30]"
+        ],
+        "semantics": "Targets address actuators with the published bounds, rate limits and response dynamics; they never set body poses directly. Out-of-range values are rejected (recoverable protocol error)."
+      },
+      "observation": {
+        "schema_version": "c3-observation-v2",
+        "units": "SI; angles in radians unless a unit says degrees; RGB only",
+        "instruments": {
+          "joint_position_rad": {
+            "size": 43,
+            "unit": "rad",
+            "kind": "float",
+            "description": "left_hip_pitch_joint, left_hip_roll_joint, left_hip_yaw_joint, left_knee_joint, left_ankle_pitch_joint, left_ankle_roll_joint, right_hip_pitch_joint, right_hip_roll_joint, right_hip_yaw_joint, right_knee_joint, right_ankle_pitch_joint, right_ankle_roll_joint, waist_yaw_joint, waist_roll_joint, waist_pitch_joint, left_shoulder_pitch_joint, left_shoulder_roll_joint, left_shoulder_yaw_joint, left_elbow_joint, left_wrist_roll_joint, left_wrist_pitch_joint, left_wrist_yaw_joint, left_hand_thumb_0_joint, left_hand_thumb_1_joint, left_hand_thumb_2_joint, left_hand_middle_0_joint, left_hand_middle_1_joint, left_hand_index_0_joint, left_hand_index_1_joint, right_shoulder_pitch_joint, right_shoulder_roll_joint, right_shoulder_yaw_joint, right_elbow_joint, right_wrist_roll_joint, right_wrist_pitch_joint, right_wrist_yaw_joint, right_hand_thumb_0_joint, right_hand_thumb_1_joint, right_hand_thumb_2_joint, right_hand_index_0_joint, right_hand_index_1_joint, right_hand_middle_0_joint, right_hand_middle_1_joint"
+          },
+          "joint_velocity_rad_s": {
+            "size": 43,
+            "unit": "rad/s",
+            "kind": "float",
+            "description": "Joint encoder rates, same order"
+          },
+          "pelvis_orientation_wxyz": {
+            "size": 4,
+            "unit": "unit quaternion",
+            "kind": "float",
+            "description": "Ideal IMU orientation in the initially calibrated world frame; no translational pose"
+          },
+          "pelvis_gyro_rad_s": {
+            "size": 3,
+            "unit": "rad/s",
+            "kind": "float",
+            "description": "Pelvis IMU local angular velocity"
+          },
+          "pelvis_accelerometer_m_s2": {
+            "size": 3,
+            "unit": "m/s^2",
+            "kind": "float",
+            "description": "Pelvis IMU local specific force, including support against gravity"
+          },
+          "foot_normal_force_N": {
+            "size": 2,
+            "unit": "N",
+            "kind": "float",
+            "description": "Left/right foot surface aggregate compressive contact force"
+          },
+          "wrist_wrench": {
+            "size": 12,
+            "unit": "N, N*m",
+            "kind": "float",
+            "description": "Left force xyz, torque xyz, right force xyz, torque xyz; wrist-yaw link frame; raw joint load including inertia/gravity"
+          },
+          "hand_touch_normal_force_N": {
+            "size": 16,
+            "unit": "N",
+            "kind": "float",
+            "description": "Left then right; aggregate normal force per local surface: wrist_yaw_link, hand_thumb_0_link, hand_thumb_1_link, hand_thumb_2_link, hand_index_0_link, hand_index_1_link, hand_middle_0_link, hand_middle_1_link"
+          },
+          "servo_target_rad": {
+            "size": 43,
+            "unit": "rad",
+            "kind": "float",
+            "description": "Current rate-limited joint targets"
+          },
+          "joint_effort_Nm": {
+            "size": 43,
+            "unit": "N*m",
+            "kind": "float",
+            "description": "Actuator effort estimate, encoder order"
+          }
+        },
+        "cameras": {
+          "head_left": {
+            "rgb": {
+              "dtype": "uint8",
+              "shape": [
+                480,
+                640,
+                3
+              ]
+            },
+            "depth_m": null,
+            "every_ticks": 4,
+            "sensor_rate_hz": 5.0,
+            "fields": [
+              "rgb",
+              "tick",
+              "time_s",
+              "fresh"
+            ],
+            "note": "tick/time_s are the frame time; fresh is true when rendered at this tick; intermediate observations of a batch carry no arrays (omitted: true)"
+          },
+          "head_right": {
+            "rgb": {
+              "dtype": "uint8",
+              "shape": [
+                480,
+                640,
+                3
+              ]
+            },
+            "depth_m": null,
+            "every_ticks": 4,
+            "sensor_rate_hz": 5.0,
+            "fields": [
+              "rgb",
+              "tick",
+              "time_s",
+              "fresh"
+            ],
+            "note": "tick/time_s are the frame time; fresh is true when rendered at this tick; intermediate observations of a batch carry no arrays (omitted: true)"
+          },
+          "wrist_left": {
+            "rgb": {
+              "dtype": "uint8",
+              "shape": [
+                240,
+                320,
+                3
+              ]
+            },
+            "depth_m": null,
+            "every_ticks": 4,
+            "sensor_rate_hz": 5.0,
+            "fields": [
+              "rgb",
+              "tick",
+              "time_s",
+              "fresh"
+            ],
+            "note": "tick/time_s are the frame time; fresh is true when rendered at this tick; intermediate observations of a batch carry no arrays (omitted: true)"
+          },
+          "wrist_right": {
+            "rgb": {
+              "dtype": "uint8",
+              "shape": [
+                240,
+                320,
+                3
+              ]
+            },
+            "depth_m": null,
+            "every_ticks": 4,
+            "sensor_rate_hz": 5.0,
+            "fields": [
+              "rgb",
+              "tick",
+              "time_s",
+              "fresh"
+            ],
+            "note": "tick/time_s are the frame time; fresh is true when rendered at this tick; intermediate observations of a batch carry no arrays (omitted: true)"
+          }
+        },
+        "lifecycle_fields": [
+          "schema_version",
+          "episode_id",
+          "tick",
+          "time_s",
+          "feedback",
+          "budget"
+        ],
+        "feedback": {
+          "terminated": "Always: current episode ended",
+          "can_continue": "Always: further forward actions allowed",
+          "success": "Optional: task_success",
+          "subgoals": "Optional: task_progress",
+          "termination_reason": "Generic task_ended unless task_failure_details enabled"
+        },
+        "sdk_reply_fields": [
+          "ok",
+          "error",
+          "terminal",
+          "observation",
+          "observations"
+        ]
+      },
+      "cameras": [
+        {
+          "name": "head_left",
+          "width": 640,
+          "height": 480,
+          "fovy_deg": 80.0,
+          "mount_body": "torso_link",
+          "every_ticks": 4,
+          "depth": false,
+          "description": "Rigid stereo head camera, 64 mm baseline, optical axis 55 degrees down from torso forward",
+          "intrinsics": {
+            "fx": 286.02086222261045,
+            "fy": 286.02086222261045,
+            "cx": 320.0,
+            "cy": 240.0,
+            "width": 640,
+            "height": 480,
+            "model": "pinhole, no distortion",
+            "depth": null
+          }
+        },
+        {
+          "name": "head_right",
+          "width": 640,
+          "height": 480,
+          "fovy_deg": 80.0,
+          "mount_body": "torso_link",
+          "every_ticks": 4,
+          "depth": false,
+          "description": "Rigid stereo head camera, 64 mm baseline, optical axis 55 degrees down from torso forward",
+          "intrinsics": {
+            "fx": 286.02086222261045,
+            "fy": 286.02086222261045,
+            "cx": 320.0,
+            "cy": 240.0,
+            "width": 640,
+            "height": 480,
+            "model": "pinhole, no distortion",
+            "depth": null
+          }
+        },
+        {
+          "name": "wrist_left",
+          "width": 320,
+          "height": 240,
+          "fovy_deg": 85.0,
+          "mount_body": "left_wrist_yaw_link",
+          "every_ticks": 4,
+          "depth": false,
+          "description": "Local wrist camera above the hand, looking 45 degrees down along local +x",
+          "intrinsics": {
+            "fx": 130.95702012831256,
+            "fy": 130.95702012831256,
+            "cx": 160.0,
+            "cy": 120.0,
+            "width": 320,
+            "height": 240,
+            "model": "pinhole, no distortion",
+            "depth": null
+          }
+        },
+        {
+          "name": "wrist_right",
+          "width": 320,
+          "height": 240,
+          "fovy_deg": 85.0,
+          "mount_body": "right_wrist_yaw_link",
+          "every_ticks": 4,
+          "depth": false,
+          "description": "Local wrist camera above the hand, looking 45 degrees down along local +x",
+          "intrinsics": {
+            "fx": 130.95702012831256,
+            "fy": 130.95702012831256,
+            "cx": 160.0,
+            "cy": 120.0,
+            "width": 320,
+            "height": 240,
+            "model": "pinhole, no distortion",
+            "depth": null
+          }
+        }
+      ],
+      "notes": [
+        "Fixed scene; final artifact is fixed action data. Read the current TASK and EVALUATION.",
+        "Feedback switches fixed by trusted run configuration. No runtime efficiency or total score.",
+        "Wall-clock development; rewind only when enabled; no policy API."
+      ]
+    },
+    "task": "Lift the 4 kg box, place it on the upper shelf, then withdraw both hands and keep box and robot stable. Three historical stages earn partial credit; pursue full success with fewer actions.",
+    "violations": {
+      "feet": "Each foot separately: >30 mm horizontal displacement or upward motion for >=0.1 s; branch ineligible, earned stages retained, further actions allowed.",
+      "grip_loss": "Recoverable; no permanent penalty."
+    },
+    "visual_revision": "packing-station-r4-rack-finish",
+    "profile": "d82-heavy-lift-offline-dev-v5",
+    "feedback_defaults": {
+      "task_success": true,
+      "task_progress": false,
+      "task_failure_details": false,
+      "allow_rewind": true
+    },
+    "protocol": "d8-fixed-actions-v1"
+  }
+}

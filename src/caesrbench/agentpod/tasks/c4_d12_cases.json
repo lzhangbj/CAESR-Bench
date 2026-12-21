@@ -1,0 +1,28 @@
+{
+  "directory": ".cache/harbor/agentpod/c4-private/d12-cases-v3",
+  "schema": "caesrbench-agentpod/c4-d12-case-tables/1",
+  "selection": "uniform-rejection-v1",
+  "tables": {
+    "D12.1": {
+      "file": "D12.1.json",
+      "sha256": "d2e1536a2e327da953b175afb8e223c44d6927d0db07999043111b58f4236d62"
+    },
+    "D12.2": {
+      "file": "D12.2.json",
+      "sha256": "042dea42b03216e21d6c7e1d903dca15bf9719ed92bbd1f922983fed45706e4a"
+    },
+    "D12.3": {
+      "file": "D12.3.json",
+      "sha256": "b182fd53416f74df0c55d11fb244da3e29d8b9308e2f6fdad65933b45cc7d0db"
+    },
+    "D12.4": {
+      "file": "D12.4.json",
+      "sha256": "0e34c4dbcbc20a4c89a7f8ef779d810f4442c4ad86bb52fd6aaf562ffad1b465"
+    },
+    "D12.5": {
+      "file": "D12.5.json",
+      "sha256": "bfd5d2423901eda2ce5447187ed2338cf74c8c9896d1b48d286fdc0c8daa02ee"
+    }
+  },
+  "tag": "v3"
+}

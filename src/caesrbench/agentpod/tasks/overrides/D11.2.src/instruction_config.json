@@ -1,0 +1,26 @@
+{
+  "version": "c4-instructions-v1",
+  "task_id": "D11.2",
+  "title": "D11.2 \u2014 Dual-arm rectangular insertion: match the hidden world",
+  "supplied": "The complete executable public simulator source (`/public/src/caesrbench/tasks/d11_2_insertion/`), geometry/assets, actuator laws, initial state and camera calibration are supplied. interface.json describes the controls and observations. A separately isolated changed world is available through the task FileClient. Target values, files and internal state are private.",
+  "boundaries": "The robots, their controls, the cameras, the initial state and the numerical integration settings are the same in the hidden world. Workpiece mass/inertia follow geometry and public material density. The hidden world is built by the same code with some numbers changed.",
+  "interface_sections": [
+    {
+      "title": "Physical interaction and observations",
+      "text": "### Controls and observations\n\nEach action is 16 numbers: left q1..q7 (radians), left total jaw opening (metres),\nright q1..q7, right total jaw opening. Use the bounds and initial command in `interface.json`.\nOne action advances 1/30 s through forty fixed 1/1200 s physics steps. Joint reference\nslew is limited to 0.8 rad/s; total jaw-opening slew to 0.06 m/s. Arm drive limits\nare [87,87,87,87,12,12,12] N m and each finger drive limit is 30 N.\nObjects are held through finite contact forces; they are not attached to the hands.\n\nEvery observation holds three simultaneous RGB images: `overview`, `left_gripper`,\n`right_gripper`, each 800x600. The overview is fixed; the two wrist-camera mounts are\nfixed in their corresponding hand frames. All surfaces remain opaque and ordinary\nocclusion applies. No measured joint state, contact force, touch, success indicator,\ndepth, object pose or measured moving-camera extrinsics are returned. `applied_target`\nis the slew-limited command, calculated from command history, not measured motion.\nThe simulator pauses between control calls. `observe()` and time queries do not advance it.\n\n`control.inverse_kinematics(model, arm, position_m, rotation, guess)` is a public\nrobot-only numerical utility for your local model. It takes a desired grasp-site pose\nand seven seed joint angles. It does not inspect or move the target. No grasping,\ninsertion or identification routine is supplied.\n\n### Local and target clients\n\nRun a local service of the package in the current Python path with:\n`python -m caesrbench.tasks.d11_2_insertion.service`\nConnect with `caesrbench.tasks.d11_2_insertion.client.Client(url)`.\nFor the isolated live target use `caesrbench.tasks.d11_2_insertion.file_client.FileClient()`.\nBoth clients provide `observe`, `step`, `execute`, `get_time`, `time_left`,\n`end_episode`, and `finish`. Call `observe()` first to synchronize episode/tick guards.\n`execute` accepts 1..20 actions and returns only the final executed state's observation.\nThe client handles request IDs; retry timed-out requests with the same ID and payload.\nDo not submit a new ID to repeat an uncertain action. Old IDs cannot execute again.\n\nHidden reset is disabled, including after end_episode. Local World/service reset remains available.\nRewind, state injection and target editing are forbidden at the service boundary.\nDrops and unsuccessful contacts do not produce labels or automatically stop the episode.\n\nResponses are published as soon as simulation, rendering, encoding and packet writing complete. No artificial minimum response delay is added. Transport and all computation consume the existing wall-clock deadline. Infrastructure failures are reported separately; retries do not renew the deadline. The current whole-request compute ceilings are specified in the request-limit section above. No private rendering timings or PNG text metadata are provided."
+    }
+  ],
+  "quickstart": "from caesrbench.tasks.d11_2_insertion.file_client import FileClient\nclient = FileClient()\nreply = client.observe()  # live target; choose subsequent experiments yourself",
+  "evidence_sources": [
+    "interface.json"
+  ],
+  "samples": 8,
+  "response_release": "immediate-v1",
+  "response_compute_policy": "request-60s-v1",
+  "interaction_policy": "c4-hidden-no-reset-v1",
+  "optimization_guidance": "c4-optimization-v2",
+  "development_seconds": 3600,
+  "scoring_disclosure": "c4-source-trial-v1",
+  "module": "d11_2_insertion",
+  "submission_path": "/work/submission/sim/"
+}

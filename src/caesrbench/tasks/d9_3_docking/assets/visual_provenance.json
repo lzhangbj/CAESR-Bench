@@ -1,0 +1,13 @@
+{
+  "version": "realism-20261030",
+  "geometry": "Original synthetic task geometry; visual_assembly.py adds manufactured rings, fitted blanket meshes and rigid-body details. Not flight CAD or an IDSS implementation.",
+  "textures": "Original deterministic procedural maps generated offline by scripts/d9_3_docking/bake_realism.py, seed 9306. No downloaded image is used as simulator texture.",
+  "reflection": "Authored 256x128 RGBE orbital reflection field, approximating a broad Earth-facing source; not a photograph or astronomical simulation.",
+  "references": [
+    "https://www.nasa.gov/missions/station/meet-the-international-docking-adapter/",
+    "https://www.nasa.gov/image-article/spacewalkers-successfully-install-new-docking-adapter-commercial-crew-flights/",
+    "https://www.nasa.gov/blogs/spacestation/2024/11/05/dragon-approaching-station-on-31st-cargo-mission/",
+    "https://www.esa.int/Enabling_Support/Space_Engineering_Technology/Thermal_Control"
+  ],
+  "scope": "Visual inspiration only. Existing dynamics, task rules, fiducials and camera calibration retained."
+}

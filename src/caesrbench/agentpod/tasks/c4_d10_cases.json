@@ -1,0 +1,27 @@
+{
+  "cases": 1,
+  "directory": ".cache/harbor/agentpod/c4-private/d10-v4",
+  "schema": "caesrbench-agentpod/c4-d10-v2/1",
+  "tasks": {
+    "D10.1": {
+      "case": 1,
+      "release_sha256": "7d47f19a7a830c2deeaf7c6575b1eb5b940cc0fcfa81e77d934188ee62eaf803"
+    },
+    "D10.2": {
+      "case": 3,
+      "release_sha256": "bb95a2c3ebb01ad218cf1d089a237724d2ef2b12ea99ef1d7e8bcb6b8552ef46"
+    },
+    "D10.3": {
+      "case": 3,
+      "release_sha256": "3874a6cede880ba63f11c664b29823a2db391fa993fb6c17b1aa9582a1325199"
+    },
+    "D10.4": {
+      "case": 1,
+      "release_sha256": "2a35ee4b1f811d26a4be8bf867d7db4f18068b905c8197bb3e2fc1a96a400ada"
+    },
+    "D10.5": {
+      "case": 3,
+      "release_sha256": "4a11d46090eaa9e0166439ef8312004f1fe987fbd21c634be2e0519af4730bc2"
+    }
+  }
+}

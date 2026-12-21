@@ -1,0 +1,34 @@
+{
+  "version": "c4-instructions-v1",
+  "task_id": "D11.5",
+  "title": "D11.5 — Make the simulator reproduce the changed rigid-object world",
+  "source_prompt_sha256": "1a86fb111156d309b5b62afff37f449148e0af641325559d1ed9ef121be370b9",
+  "supplied": "The complete executable original world (its source under\n`/public/src/caesrbench/tasks/d11_5_rigid_object/`), geometry/assets, actuator laws, initial state\nand camera calibration are supplied. interface.json describes the controls and observations. A\nseparately isolated changed world is available through the task FileClient. Its files and\ninternal state are private. The changed world starts from the same initial state as the original\nsimulator (the `INITIAL` state in `model.py`).",
+  "boundaries": "The changes are among the numeric physical quantities of the model. The MuJoCo version, time\nstep, integrator and solver settings, the form of the contact equations, the robot and its\nactuators, the cameras, the scene layout and the initial state are not changed.\nDo not infer continuous-time or ideal point-contact dynamics in place of the supplied numerical\nmodel.",
+  "interface_sections": [
+    {
+      "title": "Physical interaction and observations",
+      "text": "Use `caesrbench.tasks.d11_5_rigid_object.file_client.FileClient` to access the\nisolated target. The client reaches the target directly over the network.\nOne outstanding request at a time is supported.\n\n```python\nfrom caesrbench.tasks.d11_5_rigid_object.file_client import FileClient\nclient = FileClient(timeout=120)\nreply = client.observe()\ntop_rgb = reply['observation']['cameras']['top']['rgb']\n# Choose your own seven joint position commands and gripper aperture.\naction = reply['observation']['applied_target']\nreply = client.step(action)\n```\n\nAn action is eight numbers: seven joint targets in radians, followed by full\nfinger aperture in metres, between 0 and 0.08. Joint bounds are `joint_command_bounds_rad` in interface.json.\nEach action advances exactly 50 steps of 0.001 seconds (0.05 simulated seconds).\nThe finite position actuators and the contacts determine motion. Commands\ndo not set object poses, object forces, actual joint angles or grasp success.\n\n`observe()`, `step(action)`, `execute(actions)`, `get_time()` and\n`finish()` are supported. An execute batch has 1–100 actions and returns only\nthe final two-camera image pair. Invalid batches are rejected before execution.\nNo automatic early stop occurs on slip, drop, collision or workspace exit.\nHidden reset and rewind are unavailable. Local hypotheses may still reset. `finish()` ends target interaction; use the\nsubmission mechanism to freeze your answer.\n\nEach response provides fixed top/oblique RGB (960×720), command-derived tick,\nsimulated time and applied command, plus episode/action accounting. No actual\njoint state, object pose/velocity, depth, contact forces or success labels are\nreturned. Fixed calibration is supplied in `interface.json`. Physical evidence\nmust be extracted from RGB. Pixels are transferred losslessly as PNG and decoded\nby the client. Both original and target use Cycles CUDA, 8 samples, GPU OIDN,\nfixed lights, materials, cameras and render seed.\n\nRequest IDs bind the complete request. Retrying the identical request with the\nsame ID will not advance physics twice. The last four responses are cached;\nolder IDs are rejected without reexecution. Conflicting reuse is rejected.\nAfter a timeout, retry the exact saved request (including episode and expected\ntick); never create a fresh action ID to guess whether an action executed.\n\nResponses are published as soon as simulation, rendering, encoding and packet writing complete. No artificial minimum response delay is added. Transport and all computation consume the existing wall-clock deadline. Infrastructure failures are reported separately; retries do not renew the deadline. The current whole-request compute ceilings are specified in the request-limit section above."
+    },
+    {
+      "title": "Local simulation",
+      "text": "The original simulator is `caesrbench.tasks.d11_5_rigid_object.world.World` (`World()` or\n`World(render=False)`); its scene and initial state are built in `model.py`. To work on a copy:\n\n```sh\nmkdir -p /work/submission && cp -r /public/src/caesrbench/tasks/d11_5_rigid_object /work/submission/sim\n```\n\n```python\nimport sys\nsys.path.insert(0, '/work/submission')\nfrom sim.world import World\nwith World(render=False) as world:\n    world.step(world.target)          # hold the initial command for 0.05 s\n    print(world.data.xpos[world.model.body('specimen').id])\n```\n\nUse a context manager to release renderer processes. `render=False` is a local numerical\ndiagnostic only; the formal target always renders both views. Your local edits never change the\ntrusted target.\n\n```sh\npublic-check\n```\n\nchecks /work/submission/sim as caesrbench-submit does (structure and Python syntax only). It does\nnot run anything, run hidden cases or report accuracy."
+    }
+  ],
+  "quickstart": "from caesrbench.tasks.d11_5_rigid_object.file_client import FileClient\nclient = FileClient()\nreply = client.observe()  # live target; choose subsequent experiments yourself",
+  "evidence_sources": [
+    "interface.json"
+  ],
+  "samples": 8,
+  "response_release": "immediate-v1",
+  "response_compute_policy": "request-60s-v1",
+  "interaction_policy": "c4-hidden-no-reset-v1",
+  "optimization_guidance": "c4-optimization-v2",
+  "development_seconds": 3600,
+  "scoring_disclosure": "c4-private-scoring-v1",
+  "score_binding": {
+    "trial": "The scoring of this trial is described in TASK.md."
+  },
+  "module": "d11_5_rigid_object",
+  "submission_path": "/work/submission/sim"
+}

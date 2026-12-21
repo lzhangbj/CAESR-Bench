@@ -1,0 +1,280 @@
+{
+  "schema_version": 1,
+  "task_id": "D6.1",
+  "submission_kind": "jsonl_executable",
+  "entrypoint": "submission.json:command",
+  "state_owner": "submission",
+  "required": [
+    "init",
+    "advance",
+    "export_state",
+    "capture_complete"
+  ],
+  "optional": [
+    "prepare",
+    "response",
+    "commit"
+  ],
+  "capabilities": {
+    "reset": "init per episode",
+    "trial": "optional mechanics callback",
+    "commit": "optional mechanics callback",
+    "rollback": false,
+    "checkpoint": false,
+    "export": true
+  },
+  "clocks": {
+    "physical": "controls.duration_s",
+    "output": "60 Hz including initial frame",
+    "video": "60 fps; explicit controls/events",
+    "history": "tool switches do not reset material"
+  },
+  "boundary": "Known contact/reversible mechanics; infer persistent material response. Equivalent complete simulator allowed.",
+  "submission": {
+    "directory": "/work/submission",
+    "check_policy": {
+      "kind": "command",
+      "required_files": [
+        "submission.json",
+        "summary.md"
+      ],
+      "max_bytes": 5368709120,
+      "max_files": null
+    },
+    "total_unfolded_bytes": 5368709120,
+    "auxiliary_files": "Any regular code, data, configuration or weight files",
+    "explicit_submit_required": true,
+    "check_is_submission": false,
+    "accepted_is_accuracy_success": false,
+    "integrity": "No links, special files, escaping paths or changing frozen bytes"
+  },
+  "information_boundary": "Only public inputs and own outputs during development; no private reference or accuracy oracle.",
+  "acceptance": "Explicit submission before deadline; same accepted files frozen for all cases.",
+  "self_check": "Interface-only, with performed/not-checked coverage; passing is not physical correctness.",
+  "schema": "harbor-c2-public-v1",
+  "task_version": "c2-deadline-only-20261102",
+  "interface_profile": "jsonl_executable",
+  "output_schema": {
+    "defined_in": "task-specific ABI documentation"
+  },
+  "common_operations": {
+    "inspect_task": "Read /public/contract.json and the public demonstration index directly (no separate command)",
+    "run_demo": "No public demo runner exists in this session: start your command yourself (cd /work/submission && python3 main.py) and drive it over stdin/stdout JSONL with a public demo from /public/demos/ (see SDK.md)",
+    "check_submission": {
+      "levels": [
+        "package",
+        "interface"
+      ],
+      "result": "`python3 /public/c2_tools.py package-check`: checked/not_checked; no submission implied"
+    },
+    "check_output": "`python3 /public/c2_tools.py output-check POINTS.npz` validates your own output; reference accuracy is not implied",
+    "get_time": "`caesrbench-time` shows the fixed deadline and the time remaining",
+    "submit": "`caesrbench-submit` hands in the current content of /work/submission; the session continues, the last accepted submission is evaluated, and `caesrbench-finish` ends the session early",
+    "finish": "`caesrbench-finish` ends the session before the deadline; it works only after a submission has been accepted"
+  },
+  "common_time_policy": {
+    "formal_seconds": 3600,
+    "diagnostic_seconds": 900,
+    "elapsed_reminder_seconds": 1200,
+    "remaining_warning_seconds": 600,
+    "retries_reset_deadline": false,
+    "development_total_budget": "deadline_only",
+    "cumulative_token_limit": null,
+    "model_request_limit": null,
+    "public_test_count_limit": null,
+    "per_response_tokens": "Model adapter capability, not a task budget",
+    "tool_duration": "Requested duration bounded by remaining development time",
+    "finalization_notice_is_restriction": false,
+    "included": [
+      "reasoning",
+      "tools",
+      "compilation",
+      "public runs",
+      "submission finalization"
+    ],
+    "extra_five_minute_warning": false
+  },
+  "common_metric": {
+    "report_fractions": [
+      0.1,
+      0.25,
+      0.5,
+      1.0
+    ],
+    "score_units": "percent",
+    "primary_metric": "scores.tail_25.avg",
+    "columns": [
+      "ordinary",
+      "challenging",
+      "avg"
+    ],
+    "groups": {
+      "ordinary": 6,
+      "challenge": 6
+    },
+    "demo_count": 6,
+    "within_case": "Preserve native temporal errors, tau, weights and tail boundary",
+    "across_cases": "Equal fixed means within each group; avg=(ordinary+challenging)/2",
+    "incomplete": "No primary score for missing cases or infrastructure failure"
+  },
+  "feedback_policy": {
+    "private_reference_access": false,
+    "public_numeric_feedback": false,
+    "description": "Public validity and own-output diagnostics; no private accuracy feedback."
+  },
+  "qualification_stages": [
+    "technical_admission",
+    "agent_smoke",
+    "formal_launch_admission",
+    "formal_eval"
+  ],
+  "interface_version": "c2-interface-v2",
+  "required_reading": [
+    "inputs.json",
+    "TASK_DETAILS.md",
+    "METRIC.md",
+    "task_contract.json"
+  ],
+  "tools": {
+    "public_run": "No public demo runner exists in this session: start your command yourself (cd /work/submission && python3 main.py) and drive it over stdin/stdout JSONL with a public demo from /public/demos/ (see SDK.md)",
+    "package_check": "python3 /public/c2_tools.py package-check",
+    "interface_check": "Native JSONL startup: no startup checker exists in this session; start your command yourself and drive it over stdin/stdout JSONL (see SDK.md)",
+    "output_check": "python3 /public/c2_tools.py output-check POINTS.npz (single material-point export; full JSONL checks are separate)"
+  },
+  "storage": {
+    "submission_bytes": 5368709120,
+    "scratch_bytes": 8589934592,
+    "total_capacity_bytes": 13958643712,
+    "scratch_excludes_submission": true
+  },
+  "stages": {
+    "development": {
+      "cpu": 16,
+      "ram_gib": 32.0,
+      "gpu": 1,
+      "storage_gib": 64.0,
+      "runtime_gib": 24.0,
+      "seconds": 3600,
+      "budget_scope": "development",
+      "shared_scope_limit_seconds": null,
+      "inner_limits": {}
+    },
+    "simulation": {
+      "cpu": 16,
+      "ram_gib": 32.0,
+      "gpu": 1,
+      "storage_gib": 64.0,
+      "runtime_gib": 24.0,
+      "seconds": 1200,
+      "budget_scope": "case_execution",
+      "shared_scope_limit_seconds": 1200,
+      "inner_limits": {}
+    },
+    "scoring": {
+      "cpu": 16,
+      "ram_gib": 32.0,
+      "gpu": 1,
+      "storage_gib": 64.0,
+      "runtime_gib": 24.0,
+      "seconds": 600,
+      "budget_scope": "judge_case",
+      "shared_scope_limit_seconds": null,
+      "inner_limits": {}
+    }
+  },
+  "publication_version": "harbor-c2-public-v1",
+  "harbor_stages": {
+    "development": {
+      "stage_id": "development",
+      "kind": "development",
+      "role": "untrusted_agent",
+      "active_seconds": 3600,
+      "resources": {
+        "cpu_limit": 16,
+        "cpu_request": 16,
+        "gpu_count": 1,
+        "gpu_types": [
+          "H100 80GB"
+        ],
+        "memory_limit_mib": 32768,
+        "memory_request_mib": 32768,
+        "runtime_mib": 24576,
+        "workspace_mib": 65536
+      },
+      "resource_group": "development",
+      "budget_scope": "development",
+      "concurrency": 1,
+      "depends_on": [
+        "prepare"
+      ]
+    },
+    "execution": {
+      "stage_id": "execution",
+      "kind": "simulator",
+      "role": "untrusted_program",
+      "active_seconds": 1200,
+      "resources": {
+        "cpu_limit": 16,
+        "cpu_request": 16,
+        "gpu_count": 1,
+        "gpu_types": [
+          "H100 80GB"
+        ],
+        "memory_limit_mib": 32768,
+        "memory_request_mib": 32768,
+        "runtime_mib": 24576,
+        "workspace_mib": 65536
+      },
+      "resource_group": "execution",
+      "budget_scope": "case_execution",
+      "shared_scope_limit_seconds": 1200,
+      "concurrency": 2,
+      "depends_on": [
+        "development"
+      ],
+      "execution_limits": {
+        "aggregate_memory_bytes": 34359738368,
+        "runtime_bytes": 25769803776,
+        "submission_bytes": 5368709120,
+        "workspace_bytes": 68719476736
+      },
+      "resource_semantics": {
+        "cpu": "16 CPUs from assigned affinity; aggregate stage quota requires validation",
+        "guests": "solver and material share the stage totals; no duplicate per-guest allowance",
+        "memory": "32 GiB aggregate stage cgroup; sampled RSS is not equivalent to cgroup usage",
+        "runtime": "24 GiB independent runtime volume; no extra writable workspace",
+        "workspace": "64 GiB total including submission copies, tmp, caches, output and archives"
+      }
+    },
+    "judge": {
+      "stage_id": "judge",
+      "kind": "judge",
+      "role": "trusted_scorer",
+      "active_seconds": 600,
+      "resources": {
+        "cpu_limit": 16,
+        "cpu_request": 16,
+        "gpu_count": 1,
+        "gpu_types": [
+          "H100 80GB"
+        ],
+        "memory_limit_mib": 32768,
+        "memory_request_mib": 32768,
+        "runtime_mib": 24576,
+        "workspace_mib": 65536
+      },
+      "resource_group": "judge",
+      "budget_scope": "judge_case",
+      "concurrency": 2,
+      "depends_on": [
+        "execution"
+      ],
+      "algorithm_device": "CPU",
+      "requires_previous_resource_release": true
+    }
+  },
+  "harbor_runtime_qualified": false,
+  "lifecycle": {
+    "development_seconds": 3600
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "units": "2673 fixed material-coordinate surface points",
+  "temporal_operator": "mean distance in each disjoint phase, then weighted mean",
+  "phase_frames": [
+    [
+      1,
+      32
+    ],
+    [
+      33,
+      64
+    ],
+    [
+      65,
+      96
+    ],
+    [
+      97,
+      128
+    ],
+    [
+      129,
+      160
+    ],
+    [
+      161,
+      192
+    ],
+    [
+      193,
+      223
+    ],
+    [
+      224,
+      224
+    ]
+  ],
+  "phase_weights": [
+    0.08333333333333333,
+    0.08333333333333333,
+    0.08333333333333333,
+    0.08333333333333333,
+    0.1111111111111111,
+    0.1111111111111111,
+    0.1111111111111111,
+    0.3333333333333333
+  ],
+  "phase_roles": [
+    "history",
+    "history",
+    "history",
+    "history",
+    "probe",
+    "probe",
+    "probe",
+    "residual"
+  ],
+  "initial_frame": "excluded",
+  "scale_mm": 1.1250000447034836,
+  "spatial_weights": "six fixed reference-coordinate regions equal; equal points within region",
+  "invalid_granularity": "whole case zero",
+  "corpus": "fixed selected inventory; equal cases; original group gates separate",
+  "metric_version": "c2-observable-v1:D6.2",
+  "core_version": "c2-observable-v1",
+  "curve": "100/(1+error/scale)",
+  "tail_fraction": 0.25,
+  "auxiliary_tail_fractions": [
+    0.1,
+    0.5,
+    1.0
+  ],
+  "time_sampling": "fixed task output samples; arithmetic phase means; no playback-fps weighting",
+  "hidden_state_scored": false,
+  "scale_basis": "max(3 x p, 0.05 x m) per scored group (p: size of one demo-video pixel at the object; m: error of the memoryless baseline; quantities without a pixel equivalent: 0.05 x m alone); not fitted to agent scores"
+}

@@ -1,0 +1,15 @@
+{
+  "metric_id": "d6.1-material-point-tail25-5mm-1",
+  "cases": 24,
+  "material_top_points": 768,
+  "material_side_points": 256,
+  "rigid_points": 256,
+  "tau_m": 0.007979315075478126,
+  "exponent": 1,
+  "tail_fraction": 0.25,
+  "aggregation": "global_point_tail_after_phase_balanced_trajectory_error",
+  "material_points": "fixed_initial_outer_particle_layer",
+  "appearance_weight": 0,
+  "metric_version": "c2-observable-v1:D6.1",
+  "metric_policy": "metric_config.json"
+}

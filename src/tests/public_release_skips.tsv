@@ -1,0 +1,171 @@
+# Tests that cannot pass in the public release; src/tests/conftest.py skips them with the reason given.
+# One test per line: <test id below src/tests/><TAB><reason>.
+test_agentpod_admission_retry.py::EnvironmentStartTests::test_rejected_on_every_attempt	targets the Kubernetes backend, which is not part of the public release
+test_agentpod_admission_retry.py::EnvironmentStartTests::test_rejected_then_ready_on_second_node	targets the Kubernetes backend, which is not part of the public release
+test_agentpod_admission_retry.py::EnvironmentStartTests::test_start_offline_pod_retries	targets the Kubernetes backend, which is not part of the public release
+test_agentpod_admission_retry.py::ProxyTests::test_rejected_then_ready	targets the Kubernetes backend, which is not part of the public release
+test_agentpod_admission_retry.py::RawHelperTests::test_helper	targets the Kubernetes backend, which is not part of the public release
+test_agentpod_admission_retry.py::ReplayTests::test_rejected_then_ready	targets the Kubernetes backend, which is not part of the public release
+test_agentpod_admission_retry.py::SimCompanionTests::test_rejected_then_ready	targets the Kubernetes backend, which is not part of the public release
+test_agentpod_c3_sim_overlay.py::RepositorySets::test_d95_final_mapping	needs files that are not part of the public release
+test_agentpod_c3_simstart.py::StartRetry::test_all_attempts_fail_and_pin_hook	targets the Kubernetes backend, which is not part of the public release
+test_agentpod_c3_simstart.py::StartRetry::test_retry_on_other_node	targets the Kubernetes backend, which is not part of the public release
+test_agentpod_claude_vendor.py::AnthropicLaunchUnchanged::test_byte_identical_to_before_s30	pins the behaviour or file hashes of a development snapshot, or depends on the development environment
+test_agentpod_hf_materials.py::ContentLookup::test_content_hit_when_key_misses	targets the Kubernetes backend, which is not part of the public release
+test_agentpod_hf_materials.py::ContentLookup::test_digest_cached_across_pods	targets the Kubernetes backend, which is not part of the public release
+test_agentpod_hf_materials.py::ContentLookup::test_digest_timeout_is_a_miss	targets the Kubernetes backend, which is not part of the public release
+test_agentpod_hf_materials.py::ContentLookup::test_hf_token_scan_detects_and_redacts	targets the Kubernetes backend, which is not part of the public release
+test_agentpod_hf_materials.py::ContentLookup::test_kind_mismatch_no_hit	targets the Kubernetes backend, which is not part of the public release
+test_agentpod_hf_materials.py::ContentLookup::test_no_digest_when_key_hits_or_contents_empty	targets the Kubernetes backend, which is not part of the public release
+test_agentpod_hf_materials.py::ContentLookup::test_no_scan_without_hf_pull	targets the Kubernetes backend, which is not part of the public release
+test_agentpod_hf_materials.py::ContentLookup::test_one_byte_difference_no_hit	targets the Kubernetes backend, which is not part of the public release
+test_agentpod_hf_materials.py::SwitchOff::test_off_values_identical	targets the Kubernetes backend, which is not part of the public release
+test_agentpod_hf_materials.py::SwitchOn::test_archive_not_built_up_front_for_index_hit	targets the Kubernetes backend, which is not part of the public release
+test_agentpod_hf_materials.py::SwitchOn::test_development_scope_unaffected	targets the Kubernetes backend, which is not part of the public release
+test_agentpod_hf_materials.py::SwitchOn::test_fallback_builds_archive_lazily	targets the Kubernetes backend, which is not part of the public release
+test_agentpod_hf_materials.py::SwitchOn::test_hash_mismatch_falls_back	targets the Kubernetes backend, which is not part of the public release
+test_agentpod_hf_materials.py::SwitchOn::test_http_404_falls_back_without_retry	targets the Kubernetes backend, which is not part of the public release
+test_agentpod_hf_materials.py::SwitchOn::test_index_hit_pulls_from_hf_without_slot	targets the Kubernetes backend, which is not part of the public release
+test_agentpod_hf_materials.py::SwitchOn::test_index_is_trusted_and_checked_in_the_pod	targets the Kubernetes backend, which is not part of the public release
+test_agentpod_hf_materials.py::SwitchOn::test_key_not_in_index_not_pulled	targets the Kubernetes backend, which is not part of the public release
+test_agentpod_hf_materials.py::SwitchOn::test_missing_token_entry_uses_host_push	targets the Kubernetes backend, which is not part of the public release
+test_agentpod_hf_materials.py::SwitchOn::test_order_loader_before_firewall_before_main	targets the Kubernetes backend, which is not part of the public release
+test_agentpod_hf_materials.py::SwitchOn::test_plan_repr_hides_token	pins the behaviour or file hashes of a development snapshot, or depends on the development environment
+test_agentpod_hf_materials.py::SwitchOn::test_shared_object_alias	targets the Kubernetes backend, which is not part of the public release
+test_agentpod_hf_materials.py::SwitchOn::test_timeout_falls_back	targets the Kubernetes backend, which is not part of the public release
+test_agentpod_hf_materials.py::SwitchOn::test_token_entry_named_exactly	targets the Kubernetes backend, which is not part of the public release
+test_agentpod_intent_sweep.py::OfflinePodTests::test_normal_run_unchanged	targets the Kubernetes backend, which is not part of the public release
+test_agentpod_intent_sweep.py::OfflinePodTests::test_sweep_failure_is_not_clean_and_foreign_prefix_untouched	targets the Kubernetes backend, which is not part of the public release
+test_agentpod_podspec.py::BuildTests::test_structure	targets the Kubernetes backend, which is not part of the public release
+test_agentpod_podspec.py::CheckTests::test_violations	targets the Kubernetes backend, which is not part of the public release
+test_agentpod_proxy.py::PodSpecTests::test_spec_is_safe	targets the Kubernetes backend, which is not part of the public release
+test_agentpod_runner.py::RealAgentSpecTests::test_credentials_from_yaml_only	needs files that are not part of the public release
+test_agentpod_runner.py::RunnerS6gTests::test_companion_end_hook_stop_ended_by_and_kill_first	pins the behaviour or file hashes of a development snapshot, or depends on the development environment
+test_agentpod_runner.py::RunnerS6gTests::test_ended_by_passed_for_each_path	pins the behaviour or file hashes of a development snapshot, or depends on the development environment
+test_agentpod_runner.py::RunnerS6gTests::test_session_crash_and_warmup_failure_still_kill_first	pins the behaviour or file hashes of a development snapshot, or depends on the development environment
+test_agentpod_s9a.py::DiagnosticKillTests::test_kill_reaches_cli_behind_launcher_shell	pins the behaviour or file hashes of a development snapshot, or depends on the development environment
+test_agentpod_s9a.py::DiagnosticKillTests::test_kill_restart_and_background_survives	pins the behaviour or file hashes of a development snapshot, or depends on the development environment
+test_agentpod_s9e.py::LifetimeLimitTests::test_generic_numbers	pins the behaviour or file hashes of a development snapshot, or depends on the development environment
+test_agentpod_s9e.py::LifetimeLimitTests::test_retries_and_companions	pins the behaviour or file hashes of a development snapshot, or depends on the development environment
+test_agentpod_s9e.py::RunnerCutoffTests::test_cutoff_set_at_clock_start_and_recorded	targets the Kubernetes backend, which is not part of the public release
+test_agentpod_s9e.py::RunnerCutoffTests::test_pre_clock_guard	targets the Kubernetes backend, which is not part of the public release
+test_agentpod_s9e.py::RunnerCutoffTests::test_unconfirmed_cutoff_is_recorded_not_fatal	targets the Kubernetes backend, which is not part of the public release
+test_agentpod_sim_c3.py::C3OfflineGuard::test_node_exclusion_uses_the_fake_node_query	targets the Kubernetes backend, which is not part of the public release
+test_agentpod_sim_c3.py::SimPodSpec::test_exclude_nodes	targets the Kubernetes backend, which is not part of the public release
+test_agentpod_sim_c3.py::SimPodSpec::test_spec_is_clean	targets the Kubernetes backend, which is not part of the public release
+test_agentpod_stage_steps.py::LinkedPodTests::test_firewall_evidence	pins the behaviour or file hashes of a development snapshot, or depends on the development environment
+test_agentpod_stage_steps.py::NodeExclusionTests::test_apply_to_every_term	pins the behaviour or file hashes of a development snapshot, or depends on the development environment
+test_agentpod_stage_steps.py::NodeExclusionTests::test_cluster_conditions_and_cache	pins the behaviour or file hashes of a development snapshot, or depends on the development environment
+test_agentpod_stage_steps.py::NodeExclusionTests::test_every_builder_applies_it	targets the Kubernetes backend, which is not part of the public release
+test_agentpod_stage_steps.py::NodeExclusionTests::test_forbidden_or_error_falls_back_to_file	pins the behaviour or file hashes of a development snapshot, or depends on the development environment
+test_agentpod_tasks.py::AdapterTests::test_spec_task	pins the behaviour or file hashes of a development snapshot, or depends on the development environment
+test_agentpod_tasks_c1_d14_person_patch.py::PatchListV2Tests::test_v1_list_bytes_unchanged	pins the behaviour or file hashes of a development snapshot, or depends on the development environment
+test_agentpod_tasks_c1_overrides.py::C1PublicManifestTests::test_no_agent_readable_file_lists_the_frozen_hash_of_an_overridden_file	needs files that are not part of the public release
+test_agentpod_tasks_c2_scales.py::test_d51_evaluation_json_judge_keeps_the_frozen_file	needs files that are not part of the public release
+test_agentpod_tasks_c2_scales.py::test_override_delivery_lists	needs files that are not part of the public release
+test_agentpod_tasks_c2_scales_d6.py::test_d62_case_sets_one_table	needs files that are not part of the public release
+test_agentpod_tasks_c2_scales_d6.py::test_override_texts_state_the_table[D6.2]	needs files that are not part of the public release
+test_agentpod_tasks_c2_scales_d6.py::test_override_texts_state_the_table[D6.3]	needs files that are not part of the public release
+test_agentpod_tasks_c2_scales_d6.py::test_override_texts_state_the_table[D6.5]	needs files that are not part of the public release
+test_agentpod_tasks_d6_5.py::test_two_pods_use_the_public_helpers	needs files that are not part of the public release
+test_agentpod_tasks_d6_5_cases.py::test_guest_accepts_only_named_runner	pins the behaviour or file hashes of a development snapshot, or depends on the development environment
+test_animation_core.py::AnimationTests::test_builder_calls_once_and_runs_setup	pins the behaviour or file hashes of a development snapshot, or depends on the development environment
+test_c3_integration_contract.py::test_d71_all_feedback_combinations_and_terminal[switches0]	needs files that are not part of the public release
+test_c3_integration_contract.py::test_d71_all_feedback_combinations_and_terminal[switches1]	needs files that are not part of the public release
+test_c3_integration_contract.py::test_d71_all_feedback_combinations_and_terminal[switches2]	needs files that are not part of the public release
+test_c3_integration_contract.py::test_d71_all_feedback_combinations_and_terminal[switches3]	needs files that are not part of the public release
+test_c3_integration_contract.py::test_d71_all_feedback_combinations_and_terminal[switches4]	needs files that are not part of the public release
+test_c3_integration_contract.py::test_d71_all_feedback_combinations_and_terminal[switches5]	needs files that are not part of the public release
+test_c3_integration_contract.py::test_d71_all_feedback_combinations_and_terminal[switches6]	needs files that are not part of the public release
+test_c3_integration_contract.py::test_d71_all_feedback_combinations_and_terminal[switches7]	needs files that are not part of the public release
+test_c3_integration_contract.py::test_effective_adapter_contract[D7.1-5000-0.02]	needs files that are not part of the public release
+test_c3_integration_contract.py::test_effective_adapter_contract[D7.2-500-0.02]	needs files that are not part of the public release
+test_c3_integration_contract.py::test_effective_adapter_contract[D7.4-1000-0.05]	needs files that are not part of the public release
+test_c3_integration_contract.py::test_effective_adapter_contract[D7.5-600-0.02]	needs files that are not part of the public release
+test_c3_integration_contract.py::test_effective_adapter_contract[D8.2-300-0.05]	needs files that are not part of the public release
+test_c3_integration_contract.py::test_effective_adapter_contract[D8.5-800-0.05]	needs files that are not part of the public release
+test_c3_integration_contract.py::test_effective_adapter_contract[D9.2-500-0.02]	needs an optional dependency that the test extra does not install (python-fcl, torch or shapely)
+test_c3_integration_contract.py::test_effective_adapter_contract[D9.5-500-0.05]	needs an optional dependency that the test extra does not install (python-fcl, torch or shapely)
+test_c3_request_validation.py::test_cyclic_and_nonfinite_requests_are_recoverable[D7.1]	needs files that are not part of the public release
+test_c3_request_validation.py::test_cyclic_and_nonfinite_requests_are_recoverable[D7.2]	needs files that are not part of the public release
+test_c3_request_validation.py::test_cyclic_and_nonfinite_requests_are_recoverable[D7.4]	needs files that are not part of the public release
+test_c3_request_validation.py::test_cyclic_and_nonfinite_requests_are_recoverable[D7.5]	needs files that are not part of the public release
+test_c3_request_validation.py::test_cyclic_and_nonfinite_requests_are_recoverable[D8.1]	needs files that are not part of the public release
+test_c3_request_validation.py::test_cyclic_and_nonfinite_requests_are_recoverable[D8.2]	needs files that are not part of the public release
+test_c3_request_validation.py::test_cyclic_and_nonfinite_requests_are_recoverable[D8.5]	needs files that are not part of the public release
+test_c3_request_validation.py::test_cyclic_and_nonfinite_requests_are_recoverable[D9.2]	needs an optional dependency that the test extra does not install (python-fcl, torch or shapely)
+test_c3_request_validation.py::test_cyclic_and_nonfinite_requests_are_recoverable[D9.5]	needs an optional dependency that the test extra does not install (python-fcl, torch or shapely)
+test_c3_scoring_disclosure.py::test_no_scoring_parameters_in_effective_public_contract[D7.1]	needs files that are not part of the public release
+test_c3_scoring_disclosure.py::test_no_scoring_parameters_in_effective_public_contract[D7.2]	needs files that are not part of the public release
+test_c3_scoring_disclosure.py::test_no_scoring_parameters_in_effective_public_contract[D7.4]	needs files that are not part of the public release
+test_c3_scoring_disclosure.py::test_no_scoring_parameters_in_effective_public_contract[D7.5]	needs files that are not part of the public release
+test_c3_scoring_disclosure.py::test_no_scoring_parameters_in_effective_public_contract[D8.2]	needs files that are not part of the public release
+test_c3_scoring_disclosure.py::test_no_scoring_parameters_in_effective_public_contract[D8.5]	needs files that are not part of the public release
+test_c3_scoring_disclosure.py::test_no_scoring_parameters_in_effective_public_contract[D9.2]	needs an optional dependency that the test extra does not install (python-fcl, torch or shapely)
+test_c3_scoring_disclosure.py::test_no_scoring_parameters_in_effective_public_contract[D9.5]	needs an optional dependency that the test extra does not install (python-fcl, torch or shapely)
+test_d1_1_readiness.py::test_actual_host_imports_are_bound_separately_from_staged_sources[agents/hosted.py]	needs files that are not part of the public release
+test_d1_1_readiness.py::test_actual_host_imports_are_bound_separately_from_staged_sources[domains/__init__.py]	needs files that are not part of the public release
+test_d1_1_readiness.py::test_actual_host_imports_are_bound_separately_from_staged_sources[runtime/d2_reconstruction_submission.py]	needs files that are not part of the public release
+test_d1_1_readiness.py::test_actual_host_imports_are_bound_separately_from_staged_sources[tasks/__init__.py]	needs files that are not part of the public release
+test_d1_1_readiness.py::test_actual_host_imports_are_bound_separately_from_staged_sources[tasks/d1_1_primitive_scene/__init__.py]	needs files that are not part of the public release
+test_d1_1_readiness.py::test_actual_host_imports_are_bound_separately_from_staged_sources[tasks/registry.py]	needs files that are not part of the public release
+test_d1_1_readiness.py::test_host_initializer_change_revokes_binding_while_curated_module_stays_fixed	needs files that are not part of the public release
+test_d1_2_scoring.py::test_appearance_produces_primary_components_from_reference_passes[False]	needs files that are not part of the public release
+test_d1_2_scoring.py::test_appearance_produces_primary_components_from_reference_passes[True]	needs files that are not part of the public release
+test_d1_2_scoring.py::test_color_not_diluted_by_background_or_prediction_mask	needs files that are not part of the public release
+test_d1_2_scoring.py::test_foreground_depth_missing_predictions_and_scale_invariance	needs files that are not part of the public release
+test_d1_2_scoring.py::test_reference_support_cannot_silently_drop_missing_depth	needs files that are not part of the public release
+test_d1_4_runtime.py::test_human_judge_binding_and_cleanup_with_body_failure[False]	needs files that are not part of the public release
+test_d1_4_runtime.py::test_human_judge_binding_and_cleanup_with_body_failure[True]	needs files that are not part of the public release
+test_d1_4_scoring.py::test_appearance_emits_balanced_color_and_full_scene_silhouette[False]	needs files that are not part of the public release
+test_d1_4_scoring.py::test_appearance_emits_balanced_color_and_full_scene_silhouette[True]	needs files that are not part of the public release
+test_d1_4_scoring.py::test_fixed_reference_masks_keep_missing_people_and_exclude_background	needs files that are not part of the public release
+test_d1_5_native.py::test_native_workers_have_no_reference_mount_in_orchestration[10.0-evaluated]	needs files that are not part of the public release
+test_d1_5_native.py::test_native_workers_have_no_reference_mount_in_orchestration[1000.0-evaluated]	needs files that are not part of the public release
+test_d1_5_native.py::test_native_workers_have_no_reference_mount_in_orchestration[1400.0-submission_failed]	needs files that are not part of the public release
+test_d1_appearance_boundary.py::test_invalid_body_or_context_labels_cannot_hide_extra_silhouette[None]	needs files that are not part of the public release
+test_d1_appearance_boundary.py::test_invalid_body_or_context_labels_cannot_hide_extra_silhouette[human1]	needs files that are not part of the public release
+test_d1_appearance_boundary.py::test_invalid_body_or_context_labels_cannot_hide_extra_silhouette[human3]	needs files that are not part of the public release
+test_d1_appearance_boundary.py::test_invalid_body_or_context_labels_cannot_hide_extra_silhouette[invalid]	needs files that are not part of the public release
+test_d1_shared_metrics.py::test_common_appearance_each_factor_contributes_and_masks_are_reference_only	needs files that are not part of the public release
+test_d1_shared_metrics.py::test_d11_table_appearance_has_fixed_weight_and_background_is_excluded	needs files that are not part of the public release
+test_d1_shared_metrics.py::test_staged_d11_judge_imports_without_host_source	needs files that are not part of the public release
+test_d1_static_common.py::test_invalid_capture_cannot_be_reported_as_evaluated	needs files that are not part of the public release
+test_d2_reconstruction_evaluation.py::ConvexContacts::test_contact_scan_budget_is_enforced	needs an optional dependency that the test extra does not install (python-fcl, torch or shapely)
+test_d2_reconstruction_evaluation.py::ConvexContacts::test_delayed_contact_loses_timing_credit	needs an optional dependency that the test extra does not install (python-fcl, torch or shapely)
+test_d2_reconstruction_evaluation.py::ConvexContacts::test_empty_submission_gets_no_noevent_success_credit	needs an optional dependency that the test extra does not install (python-fcl, torch or shapely)
+test_d2_reconstruction_evaluation.py::ConvexContacts::test_missing_contact_target_is_scored_without_credit_for_absent_collider	needs an optional dependency that the test extra does not install (python-fcl, torch or shapely)
+test_d2_reconstruction_evaluation.py::ConvexContacts::test_touching_and_penetrating_meshes_have_different_signed_scores	needs an optional dependency that the test extra does not install (python-fcl, torch or shapely)
+test_d2_reconstruction_pilot.py::test_only_recorded_d11_settings_are_reused	pins the behaviour or file hashes of a development snapshot, or depends on the development environment
+test_d7_3_bdouble.py::test_public_package_no_pose_or_solution	needs files that are not part of the public release
+test_d7_3_bdouble.py::test_task_budget_matches_public_package_and_gateway	needs files that are not part of the public release
+test_d8_new_metrics.py::test_tiago_rotated_goal_margin_and_torso_units	needs files that are not part of the public release
+test_d8_new_metrics.py::test_tiago_same_action_tilt_discards_new_event	needs files that are not part of the public release
+test_d8_new_metrics.py::test_tiago_warning_classification	needs files that are not part of the public release
+test_d8_new_metrics.py::test_tiago_window_independent_and_history_survives	needs files that are not part of the public release
+test_d8_shared.py::test_completed_action_survives_render_error[d81-cable-assembly-offline-dev-v7]	needs files that are not part of the public release
+test_d8_shared.py::test_completed_action_survives_render_error[d82-heavy-lift-offline-dev-v5]	needs files that are not part of the public release
+test_d8_shared.py::test_completed_action_survives_render_error[d85-tiago-vestibule-offline-dev-v4]	needs files that are not part of the public release
+test_d8_shared.py::test_deadline_and_final_recovery_forbidden[d81-cable-assembly-offline-dev-v7]	needs files that are not part of the public release
+test_d8_shared.py::test_deadline_and_final_recovery_forbidden[d82-heavy-lift-offline-dev-v5]	needs files that are not part of the public release
+test_d8_shared.py::test_deadline_and_final_recovery_forbidden[d85-tiago-vestibule-offline-dev-v4]	needs files that are not part of the public release
+test_d8_shared.py::test_fault_rollback_and_dedup[d81-cable-assembly-offline-dev-v7]	needs files that are not part of the public release
+test_d8_shared.py::test_fault_rollback_and_dedup[d82-heavy-lift-offline-dev-v5]	needs files that are not part of the public release
+test_d8_shared.py::test_fault_rollback_and_dedup[d85-tiago-vestibule-offline-dev-v4]	needs files that are not part of the public release
+test_d8_shared.py::test_internal_score_invariant_and_independent_replay[d81-cable-assembly-offline-dev-v7]	needs files that are not part of the public release
+test_d8_shared.py::test_internal_score_invariant_and_independent_replay[d82-heavy-lift-offline-dev-v5]	needs files that are not part of the public release
+test_d8_shared.py::test_internal_score_invariant_and_independent_replay[d85-tiago-vestibule-offline-dev-v4]	needs files that are not part of the public release
+test_d8_shared.py::test_lifecycle[d81-cable-assembly-offline-dev-v7]	needs files that are not part of the public release
+test_d8_shared.py::test_lifecycle[d82-heavy-lift-offline-dev-v5]	needs files that are not part of the public release
+test_d8_shared.py::test_lifecycle[d85-tiago-vestibule-offline-dev-v4]	needs files that are not part of the public release
+test_d8_shared.py::test_submission_freeze_integrity_and_limits[d81-cable-assembly-offline-dev-v7]	needs files that are not part of the public release
+test_d8_shared.py::test_submission_freeze_integrity_and_limits[d82-heavy-lift-offline-dev-v5]	needs files that are not part of the public release
+test_d8_shared.py::test_submission_freeze_integrity_and_limits[d85-tiago-vestibule-offline-dev-v4]	needs files that are not part of the public release
+test_session_worker_gpu.py::WorkerGpuTests::test_cpu_profile_exposes_no_devices_and_never_queries_gpu	pins the behaviour or file hashes of a development snapshot, or depends on the development environment
+test_session_worker_gpu.py::WorkerGpuTests::test_cuda_cache_and_shm_are_explicit_opt_ins	pins the behaviour or file hashes of a development snapshot, or depends on the development environment
+test_session_worker_gpu.py::WorkerGpuTests::test_disk_tmp_is_per_command_and_removed_after_confirmed_cleanup	pins the behaviour or file hashes of a development snapshot, or depends on the development environment
+test_session_worker_gpu.py::WorkerGpuTests::test_exact_devices_and_profile_limits	pins the behaviour or file hashes of a development snapshot, or depends on the development environment
+test_session_worker_gpu.py::WorkerGpuTests::test_failed_gpu_inspection_fails_closed	pins the behaviour or file hashes of a development snapshot, or depends on the development environment
+test_session_worker_gpu.py::WorkerGpuTests::test_no_device_control_keeps_context_inspection	pins the behaviour or file hashes of a development snapshot, or depends on the development environment
+test_session_worker_gpu.py::WorkerGpuTests::test_only_selected_gpu_contexts_block_cleanup	pins the behaviour or file hashes of a development snapshot, or depends on the development environment
+test_session_worker_gpu.py::WorkerGpuTests::test_two_gpu_execution_mounts_both_and_checks_second_context	pins the behaviour or file hashes of a development snapshot, or depends on the development environment

@@ -1,0 +1,151 @@
+{
+  "version": "d11.4-offshore-engineering-v1",
+  "resources": {
+    "version": "d114-execution-v2",
+    "cpu_vcpu": 16,
+    "ram_gib": 32,
+    "gpu_count": 1,
+    "gpu_product": "NVIDIA-H100-80GB-HBM3",
+    "gpu_vram_gib": 80,
+    "gpu_allocation": "exclusive",
+    "writable_workspace_gib": 64,
+    "runtime_staging_gib": 24,
+    "processes": 256,
+    "open_files_per_process": 1024,
+    "concurrent_units": 2,
+    "roles": [
+      "development_with_local_simulation",
+      "trusted_target_simulation",
+      "numeric_judging"
+    ],
+    "children": "Local simulators and renderers share their parent unit quota",
+    "concurrency": "One development and one target unit; numeric judging follows their shutdown",
+    "storage_enforcement": "Monitored termination and emptyDir eviction thresholds; not synchronous filesystem hard quotas",
+    "development_wall_seconds": 6000,
+    "clock": "One deadline includes initialization, computation, simulation, rendering, transfer, reset and submission; never renewed",
+    "gpu_cpu_fallback": false
+  },
+  "physics": {
+    "model": "approved reduced six-DoF boat",
+    "fixed_dt_s": 0.005,
+    "control_dt_s": 0.05,
+    "integrator": "RK4"
+  },
+  "renderer": {
+    "blender": "4.5.3",
+    "engine": "CYCLES",
+    "device": "CUDA",
+    "samples": 8,
+    "denoiser": "OPENIMAGEDENOISE",
+    "gpu_denoising": true,
+    "cameras": [
+      "ego"
+    ],
+    "resolution": [
+      800,
+      450
+    ]
+  },
+  "reset_state": {
+    "position_m": [
+      -0.8,
+      -5.0,
+      0.025
+    ],
+    "yaw_rad": 1.481038152604946,
+    "all_other_states_zero": true
+  },
+  "action": {
+    "order": [
+      "shaft_command_rad_s",
+      "rudder_command_rad"
+    ],
+    "low": [
+      0.0,
+      -0.4363323129985824
+    ],
+    "high": [
+      100.0,
+      0.4363323129985824
+    ],
+    "interval_s": 0.05,
+    "episode_steps": 200,
+    "batch_limit": 100
+  },
+  "episode": "200 actions = 10 simulated seconds, fixed by action count; one trajectory per hidden session; no further actions after the horizon. Batches exceeding remaining steps are rejected atomically.",
+  "observation": "Only ego lossless RGB, tick/time and input-driven shaft/rudder telemetry. No IMU, world pose, velocity, force, shoreline distance or collision flags.",
+  "cameras": "Rigid full-six-DoF onboard camera; constant body mount is public, moving world transform is private. Shore views are maintainer-only.",
+  "reset": "Disabled on the hidden target. A reset request returns reset_disabled without changing state, tick, episode, accounting or deadline. Local original-world and edited-source reset remains available.",
+  "retry": "request_id binds exact request; four replies cached and used IDs tombstoned. Retry the identical request, not a new action id.",
+  "rewind": false,
+  "transport": "Immediate publication; whole-request compute ceiling 60 s, including batches. Original wall deadline remains authoritative.",
+  "cost_scope": "Subsecond target applies to a single warm simulation+RGB step; cold start, broker/network and multi-action batches are reported separately.",
+  "calibration": {
+    "ego": {
+      "body_from_camera": [
+        [
+          7.549790126404332e-08,
+          0.13917310535907745,
+          -0.9902680516242981,
+          0.14499999582767487
+        ],
+        [
+          -1.0,
+          6.527072571316239e-08,
+          -6.706665800493283e-08,
+          0.0
+        ],
+        [
+          5.5301640600191604e-08,
+          0.9902680516242981,
+          0.13917310535907745,
+          0.22999998927116394
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "body_origin": "center_of_mass",
+      "camera_axes": "Blender: -Z optical forward, +Y image up",
+      "focal_length_mm": 18.0,
+      "sensor_width_mm": 36.0,
+      "sensor_fit": "AUTO",
+      "pixel_aspect": [
+        1,
+        1
+      ],
+      "resolution": [
+        800,
+        450
+      ],
+      "stabilization": false
+    }
+  },
+  "response_release": "immediate-v1",
+  "response_compute_limits_s": {
+    "observe": 60.0,
+    "step": 60.0,
+    "get_time": 60.0,
+    "execute_100": 60.0
+  },
+  "response_compute_policy": "request-60s-v1",
+  "interaction_policy": {
+    "version": "c4-hidden-no-reset-v1",
+    "hidden_reset": false,
+    "hidden_rewind": false,
+    "local_reset": true,
+    "local_rewind": "where_supported",
+    "reset_error": "reset_disabled",
+    "rejected_reset_changes_state": false,
+    "rejected_reset_ends_session": false,
+    "rejected_reset_refunds_time": false
+  },
+  "hidden_reset": false,
+  "hidden_rewind": false,
+  "score_binding": {
+    "trial": "The scoring of this trial is described in TASK.md."
+  }
+}

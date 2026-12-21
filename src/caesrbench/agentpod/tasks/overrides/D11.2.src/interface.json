@@ -1,0 +1,276 @@
+{
+  "version": "d11.2-insertion-engineering-v1",
+  "task_id": "D11.2",
+  "resources": {
+    "version": "d112-execution-v2",
+    "cpu_vcpu": 16,
+    "ram_gib": 32,
+    "gpu_count": 1,
+    "gpu_product": "NVIDIA-H100-80GB-HBM3",
+    "gpu_vram_gib": 80,
+    "gpu_allocation": "exclusive",
+    "writable_workspace_gib": 64,
+    "runtime_staging_gib": 24,
+    "processes": 256,
+    "open_files_per_process": 1024,
+    "shared_memory_mib": 256,
+    "concurrent_units": 2,
+    "roles": [
+      "development_with_local_simulation",
+      "trusted_target_simulation",
+      "evaluation"
+    ],
+    "children": "Child simulators and renderers share the parent unit entitlement",
+    "concurrency": "One development plus one target unit; evaluation follows development",
+    "storage_enforcement": "Monitored termination and emptyDir eviction thresholds; not synchronous filesystem hard quotas",
+    "development_wall_seconds": 6000,
+    "clock": "One deadline includes initialization, computation, simulation, RGB, transfer, reset and submission; no renewal",
+    "gpu_cpu_fallback": false
+  },
+  "physics": {
+    "engine": "MuJoCo",
+    "version": "3.17.0",
+    "physics_dt_s": 0.0008333333333333334,
+    "control_dt_s": 0.03333333333333333,
+    "substeps": 40,
+    "integrator": "implicitfast",
+    "solver": "Newton",
+    "iterations": 60,
+    "tolerance": 1e-09,
+    "cone": "elliptic",
+    "mating_solref": [
+      -320000,
+      -1150
+    ],
+    "other_solref": [
+      0.004,
+      1
+    ]
+  },
+  "action_order": [
+    "left_q1",
+    "left_q2",
+    "left_q3",
+    "left_q4",
+    "left_q5",
+    "left_q6",
+    "left_q7",
+    "left_gripper_width_m",
+    "right_q1",
+    "right_q2",
+    "right_q3",
+    "right_q4",
+    "right_q5",
+    "right_q6",
+    "right_q7",
+    "right_gripper_width_m"
+  ],
+  "action_ranges": [
+    [
+      -2.8973,
+      2.8973
+    ],
+    [
+      -1.7628,
+      1.7628
+    ],
+    [
+      -2.8973,
+      2.8973
+    ],
+    [
+      -3.0718,
+      -0.0698
+    ],
+    [
+      -2.8973,
+      2.8973
+    ],
+    [
+      -0.0175,
+      3.7525
+    ],
+    [
+      -2.8973,
+      2.8973
+    ],
+    [
+      0.0,
+      0.08
+    ],
+    [
+      -2.8973,
+      2.8973
+    ],
+    [
+      -1.7628,
+      1.7628
+    ],
+    [
+      -2.8973,
+      2.8973
+    ],
+    [
+      -3.0718,
+      -0.0698
+    ],
+    [
+      -2.8973,
+      2.8973
+    ],
+    [
+      -0.0175,
+      3.7525
+    ],
+    [
+      -2.8973,
+      2.8973
+    ],
+    [
+      0.0,
+      0.08
+    ]
+  ],
+  "initial_command": [
+    -1.0286150526495712,
+    0.47211684869560255,
+    0.4733264422823336,
+    -2.119199465729722,
+    -0.36106380031884316,
+    2.5144590134206792,
+    -2.660133655570861,
+    0.072,
+    0.04442762862738053,
+    0.19326460409596458,
+    0.6447661778255774,
+    -2.5672385740122916,
+    -0.2781104103291852,
+    2.7076417515465536,
+    -1.4225295671703622,
+    0.072
+  ],
+  "action": "16 finite position commands: seven joint angles in radians and total jaw opening in metres per arm; 1/30 s per action",
+  "arm_slew_rad_s": 0.8,
+  "gripper_width_slew_m_s": 0.06,
+  "control_assistance": "Finite-effort joint PD plus robot gravity compensation; public robot-only inverse-kinematics utility. No grasp weld, target-pose accessor or experiment macro.",
+  "drive_caps": {
+    "arm_Nm": [
+      87,
+      87,
+      87,
+      87,
+      12,
+      12,
+      12
+    ],
+    "each_finger_N": 30
+  },
+  "observations": "RGB and command-derived tick/time/applied_target only; no measured joints, object/wrist poses, contact force, touch, success labels, render timings or depth.",
+  "cameras": {
+    "overview": [
+      800,
+      600
+    ],
+    "left_gripper": [
+      800,
+      600
+    ],
+    "right_gripper": [
+      800,
+      600
+    ]
+  },
+  "calibration": {
+    "overview": {
+      "position_m": [
+        1.85,
+        -2.35,
+        1.95
+      ],
+      "look_at_m": [
+        0,
+        -0.02,
+        0.91
+      ],
+      "lens_mm": 48,
+      "sensor_width_mm": 36
+    },
+    "wrist": {
+      "left_gripper": {
+        "body": "a0_hand",
+        "position_m": [
+          -0.055,
+          -0.075,
+          0.025
+        ],
+        "look_at_m": [
+          -0.04,
+          0,
+          0.1034
+        ],
+        "lens_mm": 24.0
+      },
+      "right_gripper": {
+        "body": "a1_hand",
+        "position_m": [
+          -0.055,
+          -0.075,
+          0.025
+        ],
+        "look_at_m": [
+          -0.075,
+          0,
+          0.1034
+        ],
+        "lens_mm": 24.0
+      }
+    },
+    "coordinates": "Wrist extrinsics fixed in the corresponding hand-body frame; moving measured camera extrinsics are not returned."
+  },
+  "renderer": {
+    "blender": "4.5.3",
+    "engine": "Cycles",
+    "device": "CUDA",
+    "samples": 8,
+    "denoiser": "OPENIMAGEDENOISE",
+    "gpu_denoising": true,
+    "cpu_fallback": false
+  },
+  "operations": [
+    "observe",
+    "step",
+    "execute",
+    "get_time",
+    "time_left",
+    "end_episode",
+    "finish"
+  ],
+  "execute": "1..20 actions; last completed state only, no event-based early stopping",
+  "allow_rewind": false,
+  "reset": "Disabled on the hidden target. A reset request returns reset_disabled without changing state, tick, episode, accounting or deadline. Local simulator reset remains available.",
+  "target_changes": "The hidden world differs from this package in some numeric physical quantities; which and how many is not given",
+  "deadline": "6000 active wall seconds including startup, local work, target interaction, rendering, transfer and submission; reset/reconnect/retry cannot renew it",
+  "transport": "Immediate publication; whole-request compute ceiling 60 s, including batches. Original wall deadline remains authoritative.",
+  "scope": "Independent rigid workpieces with unilateral contacts; robot intra-arm collision filtering matches the complete original model. Camera housings are ideal optical mounts, not additional collision bodies.",
+  "response_release": "immediate-v1",
+  "response_compute_limits_s": {
+    "observe": 60.0,
+    "step": 60.0,
+    "get_time": 60.0,
+    "execute_20": 60.0
+  },
+  "response_compute_policy": "request-60s-v1",
+  "interaction_policy": {
+    "version": "c4-hidden-no-reset-v1",
+    "hidden_reset": false,
+    "hidden_rewind": false,
+    "local_reset": true,
+    "local_rewind": "where_supported",
+    "reset_error": "reset_disabled",
+    "rejected_reset_changes_state": false,
+    "rejected_reset_ends_session": false,
+    "rejected_reset_refunds_time": false
+  },
+  "hidden_reset": false,
+  "hidden_rewind": false
+}

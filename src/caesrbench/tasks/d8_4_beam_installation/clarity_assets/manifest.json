@@ -1,0 +1,20 @@
+{
+  "blender": "4.5.3 LTS",
+  "objects": 136,
+  "source_sha256": {
+    "src/caesrbench/tasks/d8_4_beam_installation/visual_study_r3.py": "846d73a2402bbb9c0240ea758cf7b293d8a470f02dbbd3ea4ccce98fc1f9ee1d",
+    "src/caesrbench/tasks/d8_4_beam_installation/blender_style_v4.py": "b328f0fd4d0fcadedff423cff21bd4adba338c3b9cf0197594a9d8eb37154cb7",
+    "src/caesrbench/tasks/d8_4_beam_installation/blender_style.py": "8260ae828f2721277b46a517d427b53034e450a2a5df480e26d6f9cd0f732647",
+    "src/caesrbench/tasks/d8_4_beam_installation/hook_geometry.py": "da105aaa170abdb94ae33763d5140b957f94c09f4633ab76bf1e968f63cfa832",
+    "src/caesrbench/tasks/d8_4_beam_installation/scene.py": "27c7048e78d51131a07c17ae6fe34ee12c7a066089ff3ff88426f534bceaa9af",
+    "src/caesrbench/tasks/c3_common/d8_structural_art.py": "9c386cbd3d77cf83a4bd5a93c0c40eed92523e0c5d81ddd4104859b929f43729",
+    "src/caesrbench/tasks/c3_common/d8_manufactured_finish.py": "0427c67f07ca50f44b4a907df302c0331d08883614d5795be32e802d51f4caf9"
+  },
+  "asset_sha256": "94baea600f100c237db9cc6626a3206be83062d4031aad44b1442cc6b45aff83",
+  "view": {
+    "exposure": -0.44999998807907104,
+    "look": "AgX - Medium High Contrast",
+    "transform": "AgX"
+  },
+  "world": "world"
+}

@@ -1,0 +1,29 @@
+--- a/engine_core_util.c	2026-11-11 06:04:32.048000000 +0000
++++ b/engine_core_util.c	2026-11-11 06:04:32.092000000 +0000
+@@ -896,22 +896,11 @@
+ 
+ // extract 6D force:torque for one contact, in contact frame
+ void mj_contactForce(const mjModel* m, const mjData* d, int id, mjtNum result[6]) {
+-  mjContact* con;
+-
+-  // clear result
++  // d54: contact force extraction removed
++  (void)m;
++  (void)d;
++  (void)id;
+   mju_zero(result, 6);
+-
+-  // make sure contact is valid
+-  if (id >= 0 && id < d->ncon && d->contact[id].efc_address >= 0) {
+-    // get contact pointer
+-    con = d->contact + id;
+-
+-    if (mj_isPyramidal(m)) {
+-      mju_decodePyramid(result, d->efc_force + con->efc_address, con->friction, con->dim);
+-    } else {
+-      mju_copy(result, d->efc_force + con->efc_address, con->dim);
+-    }
+-  }
+ }
+ 
+ 

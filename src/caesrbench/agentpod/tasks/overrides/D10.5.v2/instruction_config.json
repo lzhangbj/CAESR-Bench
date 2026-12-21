@@ -1,0 +1,34 @@
+{
+  "version": "c4-instructions-v1",
+  "task_id": "D10.5",
+  "title": "D10.5 — Offline soft-gripper diagnosis",
+  "source_prompt_sha256": "f9f43aeb81a0f02de949c81c18ad9f4b12970591442efc87477aee84330ff242",
+  "supplied": "Three 10-second sequences, total **30 simulated seconds**, include initialization\nand settling. s01: 60 g empty rigid teapot, yaw 30 degrees; s02: same teapot,\nyaw 90 degrees with staggered inflation and mid-motion vent; s03: 45 g rigid\nfigurine, opposite horizontal motion with a vent pulse. Lids and limbs are fixed.\nTwo synchronized cameras per world: fixed oblique and palm-mounted wrist.\nThe 12 MP4s are 640×480, 25 fps, exactly 10 seconds, timestamps 0..9.96 seconds.\nWorld endpoints at 10 seconds are not an additional frame. There is no hidden warmup.\nCalibration uses Blender camera coordinates (local -Z forward, +Y up), 36 mm\nsensor width, horizontal sensor fit, square pixels and centered principal point.\nThe wrist mount is relative to the palm geom frame; its look-at is also in that\nframe. Only fixed mounting calibration is supplied, never target camera motion.",
+  "boundaries": "Canonical material, pneumatic or contact parameter fields changed (one or more; the number is not given).\nFind their identities and current values using the complete original simulator and\nthree fixed paired RGB sequences. Geometry, rigid masses, gas temperature, camera\nmounts, lighting, controls and numerical settings are fixed. `schema.json` lists\nall editable fields of this model, their original values, units and positive\nnumeric domains. It is not filtered using the changed instance. No numeric target\nstate or live target connection is available. Every clip shares the same changes.\n\nAuthoritative physics is MuJoCo **3.3.2**, fixed **dt=0.0001 s**, implicitfast,\nNewton, elliptic cones, 100 iterations, tolerance 1e-10. Controls update at dt;\nRGB interval is 0.04 s. Blender **4.5.3 LTS** renders the physical transforms.\nNo cross-timestep convergence assumption is required.\n\nEach 120 mm finger has 12 spatial rod links, bending, lateral and torsional\ncoordinates. Lateral/torsional stiffness is fixed at 4×/2× bending stiffness.\nCavity V=6e-6 + 1.2e-6 sum(bend angles) m³; pressure moment=(p-101325)×1.2e-6 N m.\nAir is isothermal at 293.15 K. The shared 40 ml supply feeds independent inlet /\nexhaust valves. Joint damping is rigidity times retardation divided by link length.\nContact uses compound object surfaces with real handle openings. Fingers use\ncapsule contacts with a continuous visual envelope and rounded ends. This is an\nauthored reduced model inspired by three-finger pneumatic grippers, not a commercial\ndigital twin or chamber-wall FEM. Wall bulging, variable temperature, same-finger\nself-contact and deformable object surfaces are outside this model. The working support plane is physical. Compact palm, cartridges and wrist hardware\nare noncontact visual fixtures with a fixed inertial proxy. Their geometry is\npublic in `hardware.py`; the first two finger cells attach within each cartridge.\nHardware clearance from the object and free fingers is checked on the fixed\nrecordings. Arbitrary local controls are not guaranteed to avoid these fixtures.\n\nThe silicone surface is a voxel-tessellated union of the actual contact capsules\n(0.3 mm voxel size), including their real rounded tips. It does not shrink the\ncontact radius or add carved surface grooves. The object uses the same analytic\ncompound primitives with ordinary polygon tessellation. Fixed videos and SDK\nobservations use the same renderer, 640×480 resolution, 8 Cycles samples, CUDA GPU\nrendering, GPU OpenImageDenoise and AgX color transform. A single visible leased\nGPU is required. Repeated observations reuse one Blender process; call `close()`\nto release it. CPU mesh updates remain synchronized with every physical state. Lighting and materials are fixed. Finite\npolygon/voxel resolution, denoising and MP4 encoding affect pixel precision.",
+  "interface_sections": [
+    {
+      "title": "Local SDK",
+      "text": "```python\nfrom caesrbench.tasks.d10_5_softgripper_v5.sdk import Client\nc = Client('s01')\nc.execute(1.0)                  # supplied sequence; final state only\nc.checkpoint('before')\nc.execute(.2)\nstate = c.inspect()             # only this LOCAL hypothesis's numeric state\nc.rewind('before')              # mechanical, gas, valves, warm-start, bookkeeping\nc.edit({'supply.pump_gain': 1.1}) # rebuilds at t=0; invalidates old checkpoints\nc.reset()                      # preserves edits; restarts physical history\n```\n\n`execute(seconds, controls=None)` requires a positive integer multiple of dt.\nIt clips at the sequence's 10-second endpoint and reports the actual executed\nstep count. Controls may be one constant 9-value row or one row per requested\nstep: pump, fill_0..2, vent_0..2 in [0,1], stage_x in [-0.08,0.08] m, stage_z in\n[0,0.08] m relative to its initial mount. Coordinates: z up, x along the carriage,\ny transverse; finger IDs start at +x then advance counterclockwise around +z.\nThe carriage uses finite ±40 N servos, not kinematic position overrides.\n`observe(directory, blender=..., view='wrist'|'oblique')` saves final RGB and\nfixed calibration; `render_jobs()` exports only local render geometry.\nFailed integration invalidates that local world: reset before continuing."
+    },
+    {
+      "title": "Fixed solver refresh and passive observation",
+      "text": "The discrete simulator performs an additional full MuJoCo forward solve after\nevery **400 physics steps (0.04 s)** on an absolute simulation-step grid. This\nfixed refresh cadence is part of the disclosed numerical model and is shared by\noriginal, changed and local worlds. It does not depend on execute batch size,\nRGB requests or numeric sampling. Intermediate observations update Cartesian\nkinematics only. Contact summaries describe the most recent solved contact state.\nReset starts the same phase; rewind restores the simulation time and integrator\nstate. This explicitly preserves the evidence-generation numerical trajectory\nwhile removing the earlier SDK's accidental output-stride dependence."
+    }
+  ],
+  "quickstart_shell": "python -m caesrbench.tasks.d10_5_softgripper_v5.sdk --sequence s01 --seconds 1 --output /work/replay --blender /opt/blender/blender --view wrist",
+  "evidence_sources": [
+    "initialization.json",
+    "schema.json"
+  ],
+  "samples": 8,
+  "optimization_guidance": "c4-optimization-v2",
+  "development_seconds": 3600,
+  "scoring_disclosure": "c4-private-scoring-v1",
+  "score_binding": {
+    "version": "c4-score-binding-v1",
+    "policy_id": "c4-score-20261108-a"
+  },
+  "module": "d10_5_softgripper_v5",
+  "contract_sha256": "8975dae4d526ecdf4604486f5734d1d994b989e24121d42dd9a3c07eb58d1656",
+  "submission_path": "/work/submission/diagnosis.json"
+}

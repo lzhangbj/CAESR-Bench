@@ -1,0 +1,86 @@
+#!/bin/sh
+# caesrbench-finish: ask the controller to end the session now. It is the only
+# way to end the session before the deadline. For a task with a submission it
+# works only after a submission has been accepted with caesrbench-submit; for a
+# task without submission it works at any time.
+# Exit 0 = the session has ended, 2 = cannot ask, 3 = no answer in time,
+# 5 = refused (the answer line starts with "NOT YET:"): the session continues.
+# POSIX sh only.
+
+d="${CAESRBENCH_CONTROL_DIR:-/work/.caesrbench}"
+poll="${CAESRBENCH_SUBMIT_POLL:-1}"
+limit="${CAESRBENCH_SUBMIT_TIMEOUT:-900}"
+
+case "${1:-}" in
+  -h|--help)
+    echo "usage: caesrbench-finish"
+    echo "Ends the session now. Afterwards no further commands or submissions are possible."
+    echo "It works only after a submission has been accepted with caesrbench-submit; before"
+    echo "that it is refused (NOT YET) and the session continues. The last accepted submission"
+    echo "is the one that will be evaluated."
+    echo "For a task without submission it works at any time and nothing is submitted."
+    exit 0 ;;
+esac
+
+if [ ! -d "$d" ]; then
+  echo "caesrbench-finish: control directory not found: $d" >&2
+  exit 2
+fi
+
+fe=$(sed -n 's/.*"finish_epoch": *\([0-9][0-9]*\).*/\1/p' "$d/deadline.json" 2>/dev/null)
+if [ -z "$fe" ] || [ "$(date +%s)" -ge "$fe" ]; then
+  echo "caesrbench-finish: this ends the session now; afterwards no further commands or submissions are possible."
+fi
+
+nonce=$(od -An -N8 -tx1 /dev/urandom 2>/dev/null | tr -d ' \n')
+[ -n "$nonce" ] || nonce="$$x$(date +%s)"
+ts=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+tmp="$d/.finish.request.$$"
+if ! printf '{"nonce": "%s", "time_utc": "%s"}\n' "$nonce" "$ts" > "$tmp" \
+   || ! mv -f "$tmp" "$d/finish.request"; then
+  rm -f "$tmp" 2>/dev/null
+  echo "caesrbench-finish: cannot write the finish request in $d" >&2
+  exit 2
+fi
+echo "caesrbench-finish: end of session requested at $ts (id $nonce); waiting for the controller..."
+
+ep=$(sed -n 's/.*"deadline_epoch": *\([0-9][0-9]*\).*/\1/p' "$d/deadline.json" 2>/dev/null)
+start=$(date +%s)
+r="$d/finish.response"
+while :; do
+  if [ -f "$r" ] && grep -q "\"nonce\": \"$nonce\"" "$r" 2>/dev/null; then
+    body=$(cat "$r" 2>/dev/null)
+    case "$body" in
+      *'"status": "ended"'*) rm -f "$r" 2>/dev/null; break ;;
+      *'"status": "refused"'*)
+        rm -f "$r" 2>/dev/null
+        msg=$(printf '%s\n' "$body" | sed -n 's/.*"message": "\(.*\)"}[[:space:]]*$/\1/p' | sed 's/\\"/"/g; s/\\\\/\\/g')
+        echo "${msg:-NOT YET: the session cannot be ended yet. The session continues.}"
+        exit 5 ;;
+    esac
+  fi
+  now=$(date +%s)
+  if [ $((now - start)) -ge "$limit" ] || { [ -n "$ep" ] && [ "$now" -gt $((ep + 30)) ]; }; then
+    echo "caesrbench-finish: no answer received. If the deadline has passed, the session has already ended." >&2
+    exit 3
+  fi
+  sleep "$poll"
+done
+
+reason=$(printf '%s\n' "$body" | sed -n 's/.*"reason": "\(.*\)"}[[:space:]]*$/\1/p' | sed 's/\\"/"/g; s/\\\\/\\/g')
+seq=$(printf '%s\n' "$body" | sed -n 's/.*"seq": *\([0-9][0-9]*\).*/\1/p')
+case "$body" in
+  *'"no_submission": true'*)
+    echo "This task has no submission: the simulator scores the episode." ;;
+  *'"submitted": true'*)
+    case "$body" in
+      *'"accepted": true'*)
+        echo "No submission had been accepted, so the current content of /work/submission was submitted: ACCEPTED${reason:+ ($reason)}. It is the final submission." ;;
+      *)
+        echo "No submission had been accepted, so the current content of /work/submission was submitted: REJECTED: ${reason:-no reason given}" ;;
+    esac ;;
+  *)
+    echo "Your last accepted submission${seq:+ #$seq} is final and will be evaluated." ;;
+esac
+echo "caesrbench-finish: the session has ended."
+exit 0

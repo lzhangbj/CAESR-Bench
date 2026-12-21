@@ -1,0 +1,125 @@
+{
+  "task_id": "D2.5",
+  "profile": "d2.5-direct-reconstruction-v2",
+  "submission_mode": "scene",
+  "package_bytes": 536870912,
+  "qualification": "new_harbor_public_copy_requires_runtime_admission",
+  "benchmark_eligible": false,
+  "submission_bytes": 536870912,
+  "capture_bytes": 536870912,
+  "stages": {
+    "development": {
+      "role": "development",
+      "active_seconds": 3600,
+      "execution": {
+        "cpu_cores": 8,
+        "memory_mib": 65536,
+        "workspace_mib": 65536,
+        "gpu_count": 1,
+        "workspace_medium": "Disk",
+        "cuda_cache_mib": 4096,
+        "runtime_storage_mib": 8192
+      },
+      "qualification": "engineering_unqualified",
+      "storage_enforcement": "kubernetes_ephemeral_storage_eviction_not_hard_quota",
+      "shared_memory_accounting": "included_in_pod_ram",
+      "cuda_cache_accounting": "included_in_workspace",
+      "readonly_runtime_storage_mib": 8192,
+      "runtime_storage_accounting": "separate_infrastructure_emptydir_outside_workspace_allowance",
+      "snapshot_storage_accounting": "trusted_snapshot_up_to_512_MiB_plus_compressed_copy_share_workspace",
+      "gpu_allocation": "one_whole_device_no_fractional_vram_quota",
+      "setup_counts_as_active_time": false,
+      "profile": "d2.5-direct-reconstruction-v2",
+      "submission_format": "d2.5-direct-reconstruction-v2",
+      "capture_format": "d2-reconstruction-v1",
+      "purpose": "agent_development_and_export",
+      "executes_submission_program": true,
+      "rendering": {
+        "engine": "CYCLES",
+        "device": "CUDA",
+        "gpu_count": 1,
+        "settings_source": "scene_contract.json/render_settings",
+        "cpu_fallback": false
+      },
+      "benchmark_eligible": false,
+      "kind": "development",
+      "budget_scope": "development",
+      "shared_scope_limit_seconds": null,
+      "resources": {
+        "cpu_limit": 8,
+        "cpu_request": 8,
+        "gpu_count": 1,
+        "gpu_types": [
+          "H100 80GB"
+        ],
+        "memory_limit_mib": 65536,
+        "memory_request_mib": 65536,
+        "runtime_mib": 8192,
+        "workspace_mib": 65536
+      }
+    },
+    "judge": {
+      "role": "judge",
+      "active_seconds": 1800,
+      "execution": {
+        "cpu_cores": 4,
+        "memory_mib": 65536,
+        "workspace_mib": 65536,
+        "gpu_count": 1,
+        "workspace_medium": "Disk",
+        "cuda_cache_mib": 4096,
+        "runtime_storage_mib": 8192
+      },
+      "qualification": "engineering_unqualified",
+      "storage_enforcement": "kubernetes_ephemeral_storage_eviction_not_hard_quota",
+      "shared_memory_accounting": "included_in_pod_ram",
+      "cuda_cache_accounting": "included_in_workspace",
+      "readonly_runtime_storage_mib": 8192,
+      "runtime_storage_accounting": "separate_infrastructure_emptydir_outside_workspace_allowance",
+      "snapshot_storage_accounting": "trusted_snapshot_up_to_512_MiB_plus_compressed_copy_share_workspace",
+      "gpu_allocation": "one_whole_device_no_fractional_vram_quota",
+      "setup_counts_as_active_time": false,
+      "profile": "d2.5-direct-reconstruction-v2",
+      "submission_format": "d2.5-direct-reconstruction-v2",
+      "capture_format": "d2-reconstruction-v1",
+      "purpose": "numeric_scene_judging",
+      "executes_submission_program": false,
+      "rendering": {
+        "engine": "CYCLES",
+        "device": "CUDA",
+        "gpu_count": 1,
+        "settings_source": "scene_contract.json/render_settings",
+        "cpu_fallback": false
+      },
+      "benchmark_eligible": false,
+      "kind": "judge",
+      "budget_scope": "judge",
+      "shared_scope_limit_seconds": null,
+      "resources": {
+        "cpu_limit": 4,
+        "cpu_request": 4,
+        "gpu_count": 1,
+        "gpu_types": [
+          "H100 80GB"
+        ],
+        "memory_limit_mib": 65536,
+        "memory_request_mib": 65536,
+        "runtime_mib": 8192,
+        "workspace_mib": 65536
+      }
+    }
+  },
+  "schema": "harbor-c1-public-v1",
+  "publication_version": "harbor-c1-public-v1",
+  "target_profile_sha256": "32ba2704282bde8048e78f70b0e46ad344360a63ed8c290cc5f2bee524b4654c",
+  "development_seconds": 3600,
+  "source_bytes": 536870912,
+  "agent_time_policy": "single-10m-notice-v1",
+  "reminder_interval_seconds": null,
+  "finalization_warning_seconds": 600,
+  "extra_five_minute_warning": false,
+  "submission_deadline_utc": null,
+  "setup_and_queue_excluded": true,
+  "retries_reset_deadline": false,
+  "enforcement_qualified": false
+}

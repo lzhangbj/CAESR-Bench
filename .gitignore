@@ -1,0 +1,31 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+/build/
+/dist/
+.pytest_cache/
+
+# Credentials
+.env
+.env.*
+*.pem
+*.key
+api_key.yaml
+
+# Caches, agent CLI bundles and run records
+.cache/
+/runs/
+*.log
+
+# Blender backups
+*.blend[0-9]*
+
+# Editors and operating system
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*~

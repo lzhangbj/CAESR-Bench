@@ -1,0 +1,7 @@
+{
+  "geometry_sha256": "ae3597ec051ed5f63e303698e0042e4db9f87e6fc507e54b6b63f8f591325c37",
+  "hole_diameter_m": 0.26,
+  "blender": "4.5.3 LTS",
+  "asset_sha256": "de09353abddbb077f1fea44951943943f47cfd4848c3696ac21463fef8a7dba3",
+  "build_script": "scripts/d7_5_table_tennis/bake_visual_v10.py"
+}

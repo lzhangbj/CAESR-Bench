@@ -1,0 +1,1084 @@
+{
+  "interface": {
+    "schema_version": "c3-interface-v2",
+    "task_id": "D8.5",
+    "profile": "d85-tiago-vestibule-offline-dev-v4",
+    "control_dt_s": 0.05,
+    "physics_dt_s": 0.001,
+    "physics_substeps": 50,
+    "batch_max_actions": 20,
+    "own_base_pose_instrument": false,
+    "action": {
+      "schema_version": "c3-action-v2",
+      "control_dt_s": 0.05,
+      "fields": [
+        {
+          "name": "base_velocity",
+          "size": 3,
+          "low": [
+            -0.6,
+            -0.6,
+            -1.5
+          ],
+          "high": [
+            0.6,
+            0.6,
+            1.5
+          ],
+          "unit": "m/s, m/s, rad/s",
+          "description": "Body-frame forward, left, yaw targets; bounded planar traction approximation",
+          "rate_limit": [
+            0.8,
+            0.8,
+            3.0
+          ],
+          "response_tau_s": null
+        },
+        {
+          "name": "left_arm_target_rad",
+          "size": 7,
+          "low": [
+            -1.1781,
+            -1.1781,
+            -0.785398,
+            -0.392699,
+            -2.0944,
+            -1.41372,
+            -2.0944
+          ],
+          "high": [
+            1.5708,
+            1.5708,
+            3.92699,
+            2.35619,
+            2.0944,
+            1.41372,
+            2.0944
+          ],
+          "unit": "rad",
+          "description": "Seven arm joints 1 through 7",
+          "rate_limit": 1.6,
+          "response_tau_s": null
+        },
+        {
+          "name": "right_arm_target_rad",
+          "size": 7,
+          "low": [
+            -1.1781,
+            -1.1781,
+            -0.785398,
+            -0.392699,
+            -2.0944,
+            -1.41372,
+            -2.0944
+          ],
+          "high": [
+            1.5708,
+            1.5708,
+            3.92699,
+            2.35619,
+            2.0944,
+            1.41372,
+            2.0944
+          ],
+          "unit": "rad",
+          "description": "Seven arm joints 1 through 7",
+          "rate_limit": 1.6,
+          "response_tau_s": null
+        },
+        {
+          "name": "gripper_opening_m",
+          "size": 2,
+          "low": [
+            0.0,
+            0.0
+          ],
+          "high": [
+            0.09,
+            0.09
+          ],
+          "unit": "m",
+          "description": "Left and right total jaw opening; 16 N per finger",
+          "rate_limit": 0.1,
+          "response_tau_s": null
+        },
+        {
+          "name": "torso_height_m",
+          "size": 1,
+          "low": [
+            0.0
+          ],
+          "high": [
+            0.35
+          ],
+          "unit": "m",
+          "description": "Torso lift target",
+          "rate_limit": 0.1,
+          "response_tau_s": null
+        },
+        {
+          "name": "head_target_rad",
+          "size": 2,
+          "low": [
+            -1.309,
+            -1.0472
+          ],
+          "high": [
+            1.309,
+            0.785398
+          ],
+          "unit": "rad",
+          "description": "Head pan and tilt",
+          "rate_limit": 1.0,
+          "response_tau_s": null
+        }
+      ],
+      "columns": [
+        "base_velocity[0]",
+        "base_velocity[1]",
+        "base_velocity[2]",
+        "left_arm_target_rad[0]",
+        "left_arm_target_rad[1]",
+        "left_arm_target_rad[2]",
+        "left_arm_target_rad[3]",
+        "left_arm_target_rad[4]",
+        "left_arm_target_rad[5]",
+        "left_arm_target_rad[6]",
+        "right_arm_target_rad[0]",
+        "right_arm_target_rad[1]",
+        "right_arm_target_rad[2]",
+        "right_arm_target_rad[3]",
+        "right_arm_target_rad[4]",
+        "right_arm_target_rad[5]",
+        "right_arm_target_rad[6]",
+        "gripper_opening_m[0]",
+        "gripper_opening_m[1]",
+        "torso_height_m",
+        "head_target_rad[0]",
+        "head_target_rad[1]"
+      ],
+      "semantics": "Targets address actuators with the published bounds, rate limits and response dynamics; they never set body poses directly. Out-of-range values are rejected (recoverable protocol error)."
+    },
+    "observation": {
+      "schema_version": "c3-observation-v2",
+      "units": "SI; angles in radians unless a unit says degrees; RGB only",
+      "instruments": {
+        "wheel_rate_rad_s": {
+          "size": 4,
+          "unit": "rad/s",
+          "kind": "float",
+          "description": "Front left, front right, rear left, rear right. Driven rolling approximation; not ground speed, no lateral odometry"
+        },
+        "base_gyro_rad_s": {
+          "size": 3,
+          "unit": "rad/s",
+          "kind": "float",
+          "description": "Body-frame IMU angular velocity"
+        },
+        "base_tilt_rad": {
+          "size": 2,
+          "unit": "rad",
+          "kind": "float",
+          "description": "Gravity referenced roll and pitch; no heading or translational pose"
+        },
+        "arm_angle_rad": {
+          "size": 14,
+          "unit": "rad",
+          "kind": "float",
+          "description": "Left joints 1..7 then right joints 1..7"
+        },
+        "arm_rate_rad_s": {
+          "size": 14,
+          "unit": "rad/s",
+          "kind": "float",
+          "description": "Arm encoder rates"
+        },
+        "gripper_opening_m": {
+          "size": 2,
+          "unit": "m",
+          "kind": "float",
+          "description": "Left and right total finger opening"
+        },
+        "grip_force_N": {
+          "size": 2,
+          "unit": "N",
+          "kind": "float",
+          "description": "Left and right mean absolute finger actuator force"
+        },
+        "torso_height_m": {
+          "size": 1,
+          "unit": "m",
+          "kind": "float",
+          "description": "Torso lift encoder"
+        },
+        "head_angle_rad": {
+          "size": 2,
+          "unit": "rad",
+          "kind": "float",
+          "description": "Head pan and tilt encoders"
+        },
+        "wrist_wrench": {
+          "size": 12,
+          "unit": "N, N*m",
+          "kind": "float",
+          "description": "Left force xyz, torque xyz, then right, each in wrist site frame; includes inertial and gravity load"
+        },
+        "servo_targets": {
+          "size": 22,
+          "unit": "mixed SI",
+          "kind": "float",
+          "description": "Current rate-limited targets in action-column order"
+        }
+      },
+      "cameras": {
+        "head": {
+          "rgb": {
+            "dtype": "uint8",
+            "shape": [
+              480,
+              640,
+              3
+            ]
+          },
+          "depth_m": null,
+          "every_ticks": 4,
+          "sensor_rate_hz": 5.0,
+          "fields": [
+            "rgb",
+            "tick",
+            "time_s",
+            "fresh"
+          ],
+          "note": "tick/time_s identify the sampled frame; fresh means rendered at the current tick. execute returns only the last executed observation; include_images=false omits RGB arrays."
+        },
+        "left_wrist": {
+          "rgb": {
+            "dtype": "uint8",
+            "shape": [
+              240,
+              320,
+              3
+            ]
+          },
+          "depth_m": null,
+          "every_ticks": 4,
+          "sensor_rate_hz": 5.0,
+          "fields": [
+            "rgb",
+            "tick",
+            "time_s",
+            "fresh"
+          ],
+          "note": "tick/time_s identify the sampled frame; fresh means rendered at the current tick. execute returns only the last executed observation; include_images=false omits RGB arrays."
+        },
+        "right_wrist": {
+          "rgb": {
+            "dtype": "uint8",
+            "shape": [
+              240,
+              320,
+              3
+            ]
+          },
+          "depth_m": null,
+          "every_ticks": 4,
+          "sensor_rate_hz": 5.0,
+          "fields": [
+            "rgb",
+            "tick",
+            "time_s",
+            "fresh"
+          ],
+          "note": "tick/time_s identify the sampled frame; fresh means rendered at the current tick. execute returns only the last executed observation; include_images=false omits RGB arrays."
+        }
+      },
+      "lifecycle_fields": [
+        "schema_version",
+        "episode_id",
+        "tick",
+        "time_s",
+        "feedback",
+        "budget"
+      ],
+      "feedback": {
+        "terminated": "Always: current episode ended",
+        "can_continue": "Always: further forward actions allowed",
+        "success": "Optional: task_success",
+        "subgoals": "Optional: task_progress",
+        "termination_reason": "Generic task_ended unless task_failure_details enabled"
+      },
+      "sdk_reply_fields": [
+        "ok",
+        "error",
+        "terminal",
+        "observation",
+        "requested_actions",
+        "executed_actions",
+        "episode_actions"
+      ]
+    },
+    "cameras": [
+      {
+        "name": "head",
+        "width": 640,
+        "height": 480,
+        "fovy_deg": 75.0,
+        "mount_body": "head_2_link",
+        "every_ticks": 4,
+        "depth": false,
+        "description": "Head-mounted RGB camera; movable pan/tilt",
+        "intrinsics": {
+          "fx": 312.77408948188935,
+          "fy": 312.77408948188935,
+          "cx": 320.0,
+          "cy": 240.0,
+          "width": 640,
+          "height": 480,
+          "model": "pinhole, no distortion",
+          "depth": null
+        }
+      },
+      {
+        "name": "left_wrist",
+        "width": 320,
+        "height": 240,
+        "fovy_deg": 75.0,
+        "mount_body": "arm_left_7_link",
+        "every_ticks": 4,
+        "depth": false,
+        "description": "RGB camera beside wrist, looking toward finger tips",
+        "intrinsics": {
+          "fx": 156.38704474094467,
+          "fy": 156.38704474094467,
+          "cx": 160.0,
+          "cy": 120.0,
+          "width": 320,
+          "height": 240,
+          "model": "pinhole, no distortion",
+          "depth": null
+        }
+      },
+      {
+        "name": "right_wrist",
+        "width": 320,
+        "height": 240,
+        "fovy_deg": 75.0,
+        "mount_body": "arm_right_7_link",
+        "every_ticks": 4,
+        "depth": false,
+        "description": "RGB camera beside wrist, looking toward finger tips",
+        "intrinsics": {
+          "fx": 156.38704474094467,
+          "fy": 156.38704474094467,
+          "cx": 160.0,
+          "cy": 120.0,
+          "width": 320,
+          "height": 240,
+          "model": "pinhole, no distortion",
+          "depth": null
+        }
+      }
+    ],
+    "notes": [
+      "Fixed scene; final artifact is fixed action data. Read the current TASK and EVALUATION.",
+      "Feedback switches fixed by trusted run configuration. No runtime efficiency or total score.",
+      "Wall-clock development; rewind only when enabled; no policy API."
+    ]
+  },
+  "scene": {
+    "schema_version": "c3-scene-public-v1",
+    "task_id": "D8.5",
+    "robot": {
+      "model": "TIAGo++ dual arm, pinned MuJoCo Menagerie geometry; modified bounded controls",
+      "initial_base_pose": [
+        -1.3,
+        -0.1,
+        0
+      ],
+      "initial_arm_rad": {
+        "left": [
+          0.2,
+          -0.9,
+          1.5,
+          1.8,
+          0.0,
+          0.7,
+          0.0
+        ],
+        "right": [
+          0.20958,
+          -0.90054,
+          1.50758,
+          1.79404,
+          0.0,
+          0.70029,
+          0.0
+        ]
+      },
+      "travel_arm_rad": {
+        "left": [
+          1.0,
+          1.0,
+          1.0,
+          2.3,
+          -1.5,
+          1.2,
+          0.0
+        ],
+        "right": [
+          1.0,
+          1.0,
+          1.0,
+          2.3,
+          -1.5,
+          1.2,
+          0.0
+        ]
+      },
+      "initial_torso_m": 0.15,
+      "arm_servo": {
+        "kp": [
+          500.0,
+          1500.0,
+          700.0,
+          1000.0,
+          100.0,
+          100.0,
+          100.0
+        ],
+        "kd": [
+          25.0,
+          35.0,
+          22.0,
+          22.0,
+          5.0,
+          5.0,
+          5.0
+        ],
+        "torque_limit_Nm": [
+          43.0,
+          43.0,
+          26.0,
+          26.0,
+          3.0,
+          6.6,
+          6.6
+        ],
+        "gravity_compensation": "inside total torque bound",
+        "target_rate_rad_s": 1.6
+      },
+      "gripper": {
+        "opening_range_m": [
+          0,
+          0.09
+        ],
+        "finger_force_N": 16,
+        "finger_speed_m_s": 0.05
+      },
+      "base": {
+        "model": "Bounded planar traction, only while at least one wheel touches ground. Not a full roller simulation.",
+        "force_limit_N": 250,
+        "yaw_torque_limit_Nm": 120,
+        "position_reference_windup": [
+          0.06,
+          0.06,
+          0.1
+        ],
+        "wheel_radius_m": 0.0762,
+        "half_track_m": 0.223175,
+        "wheel_rates": "Finite-effort forward/yaw wheel rotations; lateral motion has no wheel-encoder odometry. Wheel rates are not ground-speed measurements. No truth-corrected odometry provided."
+      },
+      "head_joint_range_rad": [
+        [
+          -1.309,
+          1.309
+        ],
+        [
+          -1.0472,
+          0.785398
+        ]
+      ]
+    },
+    "building": {
+      "door_width_m": 1.0,
+      "wall_centres_x_m": [
+        0,
+        1.35
+      ],
+      "wall_thickness_m": 0.1,
+      "vestibule_y_range_m": [
+        -0.7,
+        0.7
+      ],
+      "goal": {
+        "bounds_candidate_m": [
+          2.7,
+          3.7,
+          -1.0,
+          1.0
+        ],
+        "complete_chassis": true,
+        "half_extents_m": [
+          0.36,
+          0.3
+        ]
+      }
+    },
+    "doors": {
+      "initial": "Both closed and latched",
+      "max_open_deg": 110,
+      "door1": {
+        "hinge_xyz_m": [
+          -0.075,
+          0.5,
+          0
+        ],
+        "axis": [
+          0,
+          0,
+          -1
+        ],
+        "panel_local_center_m": [
+          0,
+          -0.5,
+          1.035
+        ],
+        "panel_half_size_m": [
+          0.02,
+          0.495,
+          1.025
+        ],
+        "handle_pivot_local_m": [
+          -0.08,
+          -0.91,
+          1.0
+        ],
+        "lever_length_m": 0.14,
+        "lever_axis": [
+          -1,
+          0,
+          0
+        ],
+        "lever_rest_direction": [
+          0,
+          1,
+          0
+        ],
+        "lever_range_deg": [
+          0,
+          45
+        ],
+        "lever_radius_m": 0.012,
+        "press_threshold_deg": 25,
+        "opens_toward": "start side -x"
+      },
+      "door2": {
+        "hinge_xyz_m": [
+          1.425,
+          -0.5,
+          0
+        ],
+        "axis": [
+          0,
+          0,
+          -1
+        ],
+        "panel_local_center_m": [
+          0,
+          0.5,
+          1.035
+        ],
+        "panel_half_size_m": [
+          0.02,
+          0.495,
+          1.025
+        ],
+        "bar_pivot_local_m": [
+          -0.07,
+          0.5,
+          1.0
+        ],
+        "press_threshold_m": 0.015,
+        "bar_axis": [
+          1,
+          0,
+          0
+        ],
+        "bar_travel_m": 0.03,
+        "bar_length_m": 0.7,
+        "bar_radius_m": 0.02,
+        "opens_toward": "goal side +x"
+      },
+      "interlock": "Door 2 can unlatch only if bar >15 mm and absolute door 1 angle <1 degree. Relatch strike zone is absolute hinge angle <0.5 degree; lever >25 degrees retracts door 1 latch. This is one-way unlocking, not mutual exclusion.",
+      "closer": {
+        "model": "T0 + K*angle toward closed; separate opening/closing damping, no long delay zone",
+        "preload_range_Nm": [
+          [
+            5,
+            7
+          ],
+          [
+            7,
+            9
+          ]
+        ],
+        "stiffness_Nm_rad": [
+          3,
+          4
+        ],
+        "closing_damping_Nms_rad": [
+          45,
+          40
+        ],
+        "opening_damping_Nms_rad": [
+          2,
+          3
+        ]
+      }
+    },
+    "terminal_conditions": [
+      {
+        "name": "safety_tilt",
+        "rule": "Tilt >=45 degrees is latched at physics substeps; complete the valid 50 ms action then stop. Retain earlier event credit only."
+      }
+    ],
+    "subgoals": [
+      {
+        "name": "opened",
+        "points": 5
+      },
+      {
+        "name": "door1",
+        "points": 15
+      },
+      {
+        "name": "door2",
+        "points": 20
+      },
+      {
+        "name": "parked_closed",
+        "points": 10
+      },
+      {
+        "name": "stowed",
+        "points": 5
+      },
+      {
+        "name": "stopped",
+        "points": 5
+      }
+    ],
+    "scoring": {
+      "formula": "60P+40G*min(1,800/max(N,1))",
+      "reference_ticks_candidate": 800,
+      "points": {
+        "opened": 5,
+        "door1": 15,
+        "door2": 20,
+        "parked_closed": 10,
+        "stowed": 5,
+        "stopped": 5
+      },
+      "reference_ticks": 800,
+      "id": "d85-events-r800-20261101"
+    },
+    "profile": "d85-tiago-vestibule-offline-dev-v4",
+    "interface": {
+      "schema_version": "c3-interface-v2",
+      "task_id": "D8.5",
+      "profile": "d85-tiago-vestibule-offline-dev-v4",
+      "control_dt_s": 0.05,
+      "physics_dt_s": 0.001,
+      "physics_substeps": 50,
+      "batch_max_actions": 20,
+      "own_base_pose_instrument": false,
+      "action": {
+        "schema_version": "c3-action-v2",
+        "control_dt_s": 0.05,
+        "fields": [
+          {
+            "name": "base_velocity",
+            "size": 3,
+            "low": [
+              -0.6,
+              -0.6,
+              -1.5
+            ],
+            "high": [
+              0.6,
+              0.6,
+              1.5
+            ],
+            "unit": "m/s, m/s, rad/s",
+            "description": "Body-frame forward, left, yaw targets; bounded planar traction approximation",
+            "rate_limit": [
+              0.8,
+              0.8,
+              3.0
+            ],
+            "response_tau_s": null
+          },
+          {
+            "name": "left_arm_target_rad",
+            "size": 7,
+            "low": [
+              -1.1781,
+              -1.1781,
+              -0.785398,
+              -0.392699,
+              -2.0944,
+              -1.41372,
+              -2.0944
+            ],
+            "high": [
+              1.5708,
+              1.5708,
+              3.92699,
+              2.35619,
+              2.0944,
+              1.41372,
+              2.0944
+            ],
+            "unit": "rad",
+            "description": "Seven arm joints 1 through 7",
+            "rate_limit": 1.6,
+            "response_tau_s": null
+          },
+          {
+            "name": "right_arm_target_rad",
+            "size": 7,
+            "low": [
+              -1.1781,
+              -1.1781,
+              -0.785398,
+              -0.392699,
+              -2.0944,
+              -1.41372,
+              -2.0944
+            ],
+            "high": [
+              1.5708,
+              1.5708,
+              3.92699,
+              2.35619,
+              2.0944,
+              1.41372,
+              2.0944
+            ],
+            "unit": "rad",
+            "description": "Seven arm joints 1 through 7",
+            "rate_limit": 1.6,
+            "response_tau_s": null
+          },
+          {
+            "name": "gripper_opening_m",
+            "size": 2,
+            "low": [
+              0.0,
+              0.0
+            ],
+            "high": [
+              0.09,
+              0.09
+            ],
+            "unit": "m",
+            "description": "Left and right total jaw opening; 16 N per finger",
+            "rate_limit": 0.1,
+            "response_tau_s": null
+          },
+          {
+            "name": "torso_height_m",
+            "size": 1,
+            "low": [
+              0.0
+            ],
+            "high": [
+              0.35
+            ],
+            "unit": "m",
+            "description": "Torso lift target",
+            "rate_limit": 0.1,
+            "response_tau_s": null
+          },
+          {
+            "name": "head_target_rad",
+            "size": 2,
+            "low": [
+              -1.309,
+              -1.0472
+            ],
+            "high": [
+              1.309,
+              0.785398
+            ],
+            "unit": "rad",
+            "description": "Head pan and tilt",
+            "rate_limit": 1.0,
+            "response_tau_s": null
+          }
+        ],
+        "columns": [
+          "base_velocity[0]",
+          "base_velocity[1]",
+          "base_velocity[2]",
+          "left_arm_target_rad[0]",
+          "left_arm_target_rad[1]",
+          "left_arm_target_rad[2]",
+          "left_arm_target_rad[3]",
+          "left_arm_target_rad[4]",
+          "left_arm_target_rad[5]",
+          "left_arm_target_rad[6]",
+          "right_arm_target_rad[0]",
+          "right_arm_target_rad[1]",
+          "right_arm_target_rad[2]",
+          "right_arm_target_rad[3]",
+          "right_arm_target_rad[4]",
+          "right_arm_target_rad[5]",
+          "right_arm_target_rad[6]",
+          "gripper_opening_m[0]",
+          "gripper_opening_m[1]",
+          "torso_height_m",
+          "head_target_rad[0]",
+          "head_target_rad[1]"
+        ],
+        "semantics": "Targets address actuators with the published bounds, rate limits and response dynamics; they never set body poses directly. Out-of-range values are rejected (recoverable protocol error)."
+      },
+      "observation": {
+        "schema_version": "c3-observation-v2",
+        "units": "SI; angles in radians unless a unit says degrees; RGB only",
+        "instruments": {
+          "wheel_rate_rad_s": {
+            "size": 4,
+            "unit": "rad/s",
+            "kind": "float",
+            "description": "Front left, front right, rear left, rear right. Driven rolling approximation; not ground speed, no lateral odometry"
+          },
+          "base_gyro_rad_s": {
+            "size": 3,
+            "unit": "rad/s",
+            "kind": "float",
+            "description": "Body-frame IMU angular velocity"
+          },
+          "base_tilt_rad": {
+            "size": 2,
+            "unit": "rad",
+            "kind": "float",
+            "description": "Gravity referenced roll and pitch; no heading or translational pose"
+          },
+          "arm_angle_rad": {
+            "size": 14,
+            "unit": "rad",
+            "kind": "float",
+            "description": "Left joints 1..7 then right joints 1..7"
+          },
+          "arm_rate_rad_s": {
+            "size": 14,
+            "unit": "rad/s",
+            "kind": "float",
+            "description": "Arm encoder rates"
+          },
+          "gripper_opening_m": {
+            "size": 2,
+            "unit": "m",
+            "kind": "float",
+            "description": "Left and right total finger opening"
+          },
+          "grip_force_N": {
+            "size": 2,
+            "unit": "N",
+            "kind": "float",
+            "description": "Left and right mean absolute finger actuator force"
+          },
+          "torso_height_m": {
+            "size": 1,
+            "unit": "m",
+            "kind": "float",
+            "description": "Torso lift encoder"
+          },
+          "head_angle_rad": {
+            "size": 2,
+            "unit": "rad",
+            "kind": "float",
+            "description": "Head pan and tilt encoders"
+          },
+          "wrist_wrench": {
+            "size": 12,
+            "unit": "N, N*m",
+            "kind": "float",
+            "description": "Left force xyz, torque xyz, then right, each in wrist site frame; includes inertial and gravity load"
+          },
+          "servo_targets": {
+            "size": 22,
+            "unit": "mixed SI",
+            "kind": "float",
+            "description": "Current rate-limited targets in action-column order"
+          }
+        },
+        "cameras": {
+          "head": {
+            "rgb": {
+              "dtype": "uint8",
+              "shape": [
+                480,
+                640,
+                3
+              ]
+            },
+            "depth_m": null,
+            "every_ticks": 4,
+            "sensor_rate_hz": 5.0,
+            "fields": [
+              "rgb",
+              "tick",
+              "time_s",
+              "fresh"
+            ],
+            "note": "tick/time_s are the frame time; fresh is true when rendered at this tick; intermediate observations of a batch carry no arrays (omitted: true)"
+          },
+          "left_wrist": {
+            "rgb": {
+              "dtype": "uint8",
+              "shape": [
+                240,
+                320,
+                3
+              ]
+            },
+            "depth_m": null,
+            "every_ticks": 4,
+            "sensor_rate_hz": 5.0,
+            "fields": [
+              "rgb",
+              "tick",
+              "time_s",
+              "fresh"
+            ],
+            "note": "tick/time_s are the frame time; fresh is true when rendered at this tick; intermediate observations of a batch carry no arrays (omitted: true)"
+          },
+          "right_wrist": {
+            "rgb": {
+              "dtype": "uint8",
+              "shape": [
+                240,
+                320,
+                3
+              ]
+            },
+            "depth_m": null,
+            "every_ticks": 4,
+            "sensor_rate_hz": 5.0,
+            "fields": [
+              "rgb",
+              "tick",
+              "time_s",
+              "fresh"
+            ],
+            "note": "tick/time_s are the frame time; fresh is true when rendered at this tick; intermediate observations of a batch carry no arrays (omitted: true)"
+          }
+        },
+        "lifecycle_fields": [
+          "schema_version",
+          "episode_id",
+          "tick",
+          "time_s",
+          "feedback",
+          "budget"
+        ],
+        "feedback": {
+          "terminated": "Always: current episode ended",
+          "can_continue": "Always: further forward actions allowed",
+          "success": "Optional: task_success",
+          "subgoals": "Optional: task_progress",
+          "termination_reason": "Generic task_ended unless task_failure_details enabled"
+        },
+        "sdk_reply_fields": [
+          "ok",
+          "error",
+          "terminal",
+          "observation",
+          "observations"
+        ]
+      },
+      "cameras": [
+        {
+          "name": "head",
+          "width": 640,
+          "height": 480,
+          "fovy_deg": 75.0,
+          "mount_body": "head_2_link",
+          "every_ticks": 4,
+          "depth": false,
+          "description": "Head-mounted RGB camera; movable pan/tilt",
+          "intrinsics": {
+            "fx": 312.77408948188935,
+            "fy": 312.77408948188935,
+            "cx": 320.0,
+            "cy": 240.0,
+            "width": 640,
+            "height": 480,
+            "model": "pinhole, no distortion",
+            "depth": null
+          }
+        },
+        {
+          "name": "left_wrist",
+          "width": 320,
+          "height": 240,
+          "fovy_deg": 75.0,
+          "mount_body": "arm_left_7_link",
+          "every_ticks": 4,
+          "depth": false,
+          "description": "RGB camera beside wrist, looking toward finger tips",
+          "intrinsics": {
+            "fx": 156.38704474094467,
+            "fy": 156.38704474094467,
+            "cx": 160.0,
+            "cy": 120.0,
+            "width": 320,
+            "height": 240,
+            "model": "pinhole, no distortion",
+            "depth": null
+          }
+        },
+        {
+          "name": "right_wrist",
+          "width": 320,
+          "height": 240,
+          "fovy_deg": 75.0,
+          "mount_body": "arm_right_7_link",
+          "every_ticks": 4,
+          "depth": false,
+          "description": "RGB camera beside wrist, looking toward finger tips",
+          "intrinsics": {
+            "fx": 156.38704474094467,
+            "fy": 156.38704474094467,
+            "cx": 160.0,
+            "cy": 120.0,
+            "width": 320,
+            "height": 240,
+            "model": "pinhole, no distortion",
+            "depth": null
+          }
+        }
+      ],
+      "notes": [
+        "Fixed scene; final artifact is fixed action data. Read the current TASK and EVALUATION.",
+        "Feedback switches fixed by trusted run configuration. No runtime efficiency or total score.",
+        "Wall-clock development; rewind only when enabled; no policy API."
+      ]
+    },
+    "feedback_defaults": {
+      "task_success": true,
+      "task_progress": false,
+      "task_failure_details": false,
+      "allow_rewind": true
+    },
+    "protocol": "d8-fixed-actions-v1",
+    "candidate_parameters": {
+      "open_angle_deg": 30,
+      "torso_speed_m_s": 0.02,
+      "reference_ticks": 800
+    },
+    "visual_revision": "architectural-realism-r3"
+  }
+}

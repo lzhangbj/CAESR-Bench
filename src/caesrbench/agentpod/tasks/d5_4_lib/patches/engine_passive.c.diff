@@ -1,0 +1,90 @@
+--- a/engine_passive.c	2026-11-11 06:04:32.044000000 +0000
++++ b/engine_passive.c	2026-11-11 06:04:32.092000000 +0000
+@@ -515,83 +515,10 @@
+ 
+ // passive contact forces
+ int mj_contactPassive(const mjModel* m, mjData* d) {
+-  int ncon = d->ncon, issparse = mj_isSparse(m);
+-  int dim, NV, nv = m->nv, *chain = NULL;
+-  mjtNum *jac, *jacdif, *jacdifp, *jacdifr, *jac1p, *jac2p, *jac1r, *jac2r, *qfrc;
+-  mjContact* con;
+-  int has_contact = 0;
+-
+-  if (mjDISABLED(mjDSBL_CONTACT) || ncon == 0 || nv == 0) {
+-    return 0;
+-  }
+-
+-  // early return if no contact to be included
+-  for (int i=0; i < ncon; i++) {
+-    if (d->contact[i].exclude != 4) {
+-      continue;
+-    }
+-    has_contact = 1;
+-  }
+-
+-  if (!has_contact) {
+-    return 0;
+-  }
+-
+-  // allocate Jacobian
+-  mj_markStack(d);
+-  jac     = mjSTACKALLOC(d, 6*nv, mjtNum);
+-  jacdif  = mjSTACKALLOC(d, 6*nv, mjtNum);
+-  jacdifp = jacdif;
+-  jacdifr = jacdif + 3*nv;
+-  jac1p   = mjSTACKALLOC(d, 3*nv, mjtNum);
+-  jac2p   = mjSTACKALLOC(d, 3*nv, mjtNum);
+-  jac1r   = mjSTACKALLOC(d, 3*nv, mjtNum);
+-  jac2r   = mjSTACKALLOC(d, 3*nv, mjtNum);
+-  qfrc    = mjSTACKALLOC(d, nv, mjtNum);
+-  if (issparse) {
+-    chain = mjSTACKALLOC(d, nv, int);
+-  }
+-
+-  // find contacts to be included
+-  for (int i=0; i < ncon; i++) {
+-    if (d->contact[i].exclude != 4) {
+-      continue;
+-    }
+-
+-    // get contact info, safe efc_address
+-    con = d->contact + i;
+-    dim = con->dim;
+-    con->efc_address = -1;
+-    NV = mj_contactJacobian(m, d, con, dim, jac, jacdif, jacdifp, jacdifr,
+-                            jac1p, jac2p, jac1r, jac2r, chain);
+-
+-    // skip contact if no DOFs affected
+-    if (NV == 0) {
+-      con->efc_address = -1;
+-      con->exclude = 3;
+-      continue;
+-    }
+-
+-    // rotate Jacobian differences to contact frame
+-    mju_mulMatMat(jac, con->frame, jacdifp, dim > 1 ? 3 : 1, 3, NV);
+-    if (dim > 3) {
+-      mju_mulMatMat(jac + 3*NV, con->frame, jacdifr, dim-3, 3, NV);
+-    }
+-
+-    // compute passive contact force (dim = 1)
+-    mjtNum scl = -kContactStiffness*con->dist;
+-    if (!issparse) {
+-      mju_addToScl(d->qfrc_spring, jac, scl, nv);
+-    } else {
+-      mju_scl(qfrc, jac, scl, NV);
+-      for (int j=0; j < NV; j++) {
+-        d->qfrc_spring[chain[j]] += qfrc[j];
+-      }
+-    }
+-  }
+-
+-  mj_freeStack(d);
+-  return has_contact;
++  // d54: passive contact forces removed
++  (void)m;
++  (void)d;
++  return 0;
+ }
+ 
+ 

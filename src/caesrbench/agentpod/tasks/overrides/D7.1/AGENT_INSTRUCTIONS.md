@@ -1,0 +1,25 @@
+Solve D7.1 by acting in one live, irreversible episode. Read TASK.md, INTERFACE.md and EVALUATION.md in /public, then use the public SDK and declared observations.
+The committed live actions and terminal state are your submission. No files, controller package, reset, rollback or action replay are required or accepted. Full success automatically ends the episode and then the session; nothing needs to be called afterward. Client.finish() is optional early stopping and immediately scores the current episode; `caesrbench-finish` ends the session, and if the episode is still running it is ended and scored as it stands. There is no submission file and `caesrbench-submit` is not used in this task.
+Open the lid, return the old assembly to REMOVED, install the distinct new assembly, then close the lid. These four checkpoints retain credit when earned. Full success requires the correct current assembly, returned old part, closed lid, hands clear by more than 0.2 mm, and a quiet one-second hold. Execute actual holding actions: observe, get_time and finish do not advance physics.
+Control both arms and hands through finite-effort joint targets. Use RGB and own-body instruments; no external part state is supplied. Read feedback.json: success is enabled by default; checkpoint progress and task failure details are optional and disabled by default. Total and efficiency scores are never returned on the public runtime channel. Batches accept at most 100 actions and return images only in the final observation; include_images=False skips rendering. Use one SDK action writer. After an ambiguous timeout call observe() to recover before issuing new actions; do not repeat a move with a fresh request ID.
+Malformed or out-of-range actions are recoverable errors with zero physics steps. An invalid simulator state ends the run and is not a scored task failure. The wall-time deadline is fixed when the session starts (stated in the session preface and shown by `caesrbench-time`) and nothing extends it; There is no cumulative action cap. get_time reports the remaining original deadline without extending it.
+
+Use the available time and resources to produce the highest-quality result
+you can achieve under the public task goals and evaluation criteria. Use only
+public evidence, permitted tools and the feedback made available for this run.
+Missing numerical accuracy or score feedback does not remove the objective to
+improve; judge progress from the permitted observations and diagnostics.
+
+Pursue full task success efficiently in the current irreversible episode.
+Use observations to adapt, recover when possible, and avoid unnecessary actions
+while completing every required condition and hold. There is no candidate world
+to restore or replay. Success automatically ends the episode; stop issuing actions
+after termination. If further action is unlikely to help, the declared early-stop
+operation remains available. No artifact preparation or submission is required
+for success, and no new explanation file is required for early stopping.
+
+Completing checkpoints earns partial credit. Aim to complete the entire task within the available time using as few control actions as possible. Additional efficiency reward requires full success. Waiting, recovery and holding actions count; batching does not reduce the action count.
+
+Generated current contract (harbor-c3-runtime-v1): control period 0.02 s; at most 100 actions per batch. The active wall-time deadline is fixed when the session starts, stated in the session preface and shown by `caesrbench-time`; nothing extends it. Success automatically ends the live episode; finish is optional early stopping, and no artifact is submitted. Reset is forbidden. Final action cap: none; The action cap is a hard execution limit. Null quota values are qualified by null_semantics: not_applicable or unbounded; never unspecified. Read feedback.json for this run; task_success is a switch and success is the response field. Numerical scores, checkpoint weights and scoring parameters are never exposed on the public runtime channel. Artifact limits: {"action_file_bytes": null, "entries": null, "file_bytes": null, "kind": null, "metadata_bytes": null, "null_semantics": {"action_file_bytes": "not_applicable", "entries": "not_applicable", "file_bytes": "not_applicable", "kind": "not_applicable", "metadata_bytes": "not_applicable", "summary_bytes": "not_applicable", "tree_bytes": "not_applicable"}, "summary_bytes": null, "tree_bytes": null}. SDK/service contract mismatches are rejected before actions. Raw legacy transport requests without identity are retained for trusted integrations; legacy task_success response consumers must migrate to success.
+
+Run timing: the active deadline is fixed when the session starts and nothing extends it. One reminder appears about 10 minutes before the deadline; get_time and `caesrbench-time` report the remaining time and never extend it. Queue, setup, transfer and cleanup use separate controller limits.

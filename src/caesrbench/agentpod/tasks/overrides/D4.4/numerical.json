@@ -1,0 +1,21 @@
+{
+  "status": "<withheld>",
+  "particle_count": "<withheld>",
+  "radius_m": "<withheld>",
+  "dt_s": "<withheld>",
+  "output_hz": 24,
+  "duration_s": 8,
+  "half_width_m": 0.1105876162648201,
+  "physical_upper_bound": null,
+  "reference_method": "<withheld>",
+  "pressure_tolerance_percent": "<withheld>",
+  "pressure_max_iterations": "<withheld>",
+  "pressure_relaxation": "<withheld>",
+  "pressure_warm_start": "<withheld>",
+  "divergence_tolerance_percent": "<withheld>",
+  "initialization": "<withheld>",
+  "controls": "<withheld>",
+  "viscosity": "<withheld>",
+  "qualification": "<withheld>",
+  "computational_height_m": "<withheld>"
+}

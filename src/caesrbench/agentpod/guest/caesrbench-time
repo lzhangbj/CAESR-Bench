@@ -1,0 +1,43 @@
+#!/bin/sh
+# caesrbench-time: print the fixed deadline (UTC) and the remaining time.
+# Reads $CAESRBENCH_CONTROL_DIR/deadline.json (default /work/.caesrbench).
+# POSIX sh only.
+
+d="${CAESRBENCH_CONTROL_DIR:-/work/.caesrbench}"
+f="$d/deadline.json"
+
+case "${1:-}" in
+  -h|--help)
+    echo "usage: caesrbench-time"
+    echo "Prints the fixed session deadline (UTC) and the time remaining, and, while the"
+    echo "session cannot be ended yet, how long until caesrbench-finish is possible."
+    exit 0 ;;
+esac
+
+if [ ! -r "$f" ]; then
+  echo "caesrbench-time: deadline file not found: $f" >&2
+  exit 2
+fi
+
+j=$(cat "$f")
+utc=$(printf '%s' "$j" | sed -n 's/.*"deadline_utc": *"\([^"]*\)".*/\1/p')
+ep=$(printf '%s' "$j" | sed -n 's/.*"deadline_epoch": *\([0-9][0-9]*\).*/\1/p')
+if [ -z "$utc" ] || [ -z "$ep" ]; then
+  echo "caesrbench-time: cannot read the deadline from $f" >&2
+  exit 2
+fi
+
+now=$(date +%s)
+rem=$((ep - now))
+echo "deadline: $utc (UTC, fixed; it is never extended)"
+if [ "$rem" -le 0 ]; then
+  echo "remaining: 0s (the deadline has passed)"
+  exit 0
+fi
+h=$((rem / 3600))
+m=$((rem % 3600 / 60))
+s=$((rem % 60))
+printf 'remaining: %dh %02dm %02ds (%d seconds)\n' "$h" "$m" "$s" "$rem"
+# No "finishing possible in" line: a countdown to the moment caesrbench-finish is accepted made
+# agents wait for that moment (first real runs, 2026-11-11). Only the deadline is shown.
+exit 0

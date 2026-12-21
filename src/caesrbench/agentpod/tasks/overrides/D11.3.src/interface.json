@@ -1,0 +1,523 @@
+{
+  "version": "d11.3-bottle-three-view-v4",
+  "resources": {
+    "version": "d113-execution-v4",
+    "cpu_vcpu": 16,
+    "ram_gib": 32,
+    "gpu_count": 1,
+    "gpu_product": "NVIDIA-H100-80GB-HBM3",
+    "gpu_vram_gib": 80,
+    "gpu_allocation": "exclusive",
+    "writable_workspace_gib": 64,
+    "runtime_staging_gib": 24,
+    "processes": 256,
+    "open_files_per_process": 1024,
+    "shared_memory_mib": 256,
+    "concurrent_units": 2,
+    "roles": [
+      "development_with_local_simulation",
+      "trusted_target_simulation",
+      "numeric_judging"
+    ],
+    "children": "Child simulators and renderers share the parent unit entitlement",
+    "concurrency": "One development plus one target unit; judging follows development",
+    "storage_enforcement": "Monitored termination and emptyDir eviction thresholds; not synchronous filesystem hard quotas",
+    "development_wall_seconds": 6000,
+    "clock": "One deadline includes initialization, computation, simulation, RGB, transfer, reset and submission; no renewal",
+    "gpu_cpu_fallback": false
+  },
+  "physics": {
+    "engine": "MuJoCo",
+    "version": "3.3.2",
+    "dt_s": 0.0001,
+    "control_dt_s": 0.05,
+    "integrator": "implicitfast",
+    "cone": "elliptic",
+    "iterations": 20
+  },
+  "renderer": {
+    "blender": "4.5.3",
+    "engine": "CYCLES",
+    "device": "CUDA",
+    "samples": 8,
+    "denoiser": "OPENIMAGEDENOISE",
+    "gpu_denoising": true,
+    "render_threads": 8,
+    "png_compression": 0,
+    "cameras": {
+      "left_gripper": [
+        960,
+        720
+      ],
+      "right_gripper": [
+        960,
+        720
+      ],
+      "side": [
+        960,
+        720
+      ]
+    }
+  },
+  "joint_order": [
+    "lower_arm_j0",
+    "lower_arm_j1",
+    "lower_arm_j2",
+    "lower_arm_j3",
+    "lower_arm_j4",
+    "lower_arm_j5",
+    "lower_arm_j6",
+    "lower_jmf1",
+    "lower_jmf2",
+    "lower_jmf3",
+    "lower_jmf4",
+    "lower_jpf1",
+    "lower_jpf2",
+    "lower_jpf3",
+    "lower_jpf4",
+    "lower_jif1",
+    "lower_jif2",
+    "lower_jif3",
+    "lower_jif4",
+    "lower_jth1",
+    "lower_jth2",
+    "lower_jth3",
+    "lower_jth4",
+    "upper_arm_j0",
+    "upper_arm_j1",
+    "upper_arm_j2",
+    "upper_arm_j3",
+    "upper_arm_j4",
+    "upper_arm_j5",
+    "upper_arm_j6",
+    "upper_jmf1",
+    "upper_jmf2",
+    "upper_jmf3",
+    "upper_jmf4",
+    "upper_jpf1",
+    "upper_jpf2",
+    "upper_jpf3",
+    "upper_jpf4",
+    "upper_jif1",
+    "upper_jif2",
+    "upper_jif3",
+    "upper_jif4",
+    "upper_jth1",
+    "upper_jth2",
+    "upper_jth3",
+    "upper_jth4"
+  ],
+  "initial_command": [
+    0.32772096929286865,
+    0.46724527606469723,
+    -0.062187790130542986,
+    -2.5065430001165563,
+    -1.8329788921300385,
+    1.6137302279047603,
+    1.2332524985476339,
+    0.5285234631987086,
+    0.6470494090211601,
+    0.6499066681935294,
+    0.645772168045248,
+    0.48242046783165204,
+    0.6870698879424549,
+    0.6935598849678956,
+    0.6857452881615943,
+    0.20624066744381753,
+    0.5587410739002006,
+    0.6225797082966822,
+    0.6610093318452329,
+    0.6757213595137191,
+    0.5524792454274071,
+    0.6980637428783844,
+    0.7487003110690555,
+    -0.3416918511333583,
+    0.5923885551929458,
+    0.06087991745882088,
+    -1.5719532517245383,
+    0.62115722726717,
+    0.7033114381839528,
+    0.7219691314336394,
+    0.11144254390870421,
+    0.724486443466644,
+    0.8652648211239232,
+    0.8275390438649827,
+    0.3250766265002722,
+    0.752539909296094,
+    0.9321669852030847,
+    0.8483789155994392,
+    -0.12062936606065296,
+    0.8953657846851887,
+    0.8407690250954486,
+    0.7452989637018702,
+    0.9591129982697661,
+    0.99235316916534,
+    0.7269034766417376,
+    0.6602751408264107
+  ],
+  "action": "46 joint-position targets in radians, in published order and joint bounds; finite PD+bias-compensated torque drives; one action advances 50 ms",
+  "observation": "Two hand-mounted first-person RGB views and one fixed side RGB view, all 960x720, plus command-derived tick/time/applied_target only. No measured joints, force, contact, object state, deformation, success flags or render timings.",
+  "control_assistance": "None. No IK helper, grasp/twist macro, experiment routine, prerecorded evidence or target trace in the agent package.",
+  "execute": "1..20 actions, last completed state RGB only; no contact/event early stopping",
+  "allow_rewind": false,
+  "reset": "Disabled on the hidden target. A reset request returns reset_disabled without changing state, tick, episode, accounting or deadline. Local original-world and editable-hypothesis reset remains available.",
+  "retry": "Exact request_id and request bytes bind cached replies; expired responses cannot execute again",
+  "transport": "Immediate publication; whole-request compute ceiling 60 s, including batches. Original wall deadline remains authoritative.",
+  "operating_scope": "Published approximate radial shell and analytic thread model; robot self/cross-arm collision filtered. Arbitrary controls are integrated without success or physical-event termination; physical boundaries are exactly the supplied model.",
+  "calibration": {
+    "left_gripper": {
+      "width": 960,
+      "height": 720,
+      "K": [
+        [
+          533.3333333333334,
+          0,
+          480
+        ],
+        [
+          0,
+          533.3333333333334,
+          360
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "axes": "camera +x right, +y up, -z forward; RGB rows downward",
+      "palm": "lower",
+      "palm_from_camera": [
+        [
+          -0.6469774842262268,
+          0.3926750421524048,
+          -0.6536255478858948,
+          -0.02500000037252903
+        ],
+        [
+          -0.7625090479850769,
+          -0.3331790268421173,
+          0.5545913577079773,
+          0.1599999964237213
+        ],
+        [
+          -1.625615908551481e-07,
+          0.8572035431861877,
+          0.5149776935577393,
+          0.11999999731779099
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "right_gripper": {
+      "width": 960,
+      "height": 720,
+      "K": [
+        [
+          533.3333333333334,
+          0,
+          480
+        ],
+        [
+          0,
+          533.3333333333334,
+          360
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "axes": "camera +x right, +y up, -z forward; RGB rows downward",
+      "palm": "upper",
+      "palm_from_camera": [
+        [
+          -0.6469774842262268,
+          0.3926750421524048,
+          -0.6536255478858948,
+          -0.02500000037252903
+        ],
+        [
+          -0.7625090479850769,
+          -0.3331790268421173,
+          0.5545913577079773,
+          0.1599999964237213
+        ],
+        [
+          -1.625615908551481e-07,
+          0.8572035431861877,
+          0.5149776935577393,
+          0.11999999731779099
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "side": {
+      "width": 960,
+      "height": 720,
+      "K": [
+        [
+          1520.0,
+          0,
+          480
+        ],
+        [
+          0,
+          1520.0,
+          360
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "axes": "camera +x right, +y up, -z forward; RGB rows downward",
+      "world_from_camera": [
+        [
+          0.7160000801086426,
+          0.16969648003578186,
+          -0.6771610379219055,
+          -0.38999998569488525
+        ],
+        [
+          -0.6981002688407898,
+          0.17404748499393463,
+          -0.6945241093635559,
+          -0.4000000059604645
+        ],
+        [
+          -1.5946305609304545e-08,
+          0.9700055718421936,
+          0.24308311939239502,
+          0.3199999928474426
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    }
+  },
+  "joint_command_bounds_rad": [
+    [
+      -2.9007,
+      2.9007
+    ],
+    [
+      -1.8361,
+      1.8361
+    ],
+    [
+      -2.9007,
+      2.9007
+    ],
+    [
+      -3.077,
+      -0.1169
+    ],
+    [
+      -2.8763,
+      2.8763
+    ],
+    [
+      0.4398,
+      4.6216
+    ],
+    [
+      -3.0508,
+      3.0508
+    ],
+    [
+      -0.57,
+      0.57
+    ],
+    [
+      -0.296,
+      1.71
+    ],
+    [
+      -0.274,
+      1.809
+    ],
+    [
+      -0.327,
+      1.718
+    ],
+    [
+      -0.57,
+      0.57
+    ],
+    [
+      -0.296,
+      1.71
+    ],
+    [
+      -0.274,
+      1.809
+    ],
+    [
+      -0.327,
+      1.718
+    ],
+    [
+      -0.57,
+      0.57
+    ],
+    [
+      -0.296,
+      1.71
+    ],
+    [
+      -0.274,
+      1.809
+    ],
+    [
+      -0.327,
+      1.718
+    ],
+    [
+      0.36357,
+      1.4968
+    ],
+    [
+      -0.20504289,
+      1.13
+    ],
+    [
+      -0.2897,
+      1.633
+    ],
+    [
+      -0.2622,
+      1.81991
+    ],
+    [
+      -2.9007,
+      2.9007
+    ],
+    [
+      -1.8361,
+      1.8361
+    ],
+    [
+      -2.9007,
+      2.9007
+    ],
+    [
+      -3.077,
+      -0.1169
+    ],
+    [
+      -2.8763,
+      2.8763
+    ],
+    [
+      0.4398,
+      4.6216
+    ],
+    [
+      -3.0508,
+      3.0508
+    ],
+    [
+      -0.57,
+      0.57
+    ],
+    [
+      -0.296,
+      1.71
+    ],
+    [
+      -0.274,
+      1.809
+    ],
+    [
+      -0.327,
+      1.718
+    ],
+    [
+      -0.57,
+      0.57
+    ],
+    [
+      -0.296,
+      1.71
+    ],
+    [
+      -0.274,
+      1.809
+    ],
+    [
+      -0.327,
+      1.718
+    ],
+    [
+      -0.57,
+      0.57
+    ],
+    [
+      -0.296,
+      1.71
+    ],
+    [
+      -0.274,
+      1.809
+    ],
+    [
+      -0.327,
+      1.718
+    ],
+    [
+      0.36357,
+      1.4968
+    ],
+    [
+      -0.20504289,
+      1.13
+    ],
+    [
+      -0.2897,
+      1.633
+    ],
+    [
+      -0.2622,
+      1.81991
+    ]
+  ],
+  "response_release": "immediate-v1",
+  "response_compute_policy": "request-60s-v1",
+  "response_compute_limits_s": {
+    "observe": 60.0,
+    "step": 60.0,
+    "get_time": 60.0,
+    "execute_20": 60.0
+  },
+  "interaction_policy": {
+    "version": "c4-hidden-no-reset-v1",
+    "hidden_reset": false,
+    "hidden_rewind": false,
+    "local_reset": true,
+    "local_rewind": "where_supported",
+    "reset_error": "reset_disabled",
+    "rejected_reset_changes_state": false,
+    "rejected_reset_ends_session": false,
+    "rejected_reset_refunds_time": false
+  },
+  "hidden_reset": false,
+  "hidden_rewind": false,
+  "score_binding": "The scoring of this trial is described in TASK.md (section 5)."
+}

@@ -1,0 +1,31 @@
+{
+  "units": "corresponding reference mesh nodes",
+  "temporal_operator": "mean distance in each declared evaluation phase, then equal phase mean",
+  "phases": [
+    "loaded",
+    "unloading",
+    "unloaded"
+  ],
+  "phase_weights": [
+    0.3333333333333333,
+    0.3333333333333333,
+    0.3333333333333333
+  ],
+  "initial_frame": "only declared evaluation_frames; preparation excluded",
+  "scale_mm": 13.553230725753995,
+  "spatial_weights": "fixed reference rest-area lumped node weights; exact weight-mass tail",
+  "invalid_granularity": "whole case zero",
+  "corpus": "ordinary/challenge each 1/2; three equal A/B challenge pairs",
+  "metric_version": "c2-observable-v1:D6.5",
+  "core_version": "c2-observable-v1",
+  "curve": "100/(1+error/scale)",
+  "tail_fraction": 0.25,
+  "auxiliary_tail_fractions": [
+    0.1,
+    0.5,
+    1.0
+  ],
+  "time_sampling": "fixed task output samples; arithmetic phase means; no playback-fps weighting",
+  "hidden_state_scored": false,
+  "scale_basis": "max(3 x p, 0.05 x m) per scored group (p: size of one demo-video pixel at the object; m: error of the memoryless baseline; quantities without a pixel equivalent: 0.05 x m alone); not fitted to agent scores"
+}

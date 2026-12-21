@@ -1,0 +1,484 @@
+{
+  "schema_version": "c3-scene-public-v1",
+  "task_id": "D9.3",
+  "robot": {
+    "schema_version": "d93-own-model-v1",
+    "body": "vehicle",
+    "mass_kg": 250.0,
+    "inertia_diagonal_kg_m2": [
+      70.0,
+      85.0,
+      85.0
+    ],
+    "bus_half_m": [
+      0.65,
+      0.55,
+      0.55
+    ],
+    "docking_ring_center_body_m": [
+      -1.05,
+      0,
+      0
+    ],
+    "docking_ring_outer_radius_m": 0.43,
+    "thrusters": [
+      {
+        "id": 0,
+        "position_body_m": [
+          0.0,
+          -0.65,
+          0.0
+        ],
+        "direction_body": [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        "force_N": 20.0
+      },
+      {
+        "id": 1,
+        "position_body_m": [
+          0.0,
+          -0.65,
+          0.0
+        ],
+        "direction_body": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "force_N": 20.0
+      },
+      {
+        "id": 2,
+        "position_body_m": [
+          0.0,
+          0.65,
+          0.0
+        ],
+        "direction_body": [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        "force_N": 20.0
+      },
+      {
+        "id": 3,
+        "position_body_m": [
+          0.0,
+          0.65,
+          0.0
+        ],
+        "direction_body": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "force_N": 20.0
+      },
+      {
+        "id": 4,
+        "position_body_m": [
+          0.0,
+          0.0,
+          -0.65
+        ],
+        "direction_body": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "force_N": 20.0
+      },
+      {
+        "id": 5,
+        "position_body_m": [
+          0.0,
+          0.0,
+          -0.65
+        ],
+        "direction_body": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "force_N": 20.0
+      },
+      {
+        "id": 6,
+        "position_body_m": [
+          0.0,
+          0.0,
+          0.65
+        ],
+        "direction_body": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "force_N": 20.0
+      },
+      {
+        "id": 7,
+        "position_body_m": [
+          0.0,
+          0.0,
+          0.65
+        ],
+        "direction_body": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "force_N": 20.0
+      },
+      {
+        "id": 8,
+        "position_body_m": [
+          -0.65,
+          0.0,
+          0.0
+        ],
+        "direction_body": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "force_N": 20.0
+      },
+      {
+        "id": 9,
+        "position_body_m": [
+          -0.65,
+          0.0,
+          0.0
+        ],
+        "direction_body": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "force_N": 20.0
+      },
+      {
+        "id": 10,
+        "position_body_m": [
+          0.65,
+          0.0,
+          0.0
+        ],
+        "direction_body": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "force_N": 20.0
+      },
+      {
+        "id": 11,
+        "position_body_m": [
+          0.65,
+          0.0,
+          0.0
+        ],
+        "direction_body": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "force_N": 20.0
+      }
+    ]
+  },
+  "frames": {
+    "body": "right-handed: nose -X, camera right +Y, up +Z; inertial reference attitude from star tracker"
+  },
+  "station": {
+    "model": "rigid free station with two numbered radial-jaw ports and fixed structures",
+    "mass_kg": 12000,
+    "inertia_diagonal_kg_m2": [
+      45000,
+      60000,
+      70000
+    ],
+    "initial_rotation_axis_station": [
+      0,
+      0,
+      1
+    ],
+    "rotation_note": "Initial spin is about station +Z; the signed rate is case-dependent. Free-body motion can change under contact.",
+    "marker": "Eight static color-coded emissive optical targets per plate, far/near scales; PORT A/B text; plate 0.72x0.32m; front normal +X",
+    "fiducials": [
+      {
+        "id": "F0",
+        "yz": [
+          -0.26,
+          0.06
+        ],
+        "side": 0.09,
+        "rgb": [
+          1.0,
+          0.005,
+          0.005
+        ]
+      },
+      {
+        "id": "F1",
+        "yz": [
+          0.26,
+          0.06
+        ],
+        "side": 0.09,
+        "rgb": [
+          0.005,
+          1.0,
+          0.005
+        ]
+      },
+      {
+        "id": "F2",
+        "yz": [
+          -0.1,
+          -0.08
+        ],
+        "side": 0.09,
+        "rgb": [
+          0.005,
+          0.005,
+          1.0
+        ]
+      },
+      {
+        "id": "F3",
+        "yz": [
+          0.1,
+          -0.08
+        ],
+        "side": 0.09,
+        "rgb": [
+          1.0,
+          1.0,
+          0.005
+        ]
+      },
+      {
+        "id": "N0",
+        "yz": [
+          -0.015,
+          -0.023
+        ],
+        "side": 0.018,
+        "rgb": [
+          1.0,
+          0.005,
+          1.0
+        ]
+      },
+      {
+        "id": "N1",
+        "yz": [
+          0.015,
+          -0.023
+        ],
+        "side": 0.018,
+        "rgb": [
+          0.005,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "id": "N2",
+        "yz": [
+          -0.015,
+          0.023
+        ],
+        "side": 0.018,
+        "rgb": [
+          1.0,
+          0.18,
+          0.005
+        ]
+      },
+      {
+        "id": "N3",
+        "yz": [
+          0.015,
+          0.023
+        ],
+        "side": 0.018,
+        "rgb": [
+          0.18,
+          0.005,
+          1.0
+        ]
+      }
+    ],
+    "marker_front_x_station_m": 2.309,
+    "port_nominal_x_station_m": 2.345,
+    "port_centers_y_station_m": {
+      "A": 1.45,
+      "B": -1.45
+    },
+    "plate_to_port_center_m": [
+      0.036,
+      0,
+      -0.8
+    ],
+    "marker_center_relative_to_port_m": [
+      -0.036,
+      0,
+      0.8
+    ],
+    "marker_offset_note": "Station-frame vectors at zero axial spring displacement; port x additionally follows the declared compliant slide.",
+    "marker_sampling_note": "Far targets can leave frame near capture; central near targets overlap the nominal stereo field. Fit calibrated marker geometry across cameras; use timestamps and recover from missing detections."
+  },
+  "capture": {
+    "jaws": 3,
+    "command_closed_m": 0.095,
+    "open_m": 0.0,
+    "force_limit_N": 40.0,
+    "kp_N_m": 1800.0,
+    "damping_Ns_m": 20.0,
+    "axial_spring_N_m": 20000.0,
+    "axial_damping_Ns_m": 450.0,
+    "axial_range_m": [
+      -0.025,
+      0.025
+    ],
+    "lock_command": "both port sets receive command; no remote navigation or attraction"
+  },
+  "sensors": {
+    "noise": "ideal deterministic calibrated instrumentation; range quantized to 1mm",
+    "range": "3x3 rays b=[-5,0,5] then a=[-5,0,5] degrees about forward -X; origin at left camera; 20m cap; -1 no return",
+    "navigation": "own inertial attitude and IMU only; no position or velocity truth",
+    "mechanism_link": "Jaw and axial-slide joint encoders for both labelled ports, sampled at control rate and quantized to 1mm. Mechanical position only; no success, selected-port contact identity or target-relative pose.",
+    "range_caution": "First-hit surface varies with view. Ray distance is not distance to the docking plane; optical patches are visual surfaces over the physical plate."
+  },
+  "family": {
+    "development_cases": [
+      "dev_1",
+      "dev_2",
+      "dev_3"
+    ],
+    "held_out_case_count": 3,
+    "ranges": {
+      "initial_nose_distance_m": [
+        8,
+        11
+      ],
+      "initial_lateral_m": [
+        -1.5,
+        1.5
+      ],
+      "initial_vertical_m": [
+        -0.3,
+        0.5
+      ],
+      "initial_station_rate_rad_s": [
+        -0.003,
+        0.003
+      ],
+      "initial_yaw_rad": [
+        -0.09,
+        0.08
+      ],
+      "initial_forward_velocity_m_s": [
+        -0.025,
+        0.02
+      ],
+      "target_port": [
+        "A",
+        "B"
+      ]
+    },
+    "aggregate": "Equal mean over all 3 development and 3 hidden cases; separate subgroup means and success rates",
+    "variation_contract": "A/B target; all combinations of declared continuous ranges allowed as configuration, not a proof of solvability. All other initialization parameters fixed. Initial station identity attitude; vehicle yaw about world +Z; lateral/vertical offsets from selected nominal port. Velocity is signed world +X; negative approaches station. Distance is nominal at zero yaw; actual flange position rotates with yaw.",
+    "fixed": "Vehicle/station mass/inertia, geometry, thrust, fuel, sensors and same-version appearance fixed. States subsequently evolve physically."
+  },
+  "subgoals": [
+    {
+      "name": "aligned",
+      "weight": 1,
+      "description": "At selected port, axial error <0.16 m, lateral <0.07 m and angle <7 degrees"
+    },
+    {
+      "name": "captured",
+      "weight": 1,
+      "description": "All three jaws >0.055 m after physical capture contact; connection remains within axial 0.045 m, lateral 0.04 m, speed 0.08 m/s"
+    },
+    {
+      "name": "stable_lock",
+      "weight": 1,
+      "description": "All three jaws >0.088 m, relative speed <0.025 m/s, rate <0.015 rad/s for final 2 s"
+    }
+  ],
+  "terminal_conditions": [
+    {
+      "name": "structural_collision",
+      "rule": "Any inter-body vehicle/station contact at signed distance <=0 outside declared mating surfaces; latch at physics substep, stop after complete action"
+    },
+    {
+      "name": "fuel_exhausted_without_capture",
+      "rule": "Fuel below minimum one-jet legal pulse cost (tolerance applied), selected-port capture absent; stop after complete action"
+    }
+  ],
+  "scoring": {
+    "id": "d93-docking-r300-20261101",
+    "formula": "20*(aligned+captured+stable_lock) + 40*G*min(1,300/max(N,1)); G = all predicates hold and no task failure",
+    "subgoals": [
+      {
+        "name": "aligned",
+        "weight": 1,
+        "fraction": false,
+        "description": "At selected port, axial error <0.16 m, lateral <0.07 m and angle <7 degrees"
+      },
+      {
+        "name": "captured",
+        "weight": 1,
+        "fraction": false,
+        "description": "All three jaws >0.055 m after physical capture contact; connection remains within axial 0.045 m, lateral 0.04 m, speed 0.08 m/s"
+      },
+      {
+        "name": "stable_lock",
+        "weight": 1,
+        "fraction": false,
+        "description": "All three jaws >0.088 m, relative speed <0.025 m/s, rate <0.015 rad/s for final 2 s"
+      }
+    ],
+    "reference_ticks": 300,
+    "exponent_k": 1.0,
+    "control_dt_s": 0.1,
+    "window_samples": 21,
+    "window_seconds": 2.0,
+    "completion_max": 60.0,
+    "success_bonus": 0.0,
+    "efficiency_max": 40.0,
+    "partial_max": 60.0,
+    "full_success_min": 60.0,
+    "subgoal_role": "Alignment/capture at stopping state; stable_lock throughout final 2 s at 0.002 s substeps; no historical best credit",
+    "collision_penalty_max": 0,
+    "collision_terminates_execution": true,
+    "reference_status": "User-selected 300 actions; reference solutions excluded from current acceptance scope, not an empirical lower bound",
+    "collision_rule": "Structural collision latches at substep; finish current action then stop. Intended mating contacts are exempt.",
+    "failure_credit": "Retain currently valid aligned/captured credit; stable_lock and efficiency zero",
+    "initial_score": 0
+  },
+  "resources_status": "engineering acceptance; reference solutions, model runs and difficulty grading excluded by user; solvability not certified",
+  "fuel_rule": {
+    "min_usable_kg": 9.27014739070844e-05,
+    "tolerance_kg": 1e-12,
+    "rule": "Insufficient for any 10 ms one-jet pulse means exhausted. Captured craft may coast/operate station jaws; losing capture then fails. Requested combination starvation alone is not exhaustion. No 40 m cutoff."
+  },
+  "contact_rule": "Allowed mating pairs: vehicle flange/collar/neck against either port guide/seat/jaw/tunnel. All other inter-body vehicle/station contact <=0 is structural_collision. Internal station contacts ignored. This is a task exclusion rule, not a damage simulation.",
+  "profile": "d93-docking-policy",
+  "protocol": "d9-agent-simulator-v1",
+  "feedback_defaults": {
+    "task_success": true,
+    "task_progress": false,
+    "task_failure_details": false,
+    "allow_rewind": true
+  }
+}

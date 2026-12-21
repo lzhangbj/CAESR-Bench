@@ -1,0 +1,90 @@
+#!/bin/sh
+# caesrbench-submit: ask the controller to take /work/submission as the
+# candidate, wait for its verdict and print it. The session continues after
+# ACCEPTED and after REJECTED; caesrbench-finish ends it.
+# Exit 0 = accepted, 1 = rejected, 2 = cannot submit, 3 = no verdict in time,
+# 4 = the task has no submission (answer line starts with "NO SUBMISSION:").
+# POSIX sh only.
+
+d="${CAESRBENCH_CONTROL_DIR:-/work/.caesrbench}"
+poll="${CAESRBENCH_SUBMIT_POLL:-1}"
+limit="${CAESRBENCH_SUBMIT_TIMEOUT:-900}"
+
+case "${1:-}" in
+  -h|--help)
+    echo "usage: caesrbench-submit"
+    echo "Submits the current contents of /work/submission and waits for the verdict."
+    echo "Stop every background process that still writes to /work/submission first:"
+    echo "the controller copies the directory exactly as it is at that moment."
+    echo "The session continues after ACCEPTED and after REJECTED: you may keep working and"
+    echo "submit again. The last accepted submission is the one that will be evaluated."
+    echo "Run caesrbench-finish to end the session when you have nothing more to improve."
+    exit 0 ;;
+esac
+
+if [ ! -d "$d" ]; then
+  echo "caesrbench-submit: control directory not found: $d" >&2
+  exit 2
+fi
+
+echo "caesrbench-submit: make sure no background process (server, watcher, build, loop) is still writing to /work/submission; stop them before submitting. The controller copies the directory as it is now."
+
+nonce=$(od -An -N8 -tx1 /dev/urandom 2>/dev/null | tr -d ' \n')
+[ -n "$nonce" ] || nonce="$$x$(date +%s)"
+ts=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+tmp="$d/.submit.request.$$"
+if ! printf '{"nonce": "%s", "time_utc": "%s"}\n' "$nonce" "$ts" > "$tmp" \
+   || ! mv -f "$tmp" "$d/submit.request"; then
+  rm -f "$tmp" 2>/dev/null
+  echo "caesrbench-submit: cannot write the submit request in $d" >&2
+  exit 2
+fi
+echo "caesrbench-submit: submission requested at $ts (id $nonce); waiting for the verdict..."
+
+ep=$(sed -n 's/.*"deadline_epoch": *\([0-9][0-9]*\).*/\1/p' "$d/deadline.json" 2>/dev/null)
+start=$(date +%s)
+r="$d/submit.response"
+st=
+while :; do
+  if [ -f "$r" ] && grep -q "\"nonce\": \"$nonce\"" "$r" 2>/dev/null; then
+    body=$(cat "$r" 2>/dev/null)
+    case "$body" in
+      *'"status": "accepted"'*) st=accepted ;;
+      *'"status": "rejected"'*) st=rejected ;;
+      *'"status": "no_submission"'*) st=no_submission ;;
+    esac
+    if [ -n "$st" ]; then
+      rm -f "$r" 2>/dev/null
+      break
+    fi
+  fi
+  now=$(date +%s)
+  if [ $((now - start)) -ge "$limit" ] || { [ -n "$ep" ] && [ "$now" -gt $((ep + 30)) ]; }; then
+    echo "caesrbench-submit: no verdict received. If the deadline has passed, submissions are no longer accepted; otherwise run caesrbench-submit again." >&2
+    exit 3
+  fi
+  sleep "$poll"
+done
+
+reason=$(printf '%s\n' "$body" | sed -n 's/.*"reason": "\(.*\)"}[[:space:]]*$/\1/p' | sed 's/\\"/"/g; s/\\\\/\\/g')
+seq=$(printf '%s\n' "$body" | sed -n 's/.*"seq": *\([0-9][0-9]*\).*/\1/p')
+cur=$(printf '%s\n' "$body" | sed -n 's/.*"current": *\([0-9][0-9]*\).*/\1/p')
+warn=$(printf '%s\n' "$body" | sed -n 's/.*"warning": "\([^"]*\)", "reason".*/\1/p' | sed 's/\\\\/\\/g')
+if [ "$st" = no_submission ]; then
+  echo "NO SUBMISSION: ${reason:-this task has no submission; use caesrbench-finish to end the session}"
+  exit 4
+fi
+if [ "$st" = accepted ]; then
+  echo "ACCEPTED: submission ${seq:+#$seq }was accepted.${reason:+ ($reason)}"
+  echo "This candidate is now your current submission. The session is still running: you may keep working and run caesrbench-submit again. The last accepted submission is the one that will be evaluated. Run caesrbench-finish when you have nothing more to improve."
+  [ -n "$warn" ] && echo "$warn"
+  exit 0
+fi
+echo "REJECTED: ${reason:-no reason given}"
+if [ -n "$cur" ]; then
+  echo "This candidate was not accepted. Your earlier accepted submission #$cur still stands and will be evaluated unless you submit an accepted replacement. The session is still running."
+else
+  echo "This candidate was not accepted, and no submission has been accepted yet. You can repair it and run caesrbench-submit again before the deadline (run caesrbench-time to see the time remaining)."
+fi
+[ -n "$warn" ] && echo "$warn"
+exit 1

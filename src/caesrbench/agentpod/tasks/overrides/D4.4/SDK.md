@@ -1,0 +1,17 @@
+# Batch contract and tools
+
+Copy starter to /work/submission to begin. submission.json is {"command":["python3","main.py"]}; summary.md explains the model. Use an argv list, no shell interpolation. Evaluation appends --input /input/request.json --output /work/output, sets cwd /work/submission, and provides only this request and public assets. No network, repository, private truth, credentials or other submissions are mounted. Development and evaluation use the same Python/NumPy/SciPy/Taichi runtime and one H100 GPU. Use ti.cuda explicitly if needed. At least 6GiB device memory is available (the full 80GB card is not reserved); design within this bound. 16 CPU cores, 32 GiB memory and a 64 GiB workspace (budget.json harbor_stages; the same in development and evaluation). Per-case simulation, initialization, compilation and output must together finish within 180 seconds. This limit is separate from scoring. Commands run in an ordinary terminal; all time counts against the one deadline. The separate private-case limit remains 180 seconds. There is no pip/network installation; installed packages include NumPy1.26.4, SciPy1.13.1, Pillow, Taichi1.7.4 and CuPy.
+
+Input JSON: control.left/right contain analytic pulses; duration_s=8, dt_s=1/1200, output_hz=24. IDs/purpose are not dynamics; do not branch on identifiers. Exact initial.npz arrays: positions Nx3 metres, volumes N in cubic metres, velocities Nx3 metres/sec. Particle splitting is permitted; sum volumes must represent actual water amount. Changing sample count is not itself penalized. There is no required original ordering or identity.
+
+Output: manifest.json exactly {"format":"d44-material-samples-v1","frames":193}, plus 0000.npz through 0192.npz. Each contains positions (Nx3 float), volumes (N nonnegative finite float), time (scalar i/24 seconds), N from 1 to 500000. N can vary between frames. Store allow_pickle=False-compatible numeric arrays. No symlinks. sdk.write_frame / sdk.finish implement this protocol. sdk.validate checks structure only. Particle centres and volume weights represent the water measure; do not submit render-mesh vertices with arbitrary weights. Mesh/grid solvers must quadrature-sample their actual occupied volume. Generic public metrics.py exposes the exact grid and deposition for self-checking; it has no reference truth. model_fields.py illustrates exact kernel integration for column-shaped water.
+
+Example own run:
+cp -r /public/starter /work/submission
+cd /work/submission
+python3 main.py --input /public/example_input.json --output /work/demo_output
+python3 /public/sdk.py /work/demo_output
+
+For images, use your own image viewing on public PNGs or your own rendered PNGs. You can create contact sheets with Pillow. Videos can be decoded by ffmpeg if available. No reference-particle state after t=0 or hidden scoring feedback is available. Self-tests and code execution are permitted; explicit submit freezes your entire submission directory (max 5 GiB unfolded; arbitrary regular auxiliary files, no links).
+
+Harbor publication: active development is 3600 seconds. The deadline is fixed; one reminder line appears about 10 minutes before it. Retries do not reset it. budget.json and contract.json/harbor_stages are authoritative for outer resources and stage deadlines; older resource tables describe source allocations. Original physical clocks, submission ABI and inner learner/support limits remain in force. This public identity alone does not qualify a runtime or authorize execution.

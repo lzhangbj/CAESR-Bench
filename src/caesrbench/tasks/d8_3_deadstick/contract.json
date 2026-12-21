@@ -1,0 +1,893 @@
+{
+  "interface": {
+    "schema_version": "c3-interface-v2",
+    "task_id": "D8.3",
+    "profile": "d83-deadstick-offline-dev-v5",
+    "control_dt_s": 0.05,
+    "physics_dt_s": 0.0020833333333333333,
+    "physics_substeps": 24,
+    "batch_max_actions": 20,
+    "own_base_pose_instrument": true,
+    "action": {
+      "schema_version": "c3-action-v2",
+      "control_dt_s": 0.05,
+      "fields": [
+        {
+          "name": "aileron",
+          "size": 1,
+          "low": [
+            -1.0
+          ],
+          "high": [
+            1.0
+          ],
+          "unit": "normalized",
+          "description": "",
+          "rate_limit": 2.0,
+          "response_tau_s": null
+        },
+        {
+          "name": "elevator",
+          "size": 1,
+          "low": [
+            -1.0
+          ],
+          "high": [
+            1.0
+          ],
+          "unit": "normalized",
+          "description": "",
+          "rate_limit": 2.0,
+          "response_tau_s": null
+        },
+        {
+          "name": "rudder",
+          "size": 1,
+          "low": [
+            -1.0
+          ],
+          "high": [
+            1.0
+          ],
+          "unit": "normalized",
+          "description": "",
+          "rate_limit": 2.0,
+          "response_tau_s": null
+        },
+        {
+          "name": "flaps",
+          "size": 1,
+          "low": [
+            0.0
+          ],
+          "high": [
+            1.0
+          ],
+          "unit": "normalized",
+          "description": "",
+          "rate_limit": 1.0,
+          "response_tau_s": null
+        },
+        {
+          "name": "left_brake",
+          "size": 1,
+          "low": [
+            0.0
+          ],
+          "high": [
+            1.0
+          ],
+          "unit": "normalized",
+          "description": "",
+          "rate_limit": 3.0,
+          "response_tau_s": null
+        },
+        {
+          "name": "right_brake",
+          "size": 1,
+          "low": [
+            0.0
+          ],
+          "high": [
+            1.0
+          ],
+          "unit": "normalized",
+          "description": "",
+          "rate_limit": 3.0,
+          "response_tau_s": null
+        }
+      ],
+      "columns": [
+        "aileron",
+        "elevator",
+        "rudder",
+        "flaps",
+        "left_brake",
+        "right_brake"
+      ],
+      "semantics": "Targets address actuators with the published bounds, rate limits and response dynamics; they never set body poses directly. Out-of-range values are rejected (recoverable protocol error)."
+    },
+    "observation": {
+      "schema_version": "c3-observation-v2",
+      "units": "SI; angles in radians unless a unit says degrees; RGB only",
+      "instruments": {
+        "airspeed_mps": {
+          "size": 1,
+          "unit": "m/s",
+          "kind": "float",
+          "description": ""
+        },
+        "barometric_altitude_m": {
+          "size": 1,
+          "unit": "m",
+          "kind": "float",
+          "description": ""
+        },
+        "gnss_position_ne_m": {
+          "size": 2,
+          "unit": "m",
+          "kind": "float",
+          "description": "North/east relative to runway threshold"
+        },
+        "ground_velocity_ned_mps": {
+          "size": 3,
+          "unit": "m/s",
+          "kind": "float",
+          "description": ""
+        },
+        "attitude_rpy_rad": {
+          "size": 3,
+          "unit": "rad",
+          "kind": "float",
+          "description": ""
+        },
+        "body_rates_radps": {
+          "size": 3,
+          "unit": "rad/s",
+          "kind": "float",
+          "description": ""
+        },
+        "surface_positions_rad": {
+          "size": 3,
+          "unit": "rad",
+          "kind": "float",
+          "description": "Left aileron, elevator, rudder"
+        },
+        "flap_position_deg": {
+          "size": 1,
+          "unit": "degrees",
+          "kind": "float",
+          "description": ""
+        },
+        "wheel_loads_n": {
+          "size": 3,
+          "unit": "N",
+          "kind": "float",
+          "description": "Nose, left main, right main; body-up reaction"
+        },
+        "wheel_contact": {
+          "size": 3,
+          "unit": "boolean",
+          "kind": "bool",
+          "description": ""
+        }
+      },
+      "cameras": {
+        "forward": {
+          "rgb": {
+            "dtype": "uint8",
+            "shape": [
+              450,
+              800,
+              3
+            ]
+          },
+          "depth_m": null,
+          "every_ticks": 2,
+          "sensor_rate_hz": 10.0,
+          "fields": [
+            "rgb",
+            "tick",
+            "time_s",
+            "fresh"
+          ],
+          "note": "tick/time_s are the frame time; fresh is true when rendered at this tick; intermediate observations of a batch carry no arrays (omitted: true)"
+        },
+        "downward": {
+          "rgb": {
+            "dtype": "uint8",
+            "shape": [
+              450,
+              800,
+              3
+            ]
+          },
+          "depth_m": null,
+          "every_ticks": 2,
+          "sensor_rate_hz": 10.0,
+          "fields": [
+            "rgb",
+            "tick",
+            "time_s",
+            "fresh"
+          ],
+          "note": "tick/time_s are the frame time; fresh is true when rendered at this tick; intermediate observations of a batch carry no arrays (omitted: true)"
+        }
+      },
+      "lifecycle_fields": [
+        "schema_version",
+        "episode_id",
+        "tick",
+        "time_s",
+        "feedback",
+        "budget"
+      ],
+      "feedback": {
+        "terminated": "Always: current episode ended",
+        "can_continue": "Always: further forward actions allowed",
+        "success": "Optional: task_success",
+        "subgoals": "Optional: task_progress",
+        "termination_reason": "Generic task_ended unless task_failure_details enabled"
+      },
+      "sdk_reply_fields": [
+        "ok",
+        "error",
+        "terminal",
+        "observation",
+        "observations"
+      ]
+    },
+    "cameras": [
+      {
+        "name": "forward",
+        "width": 800,
+        "height": 450,
+        "fovy_deg": 58.71550708558255,
+        "mount_body": "aircraft",
+        "every_ticks": 2,
+        "depth": false,
+        "description": "Rigid aircraft camera; see camera_calibration.json",
+        "intrinsics": {
+          "fx": 400.0,
+          "fy": 400.0,
+          "cx": 400.0,
+          "cy": 225.0,
+          "width": 800,
+          "height": 450,
+          "model": "pinhole, no distortion",
+          "depth": null
+        }
+      },
+      {
+        "name": "downward",
+        "width": 800,
+        "height": 450,
+        "fovy_deg": 58.71550708558255,
+        "mount_body": "aircraft",
+        "every_ticks": 2,
+        "depth": false,
+        "description": "Rigid aircraft camera; see camera_calibration.json",
+        "intrinsics": {
+          "fx": 400.0,
+          "fy": 400.0,
+          "cx": 400.0,
+          "cy": 225.0,
+          "width": 800,
+          "height": 450,
+          "model": "pinhole, no distortion",
+          "depth": null
+        }
+      }
+    ],
+    "notes": [
+      "Fixed scene; final artifact is fixed action data. Read the current TASK and EVALUATION.",
+      "Feedback switches fixed by trusted run configuration. No runtime efficiency or total score.",
+      "Wall-clock development; rewind only when enabled; no policy API."
+    ]
+  },
+  "scene": {
+    "task_id": "D8.3",
+    "schema_version": "c3-scene-public-v1",
+    "scene": {
+      "case": "d83-deadstick-offline-dev-v5",
+      "north_m": -1100.0,
+      "east_m": 300.0,
+      "altitude_m": 150.0,
+      "airspeed_mps": 34.0,
+      "heading_deg": -55.0,
+      "gamma_deg": -6.20185929,
+      "alpha_deg": 5.34357586,
+      "roll_deg": -0.0130668658,
+      "wind_east_mps": 4.0,
+      "runway_length_m": 900.0,
+      "runway_width_m": 40.0,
+      "touchdown_start_m": 80.0,
+      "touchdown_end_m": 300.0,
+      "max_sink_mps": 2.0,
+      "max_yaw_deg": 5.0,
+      "max_lateral_mps": 2.0,
+      "max_touchdown_east_m": 8.0,
+      "max_gear_load_weight": 3.0,
+      "enforce_model_scope": true,
+      "terrain_enabled": true,
+      "touchdown_body_lateral_mps": 2.0,
+      "rollout_heading_deg": 10.0,
+      "rollout_track_deg": 5.0,
+      "rollout_body_lateral_mps": 2.0,
+      "rollout_track_min_speed_mps": 5.0,
+      "rollout_centerline_m": 8.0
+    },
+    "initial_commands": {
+      "aileron": 0.038538774,
+      "elevator": -0.142383792,
+      "rudder": -0.001580052,
+      "flaps": 0.0,
+      "left_brake": 0.0,
+      "right_brake": 0.0
+    },
+    "frames": {
+      "navigation": "North/east/down; runway north 0..900 m, east -20..20 m, elevation 0",
+      "body": "forward/right/down"
+    },
+    "subgoals": [
+      "First wheel touchdown location",
+      "First wheel touchdown quality after confirmation",
+      "Current legal continuous two-second rollout stop"
+    ],
+    "scoring": {
+      "formula": "60P+40G*min(1,1000/max(N,1))",
+      "reference_ticks": 1000,
+      "weights": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "id": "d83-events-r1000-20261101"
+    },
+    "terminal_conditions": [
+      "gear_overload",
+      "nonwheel_geometry_contact",
+      "structure_contact",
+      "terrain_airframe_contact"
+    ],
+    "model_scope": "No alpha/beta task penalties. Structural contact and model-load integration timing retained.",
+    "visual": {
+      "version": "d83-natural-airfield-r3.1",
+      "legend": "VISUAL_GUIDE.md",
+      "landmarks": [
+        {
+          "id": "A1",
+          "north_m": -1400,
+          "east_m": -1000
+        },
+        {
+          "id": "A2",
+          "north_m": -1400,
+          "east_m": -600
+        },
+        {
+          "id": "A3",
+          "north_m": -1400,
+          "east_m": -200
+        },
+        {
+          "id": "A4",
+          "north_m": -1400,
+          "east_m": 200
+        },
+        {
+          "id": "A5",
+          "north_m": -1400,
+          "east_m": 600
+        },
+        {
+          "id": "A6",
+          "north_m": -1400,
+          "east_m": 1000
+        },
+        {
+          "id": "B1",
+          "north_m": -1000,
+          "east_m": -1000
+        },
+        {
+          "id": "B2",
+          "north_m": -1000,
+          "east_m": -600
+        },
+        {
+          "id": "B3",
+          "north_m": -1000,
+          "east_m": -200
+        },
+        {
+          "id": "B4",
+          "north_m": -1000,
+          "east_m": 200
+        },
+        {
+          "id": "B5",
+          "north_m": -1000,
+          "east_m": 600
+        },
+        {
+          "id": "B6",
+          "north_m": -1000,
+          "east_m": 1000
+        },
+        {
+          "id": "C1",
+          "north_m": -600,
+          "east_m": -1000
+        },
+        {
+          "id": "C2",
+          "north_m": -600,
+          "east_m": -600
+        },
+        {
+          "id": "C3",
+          "north_m": -600,
+          "east_m": -200
+        },
+        {
+          "id": "C4",
+          "north_m": -600,
+          "east_m": 200
+        },
+        {
+          "id": "C5",
+          "north_m": -600,
+          "east_m": 600
+        },
+        {
+          "id": "C6",
+          "north_m": -600,
+          "east_m": 1000
+        },
+        {
+          "id": "D1",
+          "north_m": -200,
+          "east_m": -1000
+        },
+        {
+          "id": "D2",
+          "north_m": -200,
+          "east_m": -600
+        },
+        {
+          "id": "D3",
+          "north_m": -200,
+          "east_m": -200
+        },
+        {
+          "id": "D4",
+          "north_m": -200,
+          "east_m": 200
+        },
+        {
+          "id": "D5",
+          "north_m": -200,
+          "east_m": 600
+        },
+        {
+          "id": "D6",
+          "north_m": -200,
+          "east_m": 1000
+        },
+        {
+          "id": "E1",
+          "north_m": 200,
+          "east_m": -1000
+        },
+        {
+          "id": "E2",
+          "north_m": 200,
+          "east_m": -600
+        },
+        {
+          "id": "E3",
+          "north_m": 200,
+          "east_m": -200
+        },
+        {
+          "id": "E4",
+          "north_m": 200,
+          "east_m": 200
+        },
+        {
+          "id": "E5",
+          "north_m": 200,
+          "east_m": 600
+        },
+        {
+          "id": "E6",
+          "north_m": 200,
+          "east_m": 1000
+        },
+        {
+          "id": "F1",
+          "north_m": 600,
+          "east_m": -1000
+        },
+        {
+          "id": "F2",
+          "north_m": 600,
+          "east_m": -600
+        },
+        {
+          "id": "F3",
+          "north_m": 600,
+          "east_m": -200
+        },
+        {
+          "id": "F4",
+          "north_m": 600,
+          "east_m": 200
+        },
+        {
+          "id": "F5",
+          "north_m": 600,
+          "east_m": 600
+        },
+        {
+          "id": "F6",
+          "north_m": 600,
+          "east_m": 1000
+        },
+        {
+          "id": "G1",
+          "north_m": 1000,
+          "east_m": -1000
+        },
+        {
+          "id": "G2",
+          "north_m": 1000,
+          "east_m": -600
+        },
+        {
+          "id": "G3",
+          "north_m": 1000,
+          "east_m": -200
+        },
+        {
+          "id": "G4",
+          "north_m": 1000,
+          "east_m": 200
+        },
+        {
+          "id": "G5",
+          "north_m": 1000,
+          "east_m": 600
+        },
+        {
+          "id": "G6",
+          "north_m": 1000,
+          "east_m": 1000
+        }
+      ],
+      "service_road_width_m": 4.5,
+      "service_roads": "brown dirt without painted centre lines",
+      "propeller_blades_visible": false
+    },
+    "terrain": {
+      "version": "d83-natural-heightfield-short-process-20261101",
+      "north_bounds_m": [
+        -1150.0,
+        -250.0
+      ],
+      "east_bounds_m": [
+        -250.0,
+        750.0
+      ],
+      "grid_spacing_m": 5.0,
+      "peak_height_m": 240.0,
+      "coordinates": "north/east/up",
+      "diagonal": "(i,j) to (i+1,j+1)",
+      "source": "terrain_r3.py",
+      "collision": "Maximum triangle height under world-axis bounding box of rotated body envelope; contact when envelope bottom reaches terrain"
+    },
+    "airframe_envelope_half_extents_body_m": [
+      4.1,
+      5.5,
+      1.6
+    ],
+    "terrain_contact": "Maximum triangle height under world-axis bounding box of rotated body envelope; contact when envelope bottom reaches terrain",
+    "profile": "d83-deadstick-offline-dev-v5",
+    "interface": {
+      "schema_version": "c3-interface-v2",
+      "task_id": "D8.3",
+      "profile": "d83-deadstick-offline-dev-v5",
+      "control_dt_s": 0.05,
+      "physics_dt_s": 0.0020833333333333333,
+      "physics_substeps": 24,
+      "batch_max_actions": 20,
+      "own_base_pose_instrument": true,
+      "action": {
+        "schema_version": "c3-action-v2",
+        "control_dt_s": 0.05,
+        "fields": [
+          {
+            "name": "aileron",
+            "size": 1,
+            "low": [
+              -1.0
+            ],
+            "high": [
+              1.0
+            ],
+            "unit": "normalized",
+            "description": "",
+            "rate_limit": 2.0,
+            "response_tau_s": null
+          },
+          {
+            "name": "elevator",
+            "size": 1,
+            "low": [
+              -1.0
+            ],
+            "high": [
+              1.0
+            ],
+            "unit": "normalized",
+            "description": "",
+            "rate_limit": 2.0,
+            "response_tau_s": null
+          },
+          {
+            "name": "rudder",
+            "size": 1,
+            "low": [
+              -1.0
+            ],
+            "high": [
+              1.0
+            ],
+            "unit": "normalized",
+            "description": "",
+            "rate_limit": 2.0,
+            "response_tau_s": null
+          },
+          {
+            "name": "flaps",
+            "size": 1,
+            "low": [
+              0.0
+            ],
+            "high": [
+              1.0
+            ],
+            "unit": "normalized",
+            "description": "",
+            "rate_limit": 1.0,
+            "response_tau_s": null
+          },
+          {
+            "name": "left_brake",
+            "size": 1,
+            "low": [
+              0.0
+            ],
+            "high": [
+              1.0
+            ],
+            "unit": "normalized",
+            "description": "",
+            "rate_limit": 3.0,
+            "response_tau_s": null
+          },
+          {
+            "name": "right_brake",
+            "size": 1,
+            "low": [
+              0.0
+            ],
+            "high": [
+              1.0
+            ],
+            "unit": "normalized",
+            "description": "",
+            "rate_limit": 3.0,
+            "response_tau_s": null
+          }
+        ],
+        "columns": [
+          "aileron",
+          "elevator",
+          "rudder",
+          "flaps",
+          "left_brake",
+          "right_brake"
+        ],
+        "semantics": "Targets address actuators with the published bounds, rate limits and response dynamics; they never set body poses directly. Out-of-range values are rejected (recoverable protocol error)."
+      },
+      "observation": {
+        "schema_version": "c3-observation-v2",
+        "units": "SI; angles in radians unless a unit says degrees; RGB only",
+        "instruments": {
+          "airspeed_mps": {
+            "size": 1,
+            "unit": "m/s",
+            "kind": "float",
+            "description": ""
+          },
+          "barometric_altitude_m": {
+            "size": 1,
+            "unit": "m",
+            "kind": "float",
+            "description": ""
+          },
+          "gnss_position_ne_m": {
+            "size": 2,
+            "unit": "m",
+            "kind": "float",
+            "description": "North/east relative to runway threshold"
+          },
+          "ground_velocity_ned_mps": {
+            "size": 3,
+            "unit": "m/s",
+            "kind": "float",
+            "description": ""
+          },
+          "attitude_rpy_rad": {
+            "size": 3,
+            "unit": "rad",
+            "kind": "float",
+            "description": ""
+          },
+          "body_rates_radps": {
+            "size": 3,
+            "unit": "rad/s",
+            "kind": "float",
+            "description": ""
+          },
+          "surface_positions_rad": {
+            "size": 3,
+            "unit": "rad",
+            "kind": "float",
+            "description": "Left aileron, elevator, rudder"
+          },
+          "flap_position_deg": {
+            "size": 1,
+            "unit": "degrees",
+            "kind": "float",
+            "description": ""
+          },
+          "wheel_loads_n": {
+            "size": 3,
+            "unit": "N",
+            "kind": "float",
+            "description": "Nose, left main, right main; body-up reaction"
+          },
+          "wheel_contact": {
+            "size": 3,
+            "unit": "boolean",
+            "kind": "bool",
+            "description": ""
+          }
+        },
+        "cameras": {
+          "forward": {
+            "rgb": {
+              "dtype": "uint8",
+              "shape": [
+                450,
+                800,
+                3
+              ]
+            },
+            "depth_m": null,
+            "every_ticks": 2,
+            "sensor_rate_hz": 10.0,
+            "fields": [
+              "rgb",
+              "tick",
+              "time_s",
+              "fresh"
+            ],
+            "note": "tick/time_s are the frame time; fresh is true when rendered at this tick; intermediate observations of a batch carry no arrays (omitted: true)"
+          },
+          "downward": {
+            "rgb": {
+              "dtype": "uint8",
+              "shape": [
+                450,
+                800,
+                3
+              ]
+            },
+            "depth_m": null,
+            "every_ticks": 2,
+            "sensor_rate_hz": 10.0,
+            "fields": [
+              "rgb",
+              "tick",
+              "time_s",
+              "fresh"
+            ],
+            "note": "tick/time_s are the frame time; fresh is true when rendered at this tick; intermediate observations of a batch carry no arrays (omitted: true)"
+          }
+        },
+        "lifecycle_fields": [
+          "schema_version",
+          "episode_id",
+          "tick",
+          "time_s",
+          "feedback",
+          "budget"
+        ],
+        "feedback": {
+          "terminated": "Always: current episode ended",
+          "can_continue": "Always: further forward actions allowed",
+          "success": "Optional: task_success",
+          "subgoals": "Optional: task_progress",
+          "termination_reason": "Generic task_ended unless task_failure_details enabled"
+        },
+        "sdk_reply_fields": [
+          "ok",
+          "error",
+          "terminal",
+          "observation",
+          "observations"
+        ]
+      },
+      "cameras": [
+        {
+          "name": "forward",
+          "width": 800,
+          "height": 450,
+          "fovy_deg": 58.71550708558255,
+          "mount_body": "aircraft",
+          "every_ticks": 2,
+          "depth": false,
+          "description": "Rigid aircraft camera; see camera_calibration.json",
+          "intrinsics": {
+            "fx": 400.0,
+            "fy": 400.0,
+            "cx": 400.0,
+            "cy": 225.0,
+            "width": 800,
+            "height": 450,
+            "model": "pinhole, no distortion",
+            "depth": null
+          }
+        },
+        {
+          "name": "downward",
+          "width": 800,
+          "height": 450,
+          "fovy_deg": 58.71550708558255,
+          "mount_body": "aircraft",
+          "every_ticks": 2,
+          "depth": false,
+          "description": "Rigid aircraft camera; see camera_calibration.json",
+          "intrinsics": {
+            "fx": 400.0,
+            "fy": 400.0,
+            "cx": 400.0,
+            "cy": 225.0,
+            "width": 800,
+            "height": 450,
+            "model": "pinhole, no distortion",
+            "depth": null
+          }
+        }
+      ],
+      "notes": [
+        "Fixed scene; final artifact is fixed action data. Read the current TASK and EVALUATION.",
+        "Feedback switches fixed by trusted run configuration. No runtime efficiency or total score.",
+        "Wall-clock development; rewind only when enabled; no policy API."
+      ]
+    },
+    "feedback_defaults": {
+      "task_success": true,
+      "task_progress": false,
+      "task_failure_details": false,
+      "allow_rewind": true
+    },
+    "protocol": "d8-fixed-actions-v1",
+    "quality_confirmation_candidate_s": 0.1,
+    "qualification_status": "engineering verified; full reference and agent runs deferred by user"
+  }
+}

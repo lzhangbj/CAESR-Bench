@@ -1,0 +1,39 @@
+{
+  "generator_sha256": "9c386cbd3d77cf83a4bd5a93c0c40eed92523e0c5d81ddd4104859b929f43729",
+  "library_sha256": "c522f5953b1ca20e444e829be1919a632344634897228f62b581a60b75e0db6a",
+  "construction": "[{\"name\": \"r2 left gripper assembled case\", \"parent\": \"left_hand_palm\", \"vertices\": 96, \"bevel_m\": 0.00015}, {\"name\": \"r2 left gripper assembled case.001\", \"parent\": \"left_hand_palm\", \"vertices\": 96, \"bevel_m\": 0.00015}, {\"name\": \"r2 left gripper assembled case.002\", \"parent\": \"left_hand_palm\", \"vertices\": 96, \"bevel_m\": 0.00015}, {\"name\": \"r2 left guide rail shoulder\", \"parent\": \"left_hand_palm\", \"vertices\": 96, \"bevel_m\": 2e-05}, {\"name\": \"r2 left guide rail shoulder.001\", \"parent\": \"left_hand_palm\", \"vertices\": 96, \"bevel_m\": 2e-05}, {\"name\": \"r2 left housing end joint\", \"parent\": \"left_hand_palm\", \"vertices\": 8, \"bevel_m\": 0}, {\"name\": \"r2 left housing end joint.001\", \"parent\": \"left_hand_palm\", \"vertices\": 8, \"bevel_m\": 0}, {\"name\": \"r2 right gripper assembled case\", \"parent\": \"right_hand_palm\", \"vertices\": 96, \"bevel_m\": 0.00015}, {\"name\": \"r2 right gripper assembled case.001\", \"parent\": \"right_hand_palm\", \"vertices\": 96, \"bevel_m\": 0.00015}, {\"name\": \"r2 right gripper assembled case.002\", \"parent\": \"right_hand_palm\", \"vertices\": 96, \"bevel_m\": 0.00015}, {\"name\": \"r2 right guide rail shoulder\", \"parent\": \"right_hand_palm\", \"vertices\": 96, \"bevel_m\": 2e-05}, {\"name\": \"r2 right guide rail shoulder.001\", \"parent\": \"right_hand_palm\", \"vertices\": 96, \"bevel_m\": 2e-05}, {\"name\": \"r2 right housing end joint\", \"parent\": \"right_hand_palm\", \"vertices\": 8, \"bevel_m\": 0}, {\"name\": \"r2 right housing end joint.001\", \"parent\": \"right_hand_palm\", \"vertices\": 8, \"bevel_m\": 0}, {\"name\": \"r2 socket mounting foot\", \"parent\": \"socket\", \"vertices\": 96, \"bevel_m\": 0.00015}, {\"name\": \"r2 socket support casting\", \"parent\": \"socket\", \"vertices\": 96, \"bevel_m\": 0.00015}, {\"name\": \"r2 socket foot counterbore\", \"parent\": \"socket\", \"vertices\": 48, \"bevel_m\": 0}, {\"name\": \"r2 socket foot counterbore.001\", \"parent\": \"socket\", \"vertices\": 48, \"bevel_m\": 0}, {\"name\": \"r2 socket foot counterbore.002\", \"parent\": \"socket\", \"vertices\": 48, \"bevel_m\": 0}, {\"name\": \"r2 socket foot counterbore.003\", \"parent\": \"socket\", \"vertices\": 48, \"bevel_m\": 0}, {\"name\": \"r2 connector grip casing\", \"parent\": \"plug\", \"vertices\": 96, \"bevel_m\": 8e-05}, {\"name\": \"r2 connector grip casing.001\", \"parent\": \"plug\", \"vertices\": 96, \"bevel_m\": 8e-05}, {\"name\": \"r2 connector grip casing.002\", \"parent\": \"plug\", \"vertices\": 96, \"bevel_m\": 8e-05}, {\"name\": \"r2 grip fine recess\", \"parent\": \"plug\", \"vertices\": 8, \"bevel_m\": 0}, {\"name\": \"r2 grip fine recess.001\", \"parent\": \"plug\", \"vertices\": 8, \"bevel_m\": 0}, {\"name\": \"r2 grip fine recess.002\", \"parent\": \"plug\", \"vertices\": 8, \"bevel_m\": 0}, {\"name\": \"r2 grip fine recess.003\", \"parent\": \"plug\", \"vertices\": 8, \"bevel_m\": 0}, {\"name\": \"r2 grip fine recess.004\", \"parent\": \"plug\", \"vertices\": 8, \"bevel_m\": 0}, {\"name\": \"r2 grip fine recess.005\", \"parent\": \"plug\", \"vertices\": 8, \"bevel_m\": 0}, {\"name\": \"r2 grip fine recess.006\", \"parent\": \"plug\", \"vertices\": 8, \"bevel_m\": 0}, {\"name\": \"r2 grip fine recess.007\", \"parent\": \"plug\", \"vertices\": 8, \"bevel_m\": 0}, {\"name\": \"r2 grip fine recess.008\", \"parent\": \"plug\", \"vertices\": 8, \"bevel_m\": 0}, {\"name\": \"r2 grip fine recess.009\", \"parent\": \"plug\", \"vertices\": 8, \"bevel_m\": 0}, {\"name\": \"r2 workbench laminated top\", \"parent\": \"world\", \"vertices\": 96, \"bevel_m\": 0.001}, {\"name\": \"r2 workbench folded tray\", \"parent\": \"world\", \"vertices\": 96, \"bevel_m\": 0.001}]",
+  "hidden": [
+    "Socket pedestal",
+    "left_hand_housing",
+    "plug_rear",
+    "right_hand_housing",
+    "workbench"
+  ],
+  "objects": [
+    {
+      "name": "r2 assembled left_hand_palm",
+      "mesh": "r2 left gripper assembled case",
+      "parent": "left_hand_palm"
+    },
+    {
+      "name": "r2 assembled right_hand_palm",
+      "mesh": "r2 right gripper assembled case",
+      "parent": "right_hand_palm"
+    },
+    {
+      "name": "r2 assembled socket",
+      "mesh": "r2 socket mounting foot",
+      "parent": "socket"
+    },
+    {
+      "name": "r2 assembled plug",
+      "mesh": "r2 connector grip casing",
+      "parent": "plug"
+    },
+    {
+      "name": "r2 assembled world",
+      "mesh": "r2 workbench laminated top",
+      "parent": "world"
+    }
+  ]
+}

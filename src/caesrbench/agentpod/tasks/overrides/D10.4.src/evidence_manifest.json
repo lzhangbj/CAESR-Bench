@@ -1,0 +1,25 @@
+{
+  "instruction_index": {
+    "version": "c4-instructions-v1",
+    "task_id": "D10.4",
+    "access": "fixed_paired_rgb",
+    "sources": [
+      {
+        "path": "video_manifest.json",
+        "kind": "file"
+      },
+      {
+        "path": "sequence_01",
+        "kind": "directory"
+      },
+      {
+        "path": "sequence_02",
+        "kind": "directory"
+      },
+      {
+        "path": "sequence_03",
+        "kind": "directory"
+      }
+    ]
+  }
+}

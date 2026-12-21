@@ -1,0 +1,338 @@
+{
+  "task_id": "D8.4",
+  "schema_version": "c3-scene-public-v1",
+  "initial_commands": {
+    "slew_rad": -0.049958395721942765,
+    "luff_rad": 0.839950775367328,
+    "hoist_length_m": 2.6746615807377347,
+    "hook_yaw_rad": 0.049958395721942765,
+    "gate_m": 0.0
+  },
+  "mechanics": {
+    "beam_mass_kg": 160,
+    "beam_length_m": 4,
+    "beam_height_m": 0.28,
+    "beam_width_m": 0.36,
+    "cable_mass_kg_each": 1.65,
+    "segment_axial_damping_Ns_m": 600,
+    "pin": {
+      "axis": "beam local Y",
+      "radius_m": 0.055,
+      "half_length_m": 0.18,
+      "center_m": [
+        0,
+        0,
+        0.64
+      ]
+    },
+    "hook": "Physical side-opening C hook. Opening faces hook local +X; gate slides local +Y. Rotation is relative to the suspended carrier.",
+    "hoist": "Two collidable, flexible tension-only lines, 12 segments each, radius .012 m; rest length changes uniformly along segments, no detailed drum feed. Maximum 3500 N per segment; 80000 N/m equivalent line axial stiffness. No automatic attachment or hidden stabilizer.",
+    "fixed_foundation": true
+  },
+  "target": {
+    "end_a": "red beam end at red support",
+    "end_b": "blue beam end at blue support",
+    "support_x_m": [
+      -1.55,
+      1.55
+    ],
+    "support_top_m": 1.05,
+    "bearing_points_beam_local_m": [
+      [
+        -1.55,
+        0,
+        -0.14
+      ],
+      [
+        1.55,
+        0,
+        -0.14
+      ]
+    ],
+    "bearing_point_tolerance_m": [
+      0.3,
+      0.5,
+      0.01
+    ],
+    "support_y_m": 1.7,
+    "tilt_tolerance_rad": 0.03,
+    "linear_speed_max_m_s": 0.02,
+    "angular_speed_max_rad_s": 0.03,
+    "stable_duration_s": 2.0,
+    "minimum_each_vertical_load_fraction": 0.3,
+    "minimum_total_vertical_load_fraction": 0.95,
+    "maximum_other_contact_N": 5.0,
+    "hook_clearance": "Hook frame origin y <= .95 m and z >= 2.1 m, with beam independently supported throughout the final 2 seconds.",
+    "stable_samples": 51,
+    "alignment_3d_tolerance_rad": 0.1,
+    "support_geometries": [
+      "final_left_pad",
+      "final_right_pad",
+      "final_left_leg",
+      "final_right_leg"
+    ],
+    "support_normals": "Only the coplanar 1.05 m upward top faces (normal Z >0.99, contact height within 0.01 m); embedded leg tops coincide with the pad. Other contacts are other load.",
+    "detachment": "Pin world AABB strictly disjoint from the complete hook/keeper collision AABB, derived from published geometry; touching is not clear."
+  },
+  "subgoals": [
+    "End A aligned, quiet and bearing on its designated support for final 2 s",
+    "End B aligned, quiet and bearing on its designated support for final 2 s",
+    "Both supports independently carry the beam for final 2 s",
+    "Hook detached and in the declared clear region for final 2 s"
+  ],
+  "scoring": {
+    "objective": "Completing checkpoints earns partial credit. Aim to complete the entire task within the available time using as few control actions as possible. Additional efficiency reward requires full success. Waiting, recovery and holding actions count; batching does not reduce the action count.",
+    "disclosure": "Numerical scoring formulas, weights, reference scales and scores are not disclosed."
+  },
+  "terminal_conditions": [],
+  "profile": "d84-beam-installation-offline-dev-v4",
+  "interface": {
+    "schema_version": "c3-interface-v2",
+    "task_id": "D8.4",
+    "profile": "d84-beam-installation-offline-dev-v4",
+    "control_dt_s": 0.04,
+    "physics_dt_s": 0.0002,
+    "physics_substeps": 200,
+    "batch_max_actions": 20,
+    "own_base_pose_instrument": false,
+    "action": {
+      "schema_version": "c3-action-v2",
+      "control_dt_s": 0.04,
+      "fields": [
+        {
+          "name": "slew_rad",
+          "size": 1,
+          "low": [
+            -0.95
+          ],
+          "high": [
+            0.95
+          ],
+          "unit": "rad",
+          "description": "",
+          "rate_limit": 0.1,
+          "response_tau_s": null
+        },
+        {
+          "name": "luff_rad",
+          "size": 1,
+          "low": [
+            0.2
+          ],
+          "high": [
+            1.25
+          ],
+          "unit": "rad",
+          "description": "",
+          "rate_limit": 0.08,
+          "response_tau_s": null
+        },
+        {
+          "name": "hoist_length_m",
+          "size": 1,
+          "low": [
+            0.5
+          ],
+          "high": [
+            6.0
+          ],
+          "unit": "m",
+          "description": "",
+          "rate_limit": 0.28,
+          "response_tau_s": null
+        },
+        {
+          "name": "hook_yaw_rad",
+          "size": 1,
+          "low": [
+            -3.3
+          ],
+          "high": [
+            3.3
+          ],
+          "unit": "rad",
+          "description": "",
+          "rate_limit": 0.5,
+          "response_tau_s": null
+        },
+        {
+          "name": "gate_m",
+          "size": 1,
+          "low": [
+            0
+          ],
+          "high": [
+            0.44
+          ],
+          "unit": "m",
+          "description": "",
+          "rate_limit": 0.3,
+          "response_tau_s": null
+        }
+      ],
+      "columns": [
+        "slew_rad",
+        "luff_rad",
+        "hoist_length_m",
+        "hook_yaw_rad",
+        "gate_m"
+      ],
+      "semantics": "Targets address actuators with the published bounds, rate limits and response dynamics; they never set body poses directly. Out-of-range values are rejected (recoverable protocol error)."
+    },
+    "observation": {
+      "schema_version": "c3-observation-v2",
+      "units": "SI; angles in radians unless a unit says degrees; RGB only",
+      "instruments": {
+        "joint_position": {
+          "size": 4,
+          "unit": "rad, rad, rad, m",
+          "kind": "float",
+          "description": "Slew, luff, hook rotation relative to suspended carrier, gate"
+        },
+        "joint_velocity": {
+          "size": 4,
+          "unit": "rad/s, rad/s, rad/s, m/s",
+          "kind": "float",
+          "description": "Same joint order"
+        },
+        "joint_targets": {
+          "size": 4,
+          "unit": "rad, rad, rad, m",
+          "kind": "float",
+          "description": "Current rate-limited servo targets"
+        },
+        "hoist_length_m": {
+          "size": 1,
+          "unit": "m",
+          "kind": "float",
+          "description": "Current paid-out rest length per line"
+        },
+        "hoist_tension_N": {
+          "size": 2,
+          "unit": "N",
+          "kind": "float",
+          "description": "Upper-segment line load cells, a then b"
+        }
+      },
+      "cameras": {
+        "operator_rgb": {
+          "rgb": {
+            "dtype": "uint8",
+            "shape": [
+              400,
+              640,
+              3
+            ]
+          },
+          "depth_m": null,
+          "every_ticks": 5,
+          "sensor_rate_hz": 5.0,
+          "fields": [
+            "rgb",
+            "tick",
+            "time_s",
+            "fresh"
+          ],
+          "note": "tick/time_s are the frame time; fresh is true when rendered at this tick; intermediate observations of a batch carry no arrays (omitted: true)"
+        },
+        "hook_rgb": {
+          "rgb": {
+            "dtype": "uint8",
+            "shape": [
+              400,
+              640,
+              3
+            ]
+          },
+          "depth_m": null,
+          "every_ticks": 5,
+          "sensor_rate_hz": 5.0,
+          "fields": [
+            "rgb",
+            "tick",
+            "time_s",
+            "fresh"
+          ],
+          "note": "tick/time_s are the frame time; fresh is true when rendered at this tick; intermediate observations of a batch carry no arrays (omitted: true)"
+        }
+      },
+      "lifecycle_fields": [
+        "schema_version",
+        "episode_id",
+        "tick",
+        "time_s",
+        "feedback",
+        "budget"
+      ],
+      "feedback": {
+        "terminated": "Always: current episode ended",
+        "can_continue": "Always: further forward actions allowed",
+        "success": "Optional: task_success",
+        "subgoals": "Optional: task_progress",
+        "termination_reason": "Generic task_ended unless task_failure_details enabled"
+      },
+      "sdk_reply_fields": [
+        "ok",
+        "error",
+        "terminal",
+        "observation",
+        "observations"
+      ]
+    },
+    "cameras": [
+      {
+        "name": "operator_rgb",
+        "width": 640,
+        "height": 400,
+        "fovy_deg": 65.0,
+        "mount_body": "slew",
+        "every_ticks": 5,
+        "depth": false,
+        "description": "Rigid equipment-mounted RGB camera; calibration in camera_calibration.json",
+        "intrinsics": {
+          "fx": 313.9371154234981,
+          "fy": 313.9371154234981,
+          "cx": 320.0,
+          "cy": 200.0,
+          "width": 640,
+          "height": 400,
+          "model": "pinhole, no distortion",
+          "depth": null
+        }
+      },
+      {
+        "name": "hook_rgb",
+        "width": 640,
+        "height": 400,
+        "fovy_deg": 85.0,
+        "mount_body": "hook",
+        "every_ticks": 5,
+        "depth": false,
+        "description": "Rigid equipment-mounted RGB camera; calibration in camera_calibration.json",
+        "intrinsics": {
+          "fx": 218.26170021385428,
+          "fy": 218.26170021385428,
+          "cx": 320.0,
+          "cy": 200.0,
+          "width": 640,
+          "height": 400,
+          "model": "pinhole, no distortion",
+          "depth": null
+        }
+      }
+    ],
+    "notes": [
+      "Fixed scene; final artifact is fixed action data. Read the current TASK and EVALUATION.",
+      "Feedback switches fixed by trusted run configuration. No runtime efficiency or total score.",
+      "Wall-clock development; rewind only when enabled; no policy API."
+    ]
+  },
+  "feedback_defaults": {
+    "task_success": true,
+    "task_progress": false,
+    "task_failure_details": false,
+    "allow_rewind": true
+  },
+  "protocol": "d8-fixed-actions-v1",
+  "visual_revision": "clarity-r4"
+}

@@ -1,0 +1,21 @@
+{
+  "instruction_index": {
+    "version": "c4-instructions-v1",
+    "task_id": "D10.3",
+    "access": "fixed_paired_rgb",
+    "sources": [
+      {
+        "path": "experiments.json",
+        "kind": "file"
+      },
+      {
+        "path": "calibration.json",
+        "kind": "file"
+      },
+      {
+        "path": "wind_record.json",
+        "kind": "file"
+      }
+    ]
+  }
+}

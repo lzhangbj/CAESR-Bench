@@ -1,0 +1,39 @@
+#!/bin/bash
+# Public demo runner: run_demo DEMO_ID [DURATION]  (DURATION 0.05..10 s, multiple of 0.05; default 10)
+# The steps of the former run_demo tool (compile, run, own-output preview), now in your own terminal.
+# Uses /work/submission/{fluid.py,contact.cpp} (and /work/submission/sdk overrides); writes /work/runs/run_NNN.
+set -u
+demo=${1:-}; duration=${2:-10}
+[ -n "$demo" ] && [ $# -le 2 ] || { echo "usage: run_demo DEMO_ID [DURATION]" >&2; exit 2; }
+/opt/python/bin/python -I - "$demo" "$duration" <<'EOF' || exit 2
+import json, math, sys
+demo, raw = sys.argv[1], sys.argv[2]
+cases = json.load(open('/public/corpus.json'))['demo_cases']
+try:
+    d = float(raw)
+except ValueError:
+    d = float('nan')
+if demo not in cases or not (math.isfinite(d) and 0 < d <= 10 and abs(d * 20 - round(d * 20)) <= 1e-9):
+    sys.exit('public demo ID (%s) and a duration in (0, 10] s, multiple of 0.05 s, required' % ', '.join(cases))
+EOF
+for f in fluid.py contact.cpp; do
+  [ -f "/work/submission/$f" ] || { echo "missing /work/submission/$f" >&2; exit 2; }
+done
+mkdir -p /work/runs || exit 1
+n=1; while [ -e "$(printf '/work/runs/run_%03d' "$n")" ]; do n=$((n+1)); done
+run=$(printf '/work/runs/run_%03d' "$n"); mkdir "$run" || exit 1
+echo "run directory: $run"
+mkdir -p "$run/build" && cp -R /public/sdk "$run/build/sdk" && chmod -R u+w "$run/build/sdk" \
+  && if [ -d /work/submission/sdk ]; then cp -R /work/submission/sdk/. "$run/build/sdk/"; fi \
+  && g++ -std=c++11 -O3 -DNDEBUG -march=native -fopenmp -DUSE_DOUBLE -fPIC -shared -I/public/sdk -I/public/include \
+       /work/submission/contact.cpp -o "$run/build/contact.so"
+rc=$?; [ $rc -eq 0 ] || { echo "compile_failed (exit $rc)"; exit $rc; }
+env PYTHONHOME=/opt/python PYTHONPATH=/public/deps:/public/sdk:/work/submission LD_LIBRARY_PATH=/opt/lib \
+  OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 /opt/python/bin/python "$run/build/sdk/component_run.py" \
+  --inputs /public/inputs --library /public/sdk/d55_pbd.so --fluid-plugin /work/submission/fluid.py \
+  --contact-plugin "$run/build/contact.so" --out "$run/result" --case "$demo" --duration "$duration"
+rc=$?; [ $rc -eq 0 ] || { echo "execution_failed (exit $rc)"; exit $rc; }
+env PYTHONHOME=/opt/python PYTHONPATH=/public/deps LD_LIBRARY_PATH=/opt/lib /opt/python/bin/python \
+  /public/sdk/preview_state.py "$run/result"
+rc=$?; [ $rc -eq 0 ] || { echo "preview_failed (exit $rc)"; exit $rc; }
+echo "ok: $run/result (states/, own_top.png, own_trajectory_summary.json)"

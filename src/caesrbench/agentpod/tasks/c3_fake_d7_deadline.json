@@ -1,0 +1,13 @@
+{
+ "steps": [
+  {
+   "op": "message",
+   "text": "c3-d7code fake agent for any D7 task: the task's own SDK example over the network, get_time, three steps, private operations refused, then idle until the deadline (run with a short --seconds); expected: ended_by=deadline, __terminate reason stage_timeout, status resource_limit"
+  },
+  {
+   "op": "run",
+   "cmd": "python3 /opt/caesrbench/cli/fake/c3_fake_online.py idle"
+  }
+ ],
+ "exit_code": 0
+}

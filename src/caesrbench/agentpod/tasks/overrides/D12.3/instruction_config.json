@@ -1,0 +1,37 @@
+{
+  "version": "c4-instructions-v1",
+  "task_id": "D12.3",
+  "title": "D12.3 — Quadruped foot identification",
+  "source_prompt_sha256": "58238110271f58a72c6e2aa5c17af824515b79206b74bf360ef88ca09fc28ab0",
+  "supplied": "The complete executable original model, assets, fixed control laws, initial state, camera calibration and public field ticket are supplied. interface.json contains task-specific control bounds and observation definitions. During development the hidden cases cannot be observed or contacted; no endpoint for them exists. You do have the original world, your own locally edited hypotheses, and rehearsal sessions (`target-session`, see INTERFACE.md): a rehearsal starts a real target with the original parameters or with parameters you choose, and your program can be run against it end to end the way evaluation runs it.",
+  "boundaries": "Estimate the CURRENT positive numeric values of FL.stiffness, FR.friction and\nRR.damping, including unchanged values. They belong to three different feet.\nThe other nine foot properties are fixed and known. interface.json provides\nidentities, units, original values, domains, precision scales and command bounds.",
+  "interface_sections": [
+    {
+      "title": "Controls, observations and local rehearsal",
+      "text": "The complete original Go2-derived model, meshes, foot modules, static room,\ncontroller, physics and renderer are provided. Authoritative local world:\ncaesrbench.tasks.d12_3_quadruped.world.World(parameters=None). It supports\nstep(action), observe(), reset(), rewind(n), set_parameters(values) and close().\nLocal rewind restores complete physics/firmware state for up to 250 steps and\nbranches history. Reset or parameter edits clear history; edits start a new\nknown initial state. No wall time is refunded. The source and local hypotheses may be changed during\ndevelopment. Original assets include a single nominal assembly pose, not a\nhidden trace. Local simulator state is inspectable. Hidden target state is not.\n\nThe fixed nominal walking/attitude controller uses its own ideal IMU and joint\nencoders internally. It does not infer parameters or adapt gains. The program\nreceives no physical numeric sensors. Commands are eighteen values: forward\nvelocity, left velocity, yaw rate, height offset, forward/left body shift and\n12 additive joint torque excitations, before real finite actuator limits.\nVelocity commands are references, not promises of perfect tracking. Each action\nadvances 0.04 simulation seconds using 0.001-second physics and 0.005-second\nfirmware updates. Episodes end after exactly 250 control ticks (10 seconds).\nFalls, slip and contacts do not create numeric event labels or stop batches.\n\nTarget feedback is only one rigid body-mounted forward RGB view at 960x720,\nplus tick/time, command echo and execution/budget receipts. Camera calibration\nis public. There is no depth, segmentation, pose, actual joint angle/torque,\ncontact, change mask, correctness feedback or selectable camera. Rendering uses\nBlender exactly 4.5.3 LTS, Cycles GPU, GPU OpenImageDenoise, fixed seed, 64 samples,\nno motion blur or stabilization. A simulator with no assigned GPU fails; there\nis no CPU renderer fallback. Use the provided Blender binary described in RUNTIME.md.\n\nThe harness supplies FileClient with observe(), step(action), execute(actions),\nend_episode(), get_time(), time_left() and finish(). execute takes 1..20\ncontrols and returns only the last completed state's image. The world pauses\nbetween requests; time queries/observe do not advance physics. Retry a timed-out\nrequest using retry_last() or the identical request_id and payload, never a new\naction ID. Exact retries do not repeat execution. Responses are published as soon as simulation, rendering, encoding and packet writing complete. No artificial minimum response delay is added. Transport and all computation consume the existing wall-clock deadline. Infrastructure failures are reported separately; retries do not renew the deadline. The current whole-request compute ceilings are specified in the request-limit section above. Images contain no auxiliary metadata. Hidden reset is disabled. Each case has one trajectory of at most 250 ticks total;\nend_episode stops further actions for the case. Local hypotheses may still reset. Hidden\nrewind and snapshot restoration are rejected.\n\nEach initiated target control tick costs one action, including an interrupted\ntick. Hidden reset requests are rejected without advancing or restoring the world. Batches charge constituent initiated ticks;\nmalformed/rejected commands cost zero. Observe/time queries and local computation\nhave no action cost but consume wall time. Besides parameter-estimation accuracy, the action count affects the score as stated in TASK.md; reset counts are recorded. Timeout/crash/missing/malformed output scores zero for that case;\nall five remain in the equal mean. Infrastructure failures require a rerun."
+    },
+    {
+      "title": "Local rehearsal on your own hypothesis",
+      "text": "After implementing and packaging your estimator, use:\n\n```sh\npython -m caesrbench.tasks.d12_3_quadruped.local_test --archive /work/estimator.zip --work /work/fresh-output --original /public --parameters /work/hypothesis.json\n```\n\nThe output directory must be new. This helper owns its local service/program lifetime and deadline. It is a local development tool using your hypothesis, not a private evaluation endpoint."
+    }
+  ],
+  "evidence_sources": [
+    "interface.json"
+  ],
+  "samples": 64,
+  "case_protocol": "d12-five-all-changed-v2",
+  "rehearsal_interface_revision": 2,
+  "response_release": "immediate-v1",
+  "response_compute_policy": "request-60s-v1",
+  "interaction_policy": "c4-hidden-no-reset-v1",
+  "optimization_guidance": "c4-optimization-v2",
+  "development_seconds": 3600,
+  "scoring_disclosure": "c4-private-scoring-v1",
+  "score_binding": {
+    "version": "c4-score-binding-v1",
+    "policy_id": "c4-score-20261108-a"
+  },
+  "module": "d12_3_quadruped",
+  "contract_sha256": "e3e44342f8a41a69ac347af9582ca7c7cd2c4c1dfa0d82c0e05291ccdd1f9f16",
+  "submission_path": "/work/submission/estimator.zip"
+}

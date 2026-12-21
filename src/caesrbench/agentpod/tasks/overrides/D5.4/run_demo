@@ -1,0 +1,43 @@
+#!/bin/bash
+# Public demo runner: run_demo DEMO_ID [SOLUTION]   (SOLUTION default /work/submission/solution.py)
+# Runs runner.py with the in-process component library in the evaluation environment (one BLAS
+# thread, PYTHONPATH /public and the solution's directory, at most 1200 s), then the public
+# output-check. Reports validity and a short summary only: there is no score and no reference.
+# Writes /work/runs/run_NNN/{prediction.npz,runner.log}.
+set -u
+demo=${1:-}; solution=${2:-/work/submission/solution.py}
+[ -n "$demo" ] && [ $# -le 2 ] || { echo "usage: run_demo DEMO_ID [SOLUTION]" >&2; exit 2; }
+/opt/python/bin/python -I - "$demo" <<'EOF' || exit 2
+import json, sys
+cases = json.load(open('/public/corpus.json'))['demo_cases']
+if sys.argv[1] not in cases:
+    sys.exit('public demo ID required: ' + ', '.join(cases))
+EOF
+[ -f "$solution" ] || { echo "missing solution file $solution" >&2; exit 2; }
+solution=$(realpath "$solution")
+mkdir -p /work/runs || exit 1
+n=1; while [ -e "$(printf '/work/runs/run_%03d' "$n")" ]; do n=$((n+1)); done
+run=$(printf '/work/runs/run_%03d' "$n"); mkdir "$run" || exit 1
+echo "run directory: $run"
+SECONDS=0
+( cd "$run" && timeout -k 10 1200 env PYTHONHOME=/opt/python LD_LIBRARY_PATH=/opt/lib \
+    PYTHONPATH="/public:$(dirname "$solution")" PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 \
+    OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 /opt/python/bin/python /public/runner.py \
+    --case "/public/demos/$demo/task.json" --solution "$solution" --output "$run/prediction.npz" ) \
+    > "$run/runner.log" 2>&1
+rc=$?
+echo "runner exit $rc, wall ${SECONDS} s; log: $run/runner.log"
+[ $rc -eq 0 ] || { tail -c 3000 "$run/runner.log"; [ $rc -eq 124 ] && echo "timed out after 1200 s"; exit $rc; }
+env PYTHONHOME=/opt/python LD_LIBRARY_PATH=/opt/lib /opt/python/bin/python -B /public/c2_tools.py output-check "$run/prediction.npz"
+rc=$?; [ $rc -eq 0 ] || { echo "output-check failed (exit $rc)"; exit $rc; }
+env PYTHONHOME=/opt/python LD_LIBRARY_PATH=/opt/lib /opt/python/bin/python -I - "$run/prediction.npz" <<'EOF'
+import json, sys
+import numpy as np
+with np.load(sys.argv[1], allow_pickle=False) as d:
+    q = d['qpos']; t = d['time_s']
+print(json.dumps({'frames': int(len(t)), 'time_s': [float(t[0]), float(t[-1])],
+                  'robot_root_xyz': {'first': q[0, 0:3].round(4).tolist(), 'last': q[-1, 0:3].round(4).tolist()},
+                  'cart_root_xyz': {'first': q[0, 19:22].round(4).tolist(), 'last': q[-1, 19:22].round(4).tolist()},
+                  'note': 'summary of your own output only; no score or reference comparison'}, indent=1))
+EOF
+echo "ok: $run/prediction.npz"

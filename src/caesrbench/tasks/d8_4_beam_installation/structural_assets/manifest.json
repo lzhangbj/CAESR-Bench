@@ -1,0 +1,32 @@
+{
+  "generator_sha256": "9c386cbd3d77cf83a4bd5a93c0c40eed92523e0c5d81ddd4104859b929f43729",
+  "library_sha256": "32fe30af8c923f26bbac8e20466bf26ffa4df69005431dc949677a11239c624b",
+  "construction": "[{\"name\": \"r2 crosshead fabricated section\", \"parent\": \"carrier\", \"vertices\": 96, \"bevel_m\": 0.003}, {\"name\": \"r2 crosshead fabricated section.001\", \"parent\": \"carrier\", \"vertices\": 96, \"bevel_m\": 0.003}, {\"name\": \"r2 crosshead fabricated section.002\", \"parent\": \"carrier\", \"vertices\": 96, \"bevel_m\": 0.003}, {\"name\": \"r2 crosshead cap washer\", \"parent\": \"carrier\", \"vertices\": 64, \"bevel_m\": 0}, {\"name\": \"r2 crosshead recessed socket\", \"parent\": \"carrier\", \"vertices\": 12, \"bevel_m\": 0}, {\"name\": \"r2 crosshead cap washer.001\", \"parent\": \"carrier\", \"vertices\": 64, \"bevel_m\": 0}, {\"name\": \"r2 crosshead recessed socket.001\", \"parent\": \"carrier\", \"vertices\": 12, \"bevel_m\": 0}, {\"name\": \"r2 crosshead cap washer.002\", \"parent\": \"carrier\", \"vertices\": 64, \"bevel_m\": 0}, {\"name\": \"r2 crosshead recessed socket.002\", \"parent\": \"carrier\", \"vertices\": 12, \"bevel_m\": 0}, {\"name\": \"r2 crosshead cap washer.003\", \"parent\": \"carrier\", \"vertices\": 64, \"bevel_m\": 0}, {\"name\": \"r2 crosshead recessed socket.003\", \"parent\": \"carrier\", \"vertices\": 12, \"bevel_m\": 0}, {\"name\": \"r2 rolled beam flange\", \"parent\": \"beam\", \"vertices\": 96, \"bevel_m\": 0.002}, {\"name\": \"r2 beam saw-cut end\", \"parent\": \"beam\", \"vertices\": 96, \"bevel_m\": 0.0001}, {\"name\": \"r2 beam saw-cut end.001\", \"parent\": \"beam\", \"vertices\": 96, \"bevel_m\": 0.0001}, {\"name\": \"r2 rolled beam flange.001\", \"parent\": \"beam\", \"vertices\": 96, \"bevel_m\": 0.002}, {\"name\": \"r2 beam saw-cut end.002\", \"parent\": \"beam\", \"vertices\": 96, \"bevel_m\": 0.0001}, {\"name\": \"r2 beam saw-cut end.003\", \"parent\": \"beam\", \"vertices\": 96, \"bevel_m\": 0.0001}, {\"name\": \"r2 swivel machined collar\", \"parent\": \"hook\", \"vertices\": 128, \"bevel_m\": 0}, {\"name\": \"r2 swivel seal band\", \"parent\": \"hook\", \"vertices\": 96, \"bevel_m\": 0}, {\"name\": \"r2 swivel machined collar.001\", \"parent\": \"hook\", \"vertices\": 128, \"bevel_m\": 0}, {\"name\": \"r2 swivel seal band.001\", \"parent\": \"hook\", \"vertices\": 96, \"bevel_m\": 0}, {\"name\": \"r2 keeper bearing casing\", \"parent\": \"hook\", \"vertices\": 96, \"bevel_m\": 0.005}, {\"name\": \"r2 keeper bearing casing.001\", \"parent\": \"hook\", \"vertices\": 96, \"bevel_m\": 0.005}, {\"name\": \"r2 keeper bearing casing.002\", \"parent\": \"hook\", \"vertices\": 96, \"bevel_m\": 0.005}, {\"name\": \"r2 keeper end fastener\", \"parent\": \"hook\", \"vertices\": 12, \"bevel_m\": 0}, {\"name\": \"r2 keeper end fastener.001\", \"parent\": \"hook\", \"vertices\": 12, \"bevel_m\": 0}, {\"name\": \"r2 keeper end fastener.002\", \"parent\": \"hook\", \"vertices\": 12, \"bevel_m\": 0}, {\"name\": \"r2 keeper end fastener.003\", \"parent\": \"hook\", \"vertices\": 12, \"bevel_m\": 0}]",
+  "hidden": [
+    "Keeper guide housing",
+    "Lift pin end",
+    "Lift pin end.001",
+    "Swivel collar",
+    "Swivel collar.001",
+    "beam_bottom",
+    "beam_top",
+    "carrier_block"
+  ],
+  "objects": [
+    {
+      "name": "r2 assembled carrier",
+      "mesh": "r2 crosshead fabricated section",
+      "parent": "carrier"
+    },
+    {
+      "name": "r2 assembled beam",
+      "mesh": "r2 rolled beam flange",
+      "parent": "beam"
+    },
+    {
+      "name": "r2 assembled hook",
+      "mesh": "r2 swivel machined collar",
+      "parent": "hook"
+    }
+  ]
+}

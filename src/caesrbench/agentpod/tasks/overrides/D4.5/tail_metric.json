@@ -1,0 +1,37 @@
+{
+  "metric_version": "c2-observable-v1",
+  "tail_fraction": 0.25,
+  "report_fractions": [
+    0.1,
+    0.25,
+    0.5,
+    1.0
+  ],
+  "unit_count": 7,
+  "units": "Seven body scores: per-time e=sqrt((position_error/0.005 m)^2+(angle_error/3 degrees)^2), averaged within each of six response phases then equally over phases, excluding reset; body score=100/(1+e/3.141). Every body must have position RMSE <=5 mm and angle RMSE <=3 degrees for case success; task success requires all 12 cases valid and at least 10 successful. Initial pose must agree within 1e-6 m and 1e-4 radians. Prior carrier/gimbals/rotors group weighting is diagnostic only.",
+  "score_units": "percent",
+  "unit_weights": [
+    0.14285714285714285,
+    0.14285714285714285,
+    0.14285714285714285,
+    0.14285714285714285,
+    0.14285714285714285,
+    0.14285714285714285,
+    0.14285714285714285
+  ],
+  "observable_policy": {
+    "time_operator": "mean_within_phase_then_equal_phase_mean",
+    "phases": "six equal-duration bins excluding reset",
+    "scales": [
+      3.1408332466471838
+    ],
+    "raw_units": [
+      "hypot(position_m/.005,orientation_deg/3)"
+    ],
+    "reset": "validity_gate_only"
+  },
+  "curve": "100/(1+e/tau)",
+  "rounding": "ceil(N*fraction); stable ties",
+  "selection": "Once per complete trajectory, after error averaging and score mapping",
+  "case_aggregation": "Equal mean of 12 cases; do not select worst cases again"
+}

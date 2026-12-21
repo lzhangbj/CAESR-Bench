@@ -1,0 +1,25 @@
+{
+  "jsbsim": "1.2.3",
+  "source": "https://github.com/JSBSim-Team/jsbsim/tree/v1.2.3/aircraft/c172p",
+  "model_status": "Upstream BETA educational model, not manufacturer-validated. See retained XML header.",
+  "upstream_hashes": {
+    "aircraft/c172p/c172p.xml": "02578f100a409a85212d2d886577e1e51fea01554a97646f2f3d237e9550b996",
+    "engine/eng_io320.xml": "0cedc1e356a7a572a175f351a4abb952ba91081219a37dc7192bce3a2181d8c6",
+    "engine/prop_75in2f.xml": "6481edf1da940fdea5358913d226c3e25d3e6b8209b4805370258a9a65ca7403"
+  },
+  "changes": [
+    {
+      "function": "CLadot",
+      "change": "Use longitudinal-plane dynamic pressure qbarUW instead of total qbar for alpha-rate term. Cancels the u^2+w^2 denominator at near-pure crossflow; no control/state override."
+    },
+    {
+      "function": "Cmadot",
+      "change": "Use longitudinal-plane dynamic pressure qbarUW instead of total qbar for alpha-rate term. Cancels the u^2+w^2 denominator at near-pure crossflow; no control/state override."
+    }
+  ],
+  "derived_hashes": {
+    "engine/eng_io320.xml": "0cedc1e356a7a572a175f351a4abb952ba91081219a37dc7192bce3a2181d8c6",
+    "engine/prop_75in2f.xml": "6481edf1da940fdea5358913d226c3e25d3e6b8209b4805370258a9a65ca7403",
+    "aircraft/d83_c172p/d83_c172p.xml": "cab0adf3f4d94536c9690a3da8b1c01c04ca94015795911045ee8e866037fda2"
+  }
+}

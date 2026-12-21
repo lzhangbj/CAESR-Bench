@@ -1,0 +1,11 @@
+{
+  "schema_version": "0.1",
+  "policy": "shared dependency profiles, fresh session workspaces and separate grading",
+  "profiles": {
+    "core-cpu": {"python": "3.12.7", "dependencies": [], "status": "local-trusted-fixture-only", "image_digest": null},
+    "numerical-cpu": {"inherits": "core-cpu", "dependencies": ["numpy", "scipy"], "status": "planned", "image_digest": null},
+    "visual": {"inherits": "numerical-cpu", "dependencies": ["blender", "ffmpeg"], "status": "planned", "image_digest": null},
+    "contact-control": {"inherits": "numerical-cpu", "dependencies": ["mujoco"], "status": "planned", "image_digest": null},
+    "visual-contact": {"inherits": ["visual", "contact-control"], "status": "planned", "image_digest": null}
+  }
+}

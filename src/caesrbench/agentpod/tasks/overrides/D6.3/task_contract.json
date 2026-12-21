@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "task_id": "D6.3",
+  "submission_kind": "process_module",
+  "entrypoint": "process.py:Process",
+  "state_owner": "submission",
+  "required": [
+    "reset",
+    "response",
+    "advance"
+  ],
+  "optional": [],
+  "capabilities": {
+    "reset": true,
+    "trial": "response is same-time query",
+    "commit": "advance once per physical interval",
+    "rollback": false,
+    "checkpoint": false,
+    "export": "environment vehicle trajectory"
+  },
+  "clocks": {
+    "physical": "72 seconds per episode",
+    "output": "901 frames at 0.08 s",
+    "video": "8x playback; explicit sample timestamps; 9.02 s clip",
+    "history": "loads/speeds come from own predicted vehicle; no target state injection"
+  },
+  "boundary": "Known vehicle mechanics; infer history-dependent tire response. Four trajectory gates; hidden state is not scored.",
+  "submission": {
+    "directory": "/work/submission",
+    "check_policy": {
+      "kind": "python_callback",
+      "required_files": [
+        "process.py",
+        "summary.md"
+      ],
+      "max_bytes": 5368709120,
+      "max_files": null
+    },
+    "total_unfolded_bytes": 5368709120,
+    "auxiliary_files": "Any regular code, data, configuration or weight files",
+    "explicit_submit_required": true,
+    "check_is_submission": false,
+    "accepted_is_accuracy_success": false,
+    "integrity": "No links, special files, escaping paths or changing frozen bytes"
+  },
+  "information_boundary": "Only public inputs and own outputs during development; no private reference or accuracy oracle.",
+  "acceptance": "Explicit submission before deadline; same accepted files frozen for all cases.",
+  "self_check": "Package, finite response/advance/reset ABI and state startup only. Full public trajectory is a separate `python3 /public/c2_tools.py run-demo DEMO_ID` or contract_check --full-rollout operation; checks are not accuracy.",
+  "schema": "c2-public-contract-2",
+  "task_version": "c2-deadline-only-20261102",
+  "interface_profile": "process_module",
+  "output_schema": {
+    "defined_in": "task-specific ABI documentation"
+  },
+  "common_operations": {
+    "inspect_task": "Read /public/contract.json and the public demonstration index directly (no separate command)",
+    "run_demo": "`python3 /public/c2_tools.py run-demo DEMO_ID`",
+    "check_submission": {
+      "levels": [
+        "package",
+        "interface"
+      ],
+      "result": "`python3 /public/c2_tools.py package-check`: checked/not_checked; no submission implied"
+    },
+    "check_output": "`python3 /public/c2_tools.py output-check OUTPUT [--input PUBLIC_CONTROL]` validates your own output; reference accuracy is not implied",
+    "get_time": "`caesrbench-time` shows the fixed deadline and the time remaining",
+    "submit": "`caesrbench-submit` hands in the current content of /work/submission; the session continues, the last accepted submission is evaluated, and `caesrbench-finish` ends the session early",
+    "finish": "`caesrbench-finish` ends the session before the deadline; it works only after a submission has been accepted"
+  },
+  "common_time_policy": {
+    "formal_seconds": "given by the instruction",
+    "diagnostic_seconds": 900,
+    "elapsed_reminder_seconds": 1200,
+    "remaining_warning_seconds": 600,
+    "retries_reset_deadline": false,
+    "development_total_budget": "deadline_only",
+    "cumulative_token_limit": null,
+    "model_request_limit": null,
+    "public_test_count_limit": null,
+    "per_response_tokens": "Model adapter capability, not a task budget",
+    "tool_duration": "Requested duration bounded by remaining development time",
+    "finalization_notice_is_restriction": false,
+    "included": [
+      "reasoning",
+      "tools",
+      "compilation",
+      "public runs",
+      "submission finalization"
+    ]
+  },
+  "common_metric": {
+    "report_fractions": [
+      0.1,
+      0.25,
+      0.5,
+      1.0
+    ],
+    "score_units": "percent",
+    "primary_metric": "scores.tail_25.avg",
+    "columns": [
+      "ordinary",
+      "challenging",
+      "avg"
+    ],
+    "groups": {
+      "ordinary": 6,
+      "challenge": 6
+    },
+    "demo_count": 6,
+    "within_case": "Preserve native temporal errors, tau, weights and tail boundary",
+    "across_cases": "Equal fixed means within each group; avg=(ordinary+challenging)/2",
+    "incomplete": "No primary score for missing cases or infrastructure failure"
+  },
+  "feedback_policy": {
+    "private_reference_access": false,
+    "public_numeric_feedback": false,
+    "description": "Public validity and own-output diagnostics; no private accuracy feedback."
+  },
+  "qualification_stages": [
+    "technical_admission",
+    "agent_smoke",
+    "formal_launch_admission",
+    "formal_eval"
+  ],
+  "interface_version": "c2-interface-v2",
+  "required_reading": [
+    "inputs.json",
+    "TASK_DETAILS.md",
+    "METRIC.md",
+    "task_contract.json"
+  ],
+  "tools": {
+    "public_run": "`python3 /public/c2_tools.py run-demo DEMO_ID`",
+    "package_check": "python3 /public/c2_tools.py package-check",
+    "interface_check": "python3 /public/self_check.py --task D6.3",
+    "output_check": "python3 /public/c2_tools.py output-check OUTPUT --input PUBLIC_CONTROL"
+  },
+  "storage": {
+    "submission_bytes": 5368709120,
+    "scratch_bytes": 8589934592,
+    "total_capacity_bytes": 13958643712,
+    "scratch_excludes_submission": true
+  }
+}

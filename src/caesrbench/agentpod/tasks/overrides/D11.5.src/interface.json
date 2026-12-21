@@ -1,0 +1,182 @@
+{
+  "version": "d11.5-rigid-object-engineering-v1",
+  "resources": {
+    "version": "d115-execution-v2",
+    "cpu_vcpu": 16,
+    "ram_gib": 32,
+    "gpu_count": 1,
+    "gpu_product": "NVIDIA-H100-80GB-HBM3",
+    "gpu_vram_gib": 80,
+    "gpu_allocation": "exclusive",
+    "writable_workspace_gib": 64,
+    "runtime_staging_gib": 24,
+    "processes": 256,
+    "open_files_per_process": 1024,
+    "concurrent_units": 2,
+    "roles": [
+      "development_with_local_simulation",
+      "trusted_target_simulation",
+      "numeric_judging"
+    ],
+    "children": "Child simulators and renderers share the parent unit entitlement",
+    "concurrency": "One development plus one target unit; judging follows development",
+    "storage_enforcement": "Monitored termination and emptyDir eviction thresholds; not synchronous filesystem hard quotas",
+    "development_wall_seconds": 6000,
+    "clock": "One deadline includes initialization, computation, simulation, RGB, transfer, reset and submission; no renewal",
+    "gpu_cpu_fallback": false
+  },
+  "physics": {
+    "engine": "MuJoCo",
+    "version": "3.3.2",
+    "dt_s": 0.001,
+    "control_dt_s": 0.05,
+    "integrator": "implicitfast",
+    "cone": "elliptic",
+    "iterations": 50
+  },
+  "renderer": {
+    "blender": "4.5.3",
+    "engine": "CYCLES",
+    "device": "CUDA",
+    "samples": 8,
+    "denoiser": "OPENIMAGEDENOISE",
+    "gpu_denoising": true,
+    "cameras": {
+      "top": [
+        960,
+        720
+      ],
+      "oblique": [
+        960,
+        720
+      ]
+    }
+  },
+  "action": "Eight numbers: seven joint position commands in radians and full gripper aperture in [0,.08] m; actuator_ctrlrange gives joint bounds",
+  "command_semantics": "Commands directly set the approved finite position drives for 50 steps of 1 ms; no object pose or force writes",
+  "observation": "Only fixed top/oblique RGB, command-derived tick/time/applied_target; no actual joints, force, contact, object state or success flags",
+  "execute": "1..100 actions; returns final RGB only; no physical-event early stopping",
+  "retry": "request_id binds exact JSON; four cached responses, all seen IDs tombstoned; never retry an action with a fresh ID",
+  "reset": "Disabled on the hidden target. A reset request returns reset_disabled without changing state, tick, episode, accounting or deadline. Local original-world and editable-hypothesis reset remains available.",
+  "transport": "Immediate publication; whole-request compute ceiling 60 s, including batches. Original wall deadline remains authoritative.",
+  "calibration": {
+    "top": {
+      "width": 960,
+      "height": 720,
+      "focal_pixels": 1016.6086388162886,
+      "principal_point": [
+        479.5,
+        359.5
+      ],
+      "position": [
+        0.45,
+        -0.0301,
+        1.77
+      ],
+      "rotation": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.9999999951941562,
+          -9.803921521511532e-05
+        ],
+        [
+          0.0,
+          9.803921521511532e-05,
+          0.9999999951941562
+        ]
+      ],
+      "axes": "+x right, +y up, -z forward; fixed world cameras"
+    },
+    "oblique": {
+      "width": 960,
+      "height": 720,
+      "focal_pixels": 937.8320632897685,
+      "principal_point": [
+        479.5,
+        359.5
+      ],
+      "position": [
+        0.98,
+        -0.91,
+        1.28
+      ],
+      "rotation": [
+        [
+          0.8436614877321488,
+          -0.23206814293796152,
+          0.4841277425957982
+        ],
+        [
+          0.5368754921930946,
+          0.3646785103311442,
+          -0.7607721669363832
+        ],
+        [
+          -5.551115123125783e-17,
+          0.9017504982732105,
+          0.43225691303207237
+        ]
+      ],
+      "axes": "+x right, +y up, -z forward; fixed world cameras"
+    }
+  },
+  "joint_command_bounds_rad": [
+    [
+      -2.9007,
+      2.9007
+    ],
+    [
+      -1.8361,
+      1.8361
+    ],
+    [
+      -2.9007,
+      2.9007
+    ],
+    [
+      -3.077,
+      -0.11690000000000023
+    ],
+    [
+      -2.8763,
+      2.8763
+    ],
+    [
+      0.43979999999999997,
+      4.6216
+    ],
+    [
+      -3.0508,
+      3.0508
+    ]
+  ],
+  "response_release": "immediate-v1",
+  "response_compute_limits_s": {
+    "observe": 60.0,
+    "step": 60.0,
+    "get_time": 60.0,
+    "execute_100": 60.0
+  },
+  "response_compute_policy": "request-60s-v1",
+  "interaction_policy": {
+    "version": "c4-hidden-no-reset-v1",
+    "hidden_reset": false,
+    "hidden_rewind": false,
+    "local_reset": true,
+    "local_rewind": "where_supported",
+    "reset_error": "reset_disabled",
+    "rejected_reset_changes_state": false,
+    "rejected_reset_ends_session": false,
+    "rejected_reset_refunds_time": false
+  },
+  "hidden_reset": false,
+  "hidden_rewind": false,
+  "score_binding": {
+    "trial": "The scoring of this trial is described in TASK.md."
+  }
+}

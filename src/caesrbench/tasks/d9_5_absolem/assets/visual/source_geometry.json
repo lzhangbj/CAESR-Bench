@@ -1,0 +1,62 @@
+[
+  {
+    "name": "antenna",
+    "triangles": 278,
+    "uv": true,
+    "compiled_coordinate_error_m": 2.081829667508008e-08
+  },
+  {
+    "name": "battery",
+    "triangles": 12,
+    "uv": true,
+    "compiled_coordinate_error_m": 5.224267016267443e-09
+  },
+  {
+    "name": "body",
+    "triangles": 492,
+    "uv": true,
+    "compiled_coordinate_error_m": 2.647657738191153e-08
+  },
+  {
+    "name": "bogie",
+    "triangles": 1165,
+    "uv": true,
+    "compiled_coordinate_error_m": 3.207134485894492e-08
+  },
+  {
+    "name": "d435_holder_combined",
+    "triangles": 1060,
+    "uv": false,
+    "compiled_coordinate_error_m": 1.908479483744853e-09
+  },
+  {
+    "name": "flipper",
+    "triangles": 1387,
+    "uv": true,
+    "compiled_coordinate_error_m": 2.6322731749824555e-08
+  },
+  {
+    "name": "laser",
+    "triangles": 860,
+    "uv": true,
+    "compiled_coordinate_error_m": 1.0921433344782867e-08
+  },
+  {
+    "name": "omnicam",
+    "triangles": 72,
+    "uv": true,
+    "compiled_coordinate_error_m": 9.083555054865012e-09
+  },
+  {
+    "name": "realsense_d435",
+    "triangles": 26745,
+    "uv": false,
+    "compiled_coordinate_error_m": 9.606243316953794e-09
+  },
+  {
+    "name": "top_box",
+    "triangles": 139,
+    "uv": true,
+    "compiled_coordinate_error_m": 1.1845511553364249e-08
+  }
+]

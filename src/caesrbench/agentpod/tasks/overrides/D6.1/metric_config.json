@@ -1,0 +1,30 @@
+{
+  "units": "1024 material points plus 256 points per active tool",
+  "temporal_operator": "mean within H/Q, equal nonempty phases per unit",
+  "phases": [
+    "first release <= t < last release",
+    "t >= last release"
+  ],
+  "phase_weights": [
+    0.5,
+    0.5
+  ],
+  "tool_mask": "strictly between release and capture; average available H/Q",
+  "initial_frame": "excluded",
+  "scale_m": 0.007979315075478126,
+  "spatial_weights": "equal pooled points; ceil(N*f)",
+  "invalid_granularity": "affected fixed unit zero; never drop missing scheduled frames",
+  "corpus": "12 ordinary / 12 challenge, equal split weights; fixed denominator",
+  "metric_version": "c2-observable-v1:D6.1",
+  "core_version": "c2-observable-v1",
+  "curve": "100/(1+error/scale)",
+  "tail_fraction": 0.25,
+  "auxiliary_tail_fractions": [
+    0.1,
+    0.5,
+    1.0
+  ],
+  "time_sampling": "fixed task output samples; arithmetic phase means; no playback-fps weighting",
+  "hidden_state_scored": false,
+  "scale_basis": "max(3 x p, 0.05 x m) per scored group (p: size of one demo-video pixel at the object; m: error of the memoryless baseline; quantities without a pixel equivalent: 0.05 x m alone); not fitted to agent scores"
+}

@@ -1,0 +1,33 @@
+{
+  "version": "c4-instructions-v1",
+  "task_id": "D12.5",
+  "title": "D12.5 — Tray and ball identification",
+  "source_prompt_sha256": "670ea1f2c00358830efd6679518cc5c578a89b83b74859ec09b029546284d1d4",
+  "supplied": "The complete executable original model, assets, fixed control laws, initial state, camera calibration and public field ticket are supplied. interface.json contains task-specific control bounds and observation definitions. During development the hidden cases cannot be observed or contacted; no endpoint for them exists. You do have the original world, your own locally edited hypotheses, and rehearsal sessions (`target-session`, see INTERFACE.md): a rehearsal starts a real target with the original parameters or with parameters you choose, and your program can be run against it end to end the way evaluation runs it.",
+  "boundaries": "Restitution means the measured normal speed ratio in the specified zero-gravity,\nfixed-plane reference collision at 0.6 m/s and 0.3 mm initial gap. Its public\nmapping determines other-speed compliant responses; it is not a promise of an\nidentical speed ratio in every impact. Rolling resistance is dimensionless c_r,\nwith moment bound c_r * sphere radius * normal force. Isotropic Coulomb friction\nuses one static/kinetic coefficient; no fourth hidden static-friction field exists.",
+  "interface_sections": [
+    {
+      "title": "Controls, observations and local rehearsal",
+      "text": "### Physical boundaries\nThe seven joint-position targets drive finite actuators. Each action advances\n0.04 simulation seconds, with 0.0005-second physics steps. A command-only slew\nlimiter changes each applied joint target by at most 0.06 rad per action.\nAll command bounds are public. The sphere has no prescribed trajectory.\nFalling, contact, slipping and joint tracking errors do not stop action batches\nor produce special event labels. Infer physical behavior from the images.\n\n### Tools and access\nDevelopment may inspect/edit the original world and construct local hypotheses.\nIt has no hidden-world access. Local World supports reset(), rewind(n) and\nset_parameters(values); changing parameters clears history. Changing original\nsource constructs a new world. Local service example:\npython -m caesrbench.tasks.d12_5_tray_ball.service\nUse LocalClient for this development service. To rehearse hidden semantics on\nyour own hypothesis, add --evaluation-mode --seconds 1200, and use Client.\nTo run the exact frozen entry point with a deadline on your own hypothesis:\npython -m caesrbench.tasks.d12_5_tray_ball.local_test --archive /work/estimator.zip --work /work/fresh-output --original /public --parameters /work/hypothesis.json\nThis local rehearsal is trusted local execution, not a security boundary;\nformal evaluation uses the isolated runner. --physics-only is diagnostic only.\n\nDuring hidden testing, the frozen program uses FileClient provided by the\nharness: observe(), step(action), execute(actions), get_time(),\ntime_left(), end_episode(), finish(). Each observation always contains oblique\nand side RGB at 1280x720, sampling tick/time and applied command echo. There is\nno image-channel selector, depth, actual joint state, ball state, contact label,\nforce/torque, hidden change mask or live score. Calibration is fixed and public.\nexecute accepts 1..20 actions and returns only the LAST completed state's\nobservation. Physics pauses between requests; observe and time queries do not\nadvance it. Use short batches or individual steps to inspect intermediate motion.\nRetries must use the SAME request_id; never replay a timed-out action with a\nnew ID. Responses are published as soon as simulation, rendering, encoding and packet writing complete. No artificial minimum response delay is added. Transport and all computation consume the existing wall-clock deadline. Infrastructure failures are reported separately; retries do not renew the deadline. The current whole-request compute ceilings are specified in the request-limit section above.\n\nEach completed target control tick costs one action. Hidden reset is disabled;\nrejected reset calls leave state and accounting unchanged. Batches count their constituent completed actions. Observe, time queries and\nlocal computation have no action cost, but consume wall time. Malformed/rejected\nactions do not advance physics or cost actions. Exact repeated requests do not\nrepeat execution. Crash, timeout or missing/invalid output gives zero for the\ncase; infrastructure failures are reported separately and require rerun."
+    }
+  ],
+  "evidence_sources": [
+    "interface.json"
+  ],
+  "samples": 8,
+  "case_protocol": "d12-five-all-changed-v2",
+  "rehearsal_interface_revision": 2,
+  "response_release": "immediate-v1",
+  "response_compute_policy": "request-60s-v1",
+  "interaction_policy": "c4-hidden-no-reset-v1",
+  "optimization_guidance": "c4-optimization-v2",
+  "development_seconds": 3600,
+  "scoring_disclosure": "c4-private-scoring-v1",
+  "score_binding": {
+    "version": "c4-score-binding-v1",
+    "policy_id": "c4-score-20261108-a"
+  },
+  "module": "d12_5_tray_ball",
+  "contract_sha256": "77d3f8278525d1a84aa06cfc7ec310b9a1c26580157162f4d08c6ac985c9f317",
+  "submission_path": "/work/submission/estimator.zip"
+}

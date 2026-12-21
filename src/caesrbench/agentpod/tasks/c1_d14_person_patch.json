@@ -1,0 +1,48 @@
+{
+ "name": "d14-person-geometry-v1",
+ "note": "In D1.4 only the people are scored; context geometry (floor, backdrop) is neither scored nor penalised. This changes the scoring contract's \"all submitted meshes, including context, enter precision\" and \"silhouette ... including all submitted geometry\". One rule for D1.4: wherever the submission's geometry is compared directly with the (person-only) reference geometry, only meshes bound to a person (capture.human.mesh_person_ids entry not None, the meshes the renderer gives a nonzero object pass index) are used: registration (fit sample, projection surface, refinement residual), the surface leaf (recall distance surface and precision sample) and the union silhouette (prediction mask restricted to pixels whose front-most surface is person-bound). Appearance still renders the whole submission; camera tolerances are unchanged; no camera-only fitting. A capture with no person-bound mesh keeps the frozen behaviour (all meshes) and the report says so (person_geometry_rule.fallback_all_meshes). Applied only to the D1.4 judge_score runtime (/stage/runtime), never to build.",
+ "runtime_root": "/stage/runtime",
+ "files": [
+  {
+   "file": "caesrbench/tasks/d1_common/evaluation.py",
+   "package_path": "release/source/src/caesrbench/tasks/d1_common/evaluation.py",
+   "frozen_sha256": "4ad0c25f48176d8b96016ea8786ea02ddca4a5db222abfc0ab64c227b8eb5f09",
+   "patched_sha256": "26dd2b408befaf3afe0e0052f199c653ae383a4a2d41d449b49d904ff5797f41",
+   "edits": [
+    {
+     "purpose": "geometry: helper person_geometry_rule() before evaluate()",
+     "old": "def evaluate(capture,case_root,*,sample_count=2000,model_dir=None,accepted_body_sha256=None,require_body_binding=False):\n",
+     "new": "PERSON_GEOMETRY_PATCH='d14-person-geometry-v1'\nPERSON_SILHOUETTE_POLICY='person_bound_geometry_only'\n\n\ndef person_geometry_rule(capture):\n    \"\"\"Patch d14-person-geometry-v1 (only the people are scored; context is neither scored nor penalised).\n\n    D1.4 compares only person-bound meshes with the person-only reference. The person-bound\n    meshes are exactly those mesh_renderer.load_scene gives a nonzero object pass index. With\n    no such mesh every mesh is used, as before. Returns (report marker, kept mesh indices).\"\"\"\n    human=capture.get('human')\n    links=human.get('mesh_person_ids') if type(human) is dict else None\n    count=len(capture['meshes'])\n    valid=(type(links) is list and len(links)==count\n           and all(x is None or (type(x) is str and 1<=len(x)<=128) for x in links))\n    people={x for x in links if x is not None} if valid else set()\n    keep=[i for i,x in enumerate(links) if x is not None] if valid and 1<=len(people)<=32767 else []\n    return dict(patch=PERSON_GEOMETRY_PATCH,person_meshes=len(keep),context_meshes=count-len(keep),\n                fallback_all_meshes=not keep),keep\n\n\ndef evaluate(capture,case_root,*,sample_count=2000,model_dir=None,accepted_body_sha256=None,require_body_binding=False):\n"
+    },
+    {
+     "purpose": "geometry: registration/recall/precision surface from person-bound meshes",
+     "old": "    vertices,faces=arrays(capture);surface=Surface(vertices,faces)\n",
+     "new": "    person_rule,person_keep=person_geometry_rule(capture) if meta['task_id']=='D1.4' else (None,[])\n    # d14-person-geometry-v1: registration, recall and precision use the person-bound meshes only.\n    geometry_capture=dict(capture,meshes=[capture['meshes'][i] for i in person_keep]) if person_keep else capture\n    vertices,faces=arrays(geometry_capture);surface=Surface(vertices,faces)\n"
+    },
+    {
+     "purpose": "geometry: report marker person_geometry_rule",
+     "old": "    if meta['task_id']=='D1.4':\n        from caesrbench.tasks.d1_4_multi_human.evaluation import body_diagnostics\n",
+     "new": "    if person_rule is not None:report['person_geometry_rule']=person_rule\n    if meta['task_id']=='D1.4':\n        from caesrbench.tasks.d1_4_multi_human.evaluation import body_diagnostics\n"
+    },
+    {
+     "purpose": "silhouette: union mask restricted to person-bound pixels (Blender path, untested here)",
+     "old": "        row['silhouette']=(dict(**compare_silhouette(reference_mask,predicted_mask,valid),reference_qualification=qualification,\n                               prediction_policy='all_submitted_geometry_including_context')\n",
+     "new": "        # d14-person-geometry-v1: the D1.4 union silhouette keeps only pixels whose front-most surface\n        # is a person-bound mesh (object pass index > 0 from load_scene); RGB/appearance is unchanged.\n        union_mask,union_policy=predicted_mask,'all_submitted_geometry_including_context'\n        if meta['task_id']=='D1.4' and person_geometry_rule(render_capture)[1]:\n            if instance_index is None:raise ValueError('Person silhouette rule requires the trusted instance pass')\n            union_mask=np.asarray(predicted_mask).astype(bool)&(np.asarray(instance_index)>0)\n            union_policy=PERSON_SILHOUETTE_POLICY\n        row['silhouette']=(dict(**compare_silhouette(reference_mask,union_mask,valid),reference_qualification=qualification,\n                               prediction_policy=union_policy)\n"
+    }
+   ]
+  },
+  {
+   "file": "caesrbench/tasks/d1_4_multi_human/scoring.py",
+   "package_path": "release/source/src/caesrbench/tasks/d1_4_multi_human/scoring.py",
+   "frozen_sha256": "661cb9569b714074e4f9031da254da6259ea919603289d0ca8257b1a2fe5c5bf",
+   "patched_sha256": "185442d849211c90c0a2839ed09e76a2e9342588fa0a789a6b2d335019481f5e",
+   "edits": [
+    {
+     "purpose": "silhouette: summarize accepts the person-bound policy only when the marker says the rule applied",
+     "old": "        if silhouette.get('prediction_policy') != 'all_submitted_geometry_including_context':\n            return unavailable('Union silhouette must include all submitted geometry')\n",
+     "new": "        rule = report.get('person_geometry_rule')\n        person_only = (type(rule) is dict and rule.get('patch') == 'd14-person-geometry-v1'\n                       and rule.get('fallback_all_meshes') is False)\n        if not person_only and silhouette.get('prediction_policy') != 'all_submitted_geometry_including_context':\n            return unavailable('Union silhouette must include all submitted geometry')\n        if person_only and silhouette.get('prediction_policy') != 'person_bound_geometry_only':\n            return unavailable('Union silhouette must use the person-bound geometry (d14-person-geometry-v1)')\n"
+    }
+   ]
+  }
+ ]
+}

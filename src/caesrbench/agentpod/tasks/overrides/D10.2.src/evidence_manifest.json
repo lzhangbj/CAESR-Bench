@@ -1,0 +1,13 @@
+{
+  "instruction_index": {
+    "version": "c4-instructions-v1",
+    "task_id": "D10.2",
+    "access": "fixed_paired_rgb",
+    "sources": [
+      {
+        "path": "evidence/manifest.json",
+        "kind": "file"
+      }
+    ]
+  }
+}

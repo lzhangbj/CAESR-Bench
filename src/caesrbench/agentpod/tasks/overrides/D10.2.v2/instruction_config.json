@@ -1,0 +1,38 @@
+{
+  "version": "c4-instructions-v1",
+  "task_id": "D10.2",
+  "title": "D10.2 v5.0 — Diagnose the changed sweeping world",
+  "source_prompt_sha256": "6a8079bdeafe60f26458cdd11a0050fa1670fb4a6c801d0a48a6993fbdb2c8ea",
+  "supplied": "S01, S02 and S03 are independent experiments in the SAME original world and\nSAME changed world. The identities AND current values of the changed\nphysical fields are shared across all three sequences. Submit ONE diagnosis\nfor the entire task, not separate answers per sequence.\n\nThe robot's starting position and heading intentionally differ BETWEEN sequences.\nThese poses and the controls are known experimental inputs, NOT hidden changes\nand NOT fields to diagnose. The nominal debris layout and geometry are shared.\nEach old/new pair uses the SAME sequence-specific starting pose, control commands,\ntiming and reset construction. Each sequence starts from its own reset; it does\nnot continue from the preceding sequence's final state.\n\n| Sequence | Robot initial x (m) | y (m) | yaw (rad) |\n| --- | --- | --- | --- |\n| s01 | -0.70 | 0.08 | 0 |\n| s02 | 0.82 | -0.43 | pi |\n| s03 | -0.60 | -0.58 | pi/2 |\n\nThese are construction poses before the disclosed 0.6 s physical settling.\nSettling uses the world's physical parameters; resulting settled states may\ntherefore differ between old and changed worlds. That is a consequence of the\nsame physical changes, not an extra unknown initial-state change.\n\nReplay each candidate parameter hypothesis with the matching sequence setup\n(e.g. `World(values, sequence=\"s02\")` or CLI `--sequence s02`). One common set\nof field edits should explain all three changed-world recordings. Do not\ninterpret differences between S01 and S02 alone as evidence of a changed field;\ncompare each old/new pair under its matching known setup, then combine evidence.\n\nThere are three paired original/changed recordings, one body-mounted RGB view\nper world. Each MP4 is 10 s (500 frames at 50 Hz), totaling 30 s per world.\nFrames sample simulation times 0 to 9.98 s, with the last frame held for .02 s.\nEach pair uses identical commands, timing and reset construction. Commands run\non intervals [t,t+.02), followed by the next frame; no hidden intermediate reset.\n`evidence/manifest.json` provides camera calibration, timestamps, filenames and\nworld/view mappings. All initial positions, orientations and 0.6 s settling are\nin the executable original model. There is no live changed-world connection.",
+  "boundaries": "The scene has ten densely scattered rigid objects with distinct compound collision\nshapes, fixed four-sided walls and a differential-drive sweeper. The brush is\n15 reduced bristle strands in three fans; each strand has four thin colliding\ncapsules and four planar bending joints, with shared stiffness and damping.\nThe nominal bristle lower surface is 3.2 mm above the floor (hub center 16 mm,\nstrand center 6 mm, strand radius 2.8 mm). The low open-ring object is 20 mm\ntall, so its collision geometry overlaps the brush sweep in height.\nStiffness tapers by [1,.85,.70,.55] along a strand. This is planar articulated\nbristle-bundle elasticity, not continuum fibres or dust/suction simulation.\nThere is no bristle/bristle self-contact. The brush has no phase marker.\nThe chassis shell, tires and casters have physical collision geometry; covers,\ntrim and the room outside the physical enclosure are visual-only. Shape geometry, strand count, joint\naxes/limits, lighting, camera, gravity, solver and reset layouts are fixed.\nMass, stiffness, damping, motor dynamics and explicit object/floor and\nobject/bristle sliding friction are mutable through the full general schema.\nBrush friction applies to EVERY collision part/strand pair for that object.",
+  "interface_sections": [
+    {
+      "title": "Actuation and timing",
+      "text": "Commands are left wheel, right wheel, brush angular-speed targets in rad/s,\nbounded by ±[5,5,20]. Positive equal wheels move along body +x; unequal wheels\nturn; negative equal wheels reverse. World-sideways motion requires turning,\nnot a direct lateral force. Coordinate convention is right-handed, world +z up.\nAll motor commands act through finite torques and published lag, never direct\nvelocity assignments. Brush PI gains are Kp=.09 and Ki=.65, integral clamp ±.3,\nconditional anti-windup; torque authority and lag are public model parameters.\nCommands need not equal realized speeds. Full equations are in `world.py`.\nMuJoCo 3.3.2, implicitfast, 1 ms physics step; 20 ms control/sample interval.\n\nOnly target RGB is provided: no target depth, masks, poses, camera-world paths,\nforces, contact labels or numeric trajectories. Own local hypothetical states\nare freely inspectable. Local experiments and parameter fitting are permitted."
+    },
+    {
+      "title": "Reset and local state",
+      "text": "`World.reset()` restores the fixed initial state and controller integral;\n`rewind(n)` restores completed control steps, motor, solver and PI state.\nEdits discard old history. None refunds the fixed deadline. Observation is\npaused; execute returns only the final actual observation. The outer runner\nmust enforce the trusted deadline; this SDK clock alone is not an isolation boundary."
+    },
+    {
+      "title": "Hypothesis parameters",
+      "text": "The replay CLI accepts --parameters /work/hypothesis.json (a mapping of schema field names to values) and --actions /work/actions.npz (an actions array of shape N×3). Omit --render-every for physics-only diagnostics. Local observe uses the supplied GPU renderer."
+    }
+  ],
+  "quickstart_shell": "python -m caesrbench.tasks.d10_2_sweeper_v5.cli replay --sequence s01 --output /work/local-replay --render-every 25",
+  "evidence_sources": [
+    "evidence/manifest.json",
+    "original_parameters.json"
+  ],
+  "samples": 8,
+  "optimization_guidance": "c4-optimization-v2",
+  "development_seconds": 3600,
+  "scoring_disclosure": "c4-private-scoring-v1",
+  "score_binding": {
+    "version": "c4-score-binding-v1",
+    "policy_id": "c4-score-20261108-a"
+  },
+  "module": "d10_2_sweeper_v5",
+  "contract_sha256": "88de297dd90e6cc5ad5856280acea8c7ab8b225567f6d1cf007a4394ef18320d",
+  "submission_path": "/work/submission/diagnosis.json"
+}

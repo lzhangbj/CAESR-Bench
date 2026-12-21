@@ -1,0 +1,161 @@
+from .scene import Case
+
+CASES = (
+    Case(
+        **{
+            "name": "dev_1",
+            "order": "ABC",
+            "riser": 0.1,
+            "tread": 0.32,
+            "count": 3,
+            "last_tread": 0.32,
+            "landing": 0.85,
+            "width": 1.05,
+            "turn_room": 1.05,
+            "turn_width": 0.75,
+            "turn": 1,
+            "gap": 0.65,
+            "gap_width": 0.57,
+            "pit_depth": 0.5,
+            "approach": 0.8,
+            "recovery": 1.2,
+            "gap_lane_width": 0.68,
+        }
+    ),
+    Case(
+        **{
+            "name": "dev_2",
+            "order": "CBA",
+            "riser": 0.1,
+            "tread": 0.38,
+            "count": 3,
+            "last_tread": 0.24,
+            "landing": 1.0,
+            "width": 1.15,
+            "turn_room": 1.1,
+            "turn_width": 0.77,
+            "turn": -1,
+            "gap": 0.65,
+            "gap_width": 0.57,
+            "pit_depth": 0.5,
+            "approach": 0.8,
+            "recovery": 1.2,
+            "gap_lane_width": 0.68,
+        }
+    ),
+    Case(
+        **{
+            "name": "dev_3",
+            "order": "ACB",
+            "riser": 0.09,
+            "tread": 0.34,
+            "count": 3,
+            "last_tread": 0.32,
+            "landing": 0.85,
+            "width": 1.1,
+            "turn_room": 1.07,
+            "turn_width": 0.76,
+            "turn": -1,
+            "gap": 0.65,
+            "gap_width": 0.57,
+            "pit_depth": 0.5,
+            "approach": 0.8,
+            "recovery": 1.2,
+            "gap_lane_width": 0.68,
+        }
+    ),
+    Case(
+        **{
+            "name": "hidden_1",
+            "order": "BAC",
+            "riser": 0.095,
+            "tread": 0.35,
+            "count": 3,
+            "last_tread": 0.29,
+            "landing": 0.92,
+            "width": 1.08,
+            "turn_room": 1.06,
+            "turn_width": 0.755,
+            "turn": 1,
+            "gap": 0.65,
+            "gap_width": 0.57,
+            "pit_depth": 0.5,
+            "approach": 0.8,
+            "recovery": 1.2,
+            "gap_lane_width": 0.68,
+        }
+    ),
+    Case(
+        **{
+            "name": "hidden_2",
+            "order": "BCA",
+            "riser": 0.097,
+            "tread": 0.37,
+            "count": 3,
+            "last_tread": 0.31,
+            "landing": 0.96,
+            "width": 1.12,
+            "turn_room": 1.09,
+            "turn_width": 0.765,
+            "turn": -1,
+            "gap": 0.65,
+            "gap_width": 0.57,
+            "pit_depth": 0.5,
+            "approach": 0.8,
+            "recovery": 1.2,
+            "gap_lane_width": 0.68,
+        }
+    ),
+    Case(
+        **{
+            "name": "hidden_3",
+            "order": "CAB",
+            "riser": 0.092,
+            "tread": 0.33,
+            "count": 3,
+            "last_tread": 0.35,
+            "landing": 0.89,
+            "width": 1.07,
+            "turn_room": 1.08,
+            "turn_width": 0.758,
+            "turn": 1,
+            "gap": 0.65,
+            "gap_width": 0.57,
+            "pit_depth": 0.5,
+            "approach": 0.8,
+            "recovery": 1.2,
+            "gap_lane_width": 0.68,
+        }
+    ),
+)
+DEV_CASES = CASES[:3]
+HIDDEN_CASES = CASES[3:]
+
+
+def public_family():
+    return dict(
+        development_cases=[c.name for c in DEV_CASES],
+        heldout_count=3,
+        variations=dict(
+            order=["ABC", "ACB", "BAC", "BCA", "CAB", "CBA"],
+            turn=[-1, 1],
+            riser_m=[0.09, 0.1],
+            tread_m=[0.32, 0.38],
+            last_tread_m=[0.24, 0.36],
+            landing_m=[0.85, 1.0],
+            width_m=[1.05, 1.15],
+            turn_room_m=[1.05, 1.1],
+            turn_width_m=[0.75, 0.77],
+        ),
+        constraints="One upstairs A, one 90-degree turn B, one equal-bank gap C; each order once per case. Listed dimensions are independently within closed ranges; no claim all combinations are solved.",
+        fixed=dict(
+            stair_count=3,
+            gap_width_m=0.57,
+            gap_lane_width_m=0.68,
+            pit_depth_m=0.5,
+            approach_m=0.8,
+            recovery_m=1.2,
+            transition_m=0.65,
+        ),
+        invariant="All other initialization settings, robot, sensors, physics and scoring stay fixed; runtime state evolves. Per-case geometry truth is not provided.",
+    )

@@ -1,0 +1,61 @@
+{
+  "generator_sha256": "9c386cbd3d77cf83a4bd5a93c0c40eed92523e0c5d81ddd4104859b929f43729",
+  "library_sha256": "79ed44daf01162a36ab8501c9bdb6631790456b03ef965a1c80fed3f072898c1",
+  "construction": "[{\"name\": \"r2 door1 hardwood edge stile\", \"parent\": \"door1\", \"vertices\": 96, \"bevel_m\": 0.001}, {\"name\": \"r2 door1 hardwood edge stile.001\", \"parent\": \"door1\", \"vertices\": 96, \"bevel_m\": 0.001}, {\"name\": \"r2 door1 cross rail\", \"parent\": \"door1\", \"vertices\": 96, \"bevel_m\": 0.001}, {\"name\": \"r2 door1 cross rail.001\", \"parent\": \"door1\", \"vertices\": 96, \"bevel_m\": 0.001}, {\"name\": \"r2 door1 inset veneered field\", \"parent\": \"door1\", \"vertices\": 96, \"bevel_m\": 0.001}, {\"name\": \"r2 door1 kick sheet\", \"parent\": \"door1\", \"vertices\": 96, \"bevel_m\": 0.0001}, {\"name\": \"r2 countersunk kick screw\", \"parent\": \"door1\", \"vertices\": 24, \"bevel_m\": 0}, {\"name\": \"r2 countersunk kick screw.001\", \"parent\": \"door1\", \"vertices\": 24, \"bevel_m\": 0}, {\"name\": \"r2 countersunk kick screw.002\", \"parent\": \"door1\", \"vertices\": 24, \"bevel_m\": 0}, {\"name\": \"r2 countersunk kick screw.003\", \"parent\": \"door1\", \"vertices\": 24, \"bevel_m\": 0}, {\"name\": \"r2 door1 kick sheet.001\", \"parent\": \"door1\", \"vertices\": 96, \"bevel_m\": 0.0001}, {\"name\": \"r2 countersunk kick screw.004\", \"parent\": \"door1\", \"vertices\": 24, \"bevel_m\": 0}, {\"name\": \"r2 countersunk kick screw.005\", \"parent\": \"door1\", \"vertices\": 24, \"bevel_m\": 0}, {\"name\": \"r2 countersunk kick screw.006\", \"parent\": \"door1\", \"vertices\": 24, \"bevel_m\": 0}, {\"name\": \"r2 countersunk kick screw.007\", \"parent\": \"door1\", \"vertices\": 24, \"bevel_m\": 0}, {\"name\": \"r2 door1 edge lock face\", \"parent\": \"door1\", \"vertices\": 96, \"bevel_m\": 0.0001}, {\"name\": \"r2 handle rose\", \"parent\": \"door1\", \"vertices\": 96, \"bevel_m\": 0}, {\"name\": \"r2 handle spindle end sleeve\", \"parent\": \"handle1\", \"vertices\": 64, \"bevel_m\": 0}, {\"name\": \"r2 rose screw\", \"parent\": \"door1\", \"vertices\": 24, \"bevel_m\": 0}, {\"name\": \"r2 rose screw.001\", \"parent\": \"door1\", \"vertices\": 24, \"bevel_m\": 0}, {\"name\": \"r2 wall field\", \"parent\": \"world\", \"vertices\": 8, \"bevel_m\": 0}, {\"name\": \"r2 door1 folded jamb step\", \"parent\": \"world\", \"vertices\": 96, \"bevel_m\": 0.0007}, {\"name\": \"r2 door1 folded jamb step.001\", \"parent\": \"world\", \"vertices\": 96, \"bevel_m\": 0.0007}, {\"name\": \"r2 door1 folded jamb step.002\", \"parent\": \"world\", \"vertices\": 96, \"bevel_m\": 0.0007}, {\"name\": \"r2 jamb overwall\", \"parent\": \"world\", \"vertices\": 8, \"bevel_m\": 0}, {\"name\": \"r2 wall field.001\", \"parent\": \"world\", \"vertices\": 8, \"bevel_m\": 0}, {\"name\": \"r2 door1 folded jamb step.003\", \"parent\": \"world\", \"vertices\": 96, \"bevel_m\": 0.0007}, {\"name\": \"r2 door1 folded jamb step.004\", \"parent\": \"world\", \"vertices\": 96, \"bevel_m\": 0.0007}, {\"name\": \"r2 door1 folded jamb step.005\", \"parent\": \"world\", \"vertices\": 96, \"bevel_m\": 0.0007}, {\"name\": \"r2 jamb overwall.001\", \"parent\": \"world\", \"vertices\": 8, \"bevel_m\": 0}, {\"name\": \"r2 frame head facing\", \"parent\": \"world\", \"vertices\": 96, \"bevel_m\": 0.0001}, {\"name\": \"r2 frame closer service cover\", \"parent\": \"world\", \"vertices\": 96, \"bevel_m\": 0.0001}, {\"name\": \"r2 frame head facing.001\", \"parent\": \"world\", \"vertices\": 96, \"bevel_m\": 0.0001}, {\"name\": \"r2 frame closer service cover.001\", \"parent\": \"world\", \"vertices\": 96, \"bevel_m\": 0.0001}, {\"name\": \"r2 door2 hardwood edge stile\", \"parent\": \"door2\", \"vertices\": 96, \"bevel_m\": 0.001}, {\"name\": \"r2 door2 hardwood edge stile.001\", \"parent\": \"door2\", \"vertices\": 96, \"bevel_m\": 0.001}, {\"name\": \"r2 door2 cross rail\", \"parent\": \"door2\", \"vertices\": 96, \"bevel_m\": 0.001}, {\"name\": \"r2 door2 cross rail.001\", \"parent\": \"door2\", \"vertices\": 96, \"bevel_m\": 0.001}, {\"name\": \"r2 door2 inset veneered field\", \"parent\": \"door2\", \"vertices\": 96, \"bevel_m\": 0.001}, {\"name\": \"r2 door2 kick sheet\", \"parent\": \"door2\", \"vertices\": 96, \"bevel_m\": 0.0001}, {\"name\": \"r2 countersunk kick screw.008\", \"parent\": \"door2\", \"vertices\": 24, \"bevel_m\": 0}, {\"name\": \"r2 countersunk kick screw.009\", \"parent\": \"door2\", \"vertices\": 24, \"bevel_m\": 0}, {\"name\": \"r2 countersunk kick screw.010\", \"parent\": \"door2\", \"vertices\": 24, \"bevel_m\": 0}, {\"name\": \"r2 countersunk kick screw.011\", \"parent\": \"door2\", \"vertices\": 24, \"bevel_m\": 0}, {\"name\": \"r2 door2 kick sheet.001\", \"parent\": \"door2\", \"vertices\": 96, \"bevel_m\": 0.0001}, {\"name\": \"r2 countersunk kick screw.012\", \"parent\": \"door2\", \"vertices\": 24, \"bevel_m\": 0}, {\"name\": \"r2 countersunk kick screw.013\", \"parent\": \"door2\", \"vertices\": 24, \"bevel_m\": 0}, {\"name\": \"r2 countersunk kick screw.014\", \"parent\": \"door2\", \"vertices\": 24, \"bevel_m\": 0}, {\"name\": \"r2 countersunk kick screw.015\", \"parent\": \"door2\", \"vertices\": 24, \"bevel_m\": 0}, {\"name\": \"r2 door2 edge lock face\", \"parent\": \"door2\", \"vertices\": 96, \"bevel_m\": 0.0001}, {\"name\": \"r2 pushbar fixed base\", \"parent\": \"door2\", \"vertices\": 96, \"bevel_m\": 0.0002}, {\"name\": \"r2 pushbar base screw\", \"parent\": \"door2\", \"vertices\": 24, \"bevel_m\": 0}, {\"name\": \"r2 pushbar base screw.001\", \"parent\": \"door2\", \"vertices\": 24, \"bevel_m\": 0}, {\"name\": \"r2 pushbar fixed base.001\", \"parent\": \"door2\", \"vertices\": 96, \"bevel_m\": 0.0002}, {\"name\": \"r2 pushbar base screw.002\", \"parent\": \"door2\", \"vertices\": 24, \"bevel_m\": 0}, {\"name\": \"r2 pushbar base screw.003\", \"parent\": \"door2\", \"vertices\": 24, \"bevel_m\": 0}, {\"name\": \"r2 pushbar sliding guide sleeve\", \"parent\": \"bar2\", \"vertices\": 64, \"bevel_m\": 0}, {\"name\": \"r2 pushbar sliding guide sleeve.001\", \"parent\": \"bar2\", \"vertices\": 64, \"bevel_m\": 0}, {\"name\": \"r2 wall field.002\", \"parent\": \"world\", \"vertices\": 8, \"bevel_m\": 0}, {\"name\": \"r2 door2 folded jamb step\", \"parent\": \"world\", \"vertices\": 96, \"bevel_m\": 0.0007}, {\"name\": \"r2 door2 folded jamb step.001\", \"parent\": \"world\", \"vertices\": 96, \"bevel_m\": 0.0007}, {\"name\": \"r2 door2 folded jamb step.002\", \"parent\": \"world\", \"vertices\": 96, \"bevel_m\": 0.0007}, {\"name\": \"r2 jamb overwall.002\", \"parent\": \"world\", \"vertices\": 8, \"bevel_m\": 0}, {\"name\": \"r2 wall field.003\", \"parent\": \"world\", \"vertices\": 8, \"bevel_m\": 0}, {\"name\": \"r2 door2 folded jamb step.003\", \"parent\": \"world\", \"vertices\": 96, \"bevel_m\": 0.0007}, {\"name\": \"r2 door2 folded jamb step.004\", \"parent\": \"world\", \"vertices\": 96, \"bevel_m\": 0.0007}, {\"name\": \"r2 door2 folded jamb step.005\", \"parent\": \"world\", \"vertices\": 96, \"bevel_m\": 0.0007}, {\"name\": \"r2 jamb overwall.003\", \"parent\": \"world\", \"vertices\": 8, \"bevel_m\": 0}, {\"name\": \"r2 frame head facing.002\", \"parent\": \"world\", \"vertices\": 96, \"bevel_m\": 0.0001}, {\"name\": \"r2 frame closer service cover.002\", \"parent\": \"world\", \"vertices\": 96, \"bevel_m\": 0.0001}, {\"name\": \"r2 frame head facing.003\", \"parent\": \"world\", \"vertices\": 96, \"bevel_m\": 0.0001}, {\"name\": \"r2 frame closer service cover.003\", \"parent\": \"world\", \"vertices\": 96, \"bevel_m\": 0.0001}]",
+  "hidden": [
+    "door1_panel",
+    "door2_panel",
+    "r1 escutcheon flush screw",
+    "r1 escutcheon flush screw.001",
+    "r1 lever spindle backing",
+    "r1 pushbar mounting plate",
+    "r1 pushbar mounting plate.001",
+    "v2_closer_case_1",
+    "v2_closer_case_2",
+    "v2_closer_seam_1",
+    "v2_closer_seam_2",
+    "v2_frame_1_left_-1",
+    "v2_frame_1_left_1",
+    "v2_frame_1_right_-1",
+    "v2_frame_1_right_1",
+    "v2_frame_2_left_-1",
+    "v2_frame_2_left_1",
+    "v2_frame_2_right_-1",
+    "v2_frame_2_right_1",
+    "v2_header_1_-1",
+    "v2_header_1_1",
+    "v2_header_2_-1",
+    "v2_header_2_1",
+    "wall1_left",
+    "wall1_right",
+    "wall2_left",
+    "wall2_right"
+  ],
+  "objects": [
+    {
+      "name": "r2 assembled door1",
+      "mesh": "r2 door1 hardwood edge stile",
+      "parent": "door1"
+    },
+    {
+      "name": "r2 handle spindle end sleeve",
+      "mesh": "r2 handle spindle end sleeve",
+      "parent": "handle1"
+    },
+    {
+      "name": "r2 assembled world",
+      "mesh": "r2 wall field",
+      "parent": "world"
+    },
+    {
+      "name": "r2 assembled door2",
+      "mesh": "r2 door2 hardwood edge stile",
+      "parent": "door2"
+    },
+    {
+      "name": "r2 assembled bar2",
+      "mesh": "r2 pushbar sliding guide sleeve",
+      "parent": "bar2"
+    }
+  ]
+}

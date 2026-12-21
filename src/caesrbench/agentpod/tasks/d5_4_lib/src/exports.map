@@ -1,0 +1,10 @@
+D54SUPPORT_1 {
+  global:
+    d54_info;
+    d54_geometry;
+    d54_point_jacobian;
+    d54_smooth_dynamics;
+    d54_step;
+  local:
+    *;
+};

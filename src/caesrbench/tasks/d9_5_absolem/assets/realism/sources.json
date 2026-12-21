@@ -1,0 +1,79 @@
+[
+  {
+    "file": "floor_color.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_floor_02/concrete_floor_02_diff_1k.jpg",
+    "asset": "concrete_floor_02",
+    "license": "CC0-1.0",
+    "license_url": "https://polyhaven.com/license",
+    "upstream_md5": "1cfee53d2f82fa59726ab7ae6a2e8c09",
+    "sha256": "6db84a6d87dc50508b9d134d6fbd2b7e876b8081a5f43a118a249ca18de73af5",
+    "bytes": 776097,
+    "resolution": "1k"
+  },
+  {
+    "file": "floor_rough.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_floor_02/concrete_floor_02_rough_1k.jpg",
+    "asset": "concrete_floor_02",
+    "license": "CC0-1.0",
+    "license_url": "https://polyhaven.com/license",
+    "upstream_md5": "653d60d0db1872a49138455cf31c8326",
+    "sha256": "c7f026a611b7859903c61ec7fd4574944157223e9e7796413dd6e2a66eaeac7a",
+    "bytes": 318550,
+    "resolution": "1k"
+  },
+  {
+    "file": "floor_normal.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_floor_02/concrete_floor_02_nor_gl_1k.jpg",
+    "asset": "concrete_floor_02",
+    "license": "CC0-1.0",
+    "license_url": "https://polyhaven.com/license",
+    "upstream_md5": "c2065fd81f571f4e39163ea5661128fb",
+    "sha256": "fcda391b57a816d646ae15544688be53790478da5cd48dbe514b3c6901415e61",
+    "bytes": 192757,
+    "resolution": "1k"
+  },
+  {
+    "file": "wall_color.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_wall_001/concrete_wall_001_diff_1k.jpg",
+    "asset": "concrete_wall_001",
+    "license": "CC0-1.0",
+    "license_url": "https://polyhaven.com/license",
+    "upstream_md5": "7be71d950acf3cf0d7927e4255a63b38",
+    "sha256": "c3c936da86d57997d9fc4022371c3798c8d438aeecb8f41546104da6d3947c02",
+    "bytes": 79320,
+    "resolution": "1k"
+  },
+  {
+    "file": "wall_rough.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_wall_001/concrete_wall_001_rough_1k.jpg",
+    "asset": "concrete_wall_001",
+    "license": "CC0-1.0",
+    "license_url": "https://polyhaven.com/license",
+    "upstream_md5": "63b1c522f6de54a9deb7dd28ce310118",
+    "sha256": "d0964c690a8de99fb4f6657e0d3474eea9f9f293d080f4e5c871a55857d9448b",
+    "bytes": 156479,
+    "resolution": "1k"
+  },
+  {
+    "file": "wall_normal.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_wall_001/concrete_wall_001_nor_gl_1k.jpg",
+    "asset": "concrete_wall_001",
+    "license": "CC0-1.0",
+    "license_url": "https://polyhaven.com/license",
+    "upstream_md5": "8e2d51bd8a45f18b0612a9686992958c",
+    "sha256": "6f10711d123c8dff26375555196eae9e16d874c137acdacd44d1ba90168b6d46",
+    "bytes": 179270,
+    "resolution": "1k"
+  },
+  {
+    "file": "hall_environment.hdr",
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/empty_warehouse_01_1k.hdr",
+    "asset": "empty_warehouse_01",
+    "license": "CC0-1.0",
+    "license_url": "https://polyhaven.com/license",
+    "upstream_md5": "ab2931b0191b050b97b1e08ab67b0fb0",
+    "sha256": "9b3d611cadc32c3a0c7e084ce5611c0650293881c4a041e7fa13748fe0dc6451",
+    "bytes": 1672140,
+    "resolution": "1k"
+  }
+]

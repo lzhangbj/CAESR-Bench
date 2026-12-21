@@ -1,0 +1,43 @@
+{
+  "name": "heldout_1",
+  "spec": {
+    "dimensions": [
+      0.05,
+      0.04,
+      0.03
+    ],
+    "mass": 0.08,
+    "radius": 0.003,
+    "friction": 0.7,
+    "kp": 3.0,
+    "kv": 0.08,
+    "torque": 0.5,
+    "slew": 1.0,
+    "multiccd": true,
+    "contact_time": 0.008,
+    "physics_dt": 0.0001,
+    "compass_layout": true,
+    "south_camera": true
+  },
+  "goal_rotation_palm": [
+    [
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      0.0,
+      -1.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0
+    ]
+  ],
+  "nominal_up_face": "+X",
+  "nominal_world_yaw_deg": 20,
+  "status": "implementation-candidate; reference and agent deferred",
+  "version": "d91-flip-v3"
+}

@@ -1,0 +1,37 @@
+{
+  "version": "c4-instructions-v1",
+  "task_id": "D10.3",
+  "title": "D10.3 v3 — Aircraft physical-parameter diagnosis in shared random wind",
+  "source_prompt_sha256": "b52fbd9aa924335063c2f989aa66961c62df0c373fce815b4edf7dd8c34ab2fc",
+  "supplied": "The same three unknown field identities AND new values apply across all supplied\nsequences. Submit one shared diagnosis explaining all old/new pairs, not a\nseparate set of changes for each sequence.\n\nSequence-specific starting poses/headings, object or payload configurations and\ncontrol schedules disclosed in this task and its public records are known\nexperimental inputs. Differences in these settings BETWEEN sequences are not\nadditional hidden changes and must not be reported as the three changed fields.\nUse each sequence's published setup and reset/settling procedure when replaying\ncandidate parameters. Match old and new recordings within the same sequence;\neach pair uses the same known setup and commands.\n\nIdentical construction and inputs need not produce identical settled states,\nmotion, deformation, slip or body-mounted camera world trajectories after the\nphysical parameters change. These differences are outcomes to analyze from RGB,\nnot extra independent unknown initial-state or camera-setting changes. No target\nnumeric states or explanation of individual observed differences is supplied.\n\n\nThere are three pairs (8, 10, 10 simulated seconds), one rigid onboard camera.\nEach old/new pair has exactly the same reset, rotor target commands, timestamps\nand frozen random wind record. PNG frames at 50 Hz are authoritative; MP4 copies\ninclude the final frame, so actual video durations total 28.06 seconds per world.\nWind has irregular nonperiodic three-dimensional gusts. It is a public exogenous\nspatial/time field, NOT telemetry of the new aircraft. Different flight paths\nsample different local wind. The record is never resampled during replay.",
+  "boundaries": "The complete old world, old values, geometry, camera, controls and environment\nare public. No appearance, camera, wind, contact-material, mass or inertia field\nchanges. Aircraft thrust, motor-response and fore-aft/lateral drag properties\nare mutable; the full representation is fields.json, not a case-specific shortlist.\n\nCommands specify four motor target speeds in rad/s. Motor response, thrust,\nreaction torque, gravity and distributed drag produce motion. Original-world\ncontrol authoring used a nominal planner/controller; its output is frozen and\nreplayed open loop in BOTH worlds. No stabilizer or target-aware corrections\nare used during replay. A collision, drift, ground impact or inversion is a\nvalid outcome. The public contact model simulates a protected rigid aircraft,\nwith no permanent rotor damage. Decorative surface marks are noncolliding.\nContacts do not stop/reset the recording or change the requested commands.\nA disclosed contact interlock latches on the first penetrating airframe contact\nand disables motor power until reset: actual speeds decay with each motor time\nconstant. This same actuator rule applies to BOTH worlds. There is no damage\nparameter change and no state/trajectory correction.\n\nCoordinate convention: world z up; body x forward/y left/z up; quaternion wxyz.\nInitial linear velocity is world-frame, angular velocity body-frame. Camera\ncalibration contains only body extrinsics, not target world poses. Model timing,\nreset state, motor state and wind origin are explicit in experiments.json.\n\nVisual revision: warehouse yard v1. Public CC0 assets and provenance are in sdk/assets. Powered by Poly Haven. Trees use simplified trunk/crown collision proxies; leaves, shallow surface trim, grass and distant scenery are static visual detail. Both worlds share identical artwork and lighting. Vegetation does not encode wind through animation.",
+  "interface_sections": [
+    {
+      "title": "Local hypotheses",
+      "text": "You may inspect, modify and simulate LOCAL models, author local controls, rewind\nand render selected frames. There is NO live changed-world API, extra target\nrecording, correctness feedback, target pose/IMU/depth/mask/contact-label/actual\nrotor-speed/wind trace. Local simulator outputs are hypothesis predictions.\nWind record time is [0,34] seconds; querying outside it raises an error. The\nfixed spatial field decays to background wind away from its two local zones."
+    },
+    {
+      "title": "Replay and rewind",
+      "text": "sdk.model.World exposes reset(initial), snapshot() and restore(snapshot) for local hypotheses. Use sdk.client --parameters /work/hypothesis.json --experiment seq_02 --output /work/trial. The public experiments.json contains complete known resets and controls. For local frame rendering, append --render --frames 0,50,100. All outputs must be under /work. Use the provided Blender binary; its path is in RUNTIME.md."
+    }
+  ],
+  "quickstart_shell": "python -m sdk.client --experiment seq_01 --output /work/local-trial",
+  "evidence_sources": [
+    "experiments.json",
+    "calibration.json",
+    "wind_record.json",
+    "original.json",
+    "fields.json"
+  ],
+  "samples": 32,
+  "optimization_guidance": "c4-optimization-v2",
+  "development_seconds": 3600,
+  "scoring_disclosure": "c4-private-scoring-v1",
+  "score_binding": {
+    "version": "c4-score-binding-v1",
+    "policy_id": "c4-score-20261108-a"
+  },
+  "module": "d10_3_airflow_v3",
+  "contract_sha256": "b8f1a6e829d4a5d9972780683e44aa47c02c295455098f454d8a3194eda5eabe",
+  "submission_path": "/work/submission/diagnosis.json"
+}

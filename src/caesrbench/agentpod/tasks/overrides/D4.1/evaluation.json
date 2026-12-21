@@ -1,0 +1,53 @@
+{
+  "metric_id": "c2-observable-v1:D4.1",
+  "overall": "Equal mean of all 12 case scores; invalid cases score zero",
+  "per_point": "Euclidean corresponding-point error in mm, averaged over frames within each phase then equally over six phases",
+  "point_score": "100 / (1 + (error_mm / 0.5408)^1.0)",
+  "tau_mm": 0.5407557008667071,
+  "exponent": 1.0,
+  "case_score": "Lowest ceil(N*tail_fraction) point scores; report all four tails",
+  "tail_fraction": 0.25,
+  "selection_count": 256,
+  "rounding": "ceil(N*0.25)",
+  "points_per_region": 256,
+  "total_points": 1024,
+  "sampling": "First 256 of the existing 512 fixed area-weighted barycentric samples in each region",
+  "spatial_weighting": "Global tail selection without per-region quotas; stable sample-index tie breaking",
+  "score_range": [
+    0,
+    100
+  ],
+  "report_fraction_fields": [
+    "score"
+  ],
+  "report_percent_fields": [
+    "score_percent",
+    "score_tail_10",
+    "score_tail_25",
+    "score_tail_50",
+    "score_tail_100"
+  ],
+  "static": "No static subtraction or normalization; static predictions may score above zero",
+  "invalid_frames": "Any missing/invalid frame or execution failure zeros entire case; cases never omitted",
+  "reset": "Framework constructs initial frame and fixed supports; initial frame unscored",
+  "scored_frames": 100,
+  "case_weights": "Equal, fixed 12 cases",
+  "alignment": "none",
+  "reference_integrator": "<withheld>",
+  "reference_dt_s": "<withheld>",
+  "output_dt_s": 0.04,
+  "internal_mesh": "agent choice",
+  "legacy_tau_arrays": "Retained in metric.npz for artifact identity only; unused",
+  "groups": {
+    "ordinary": 6,
+    "challenge": 6
+  },
+  "group_reporting": "Separate regular and challenge means, in addition to overall",
+  "report_fractions": [
+    0.1,
+    0.25,
+    0.5,
+    1.0
+  ],
+  "corpus_version": "c2-core12-v1"
+}

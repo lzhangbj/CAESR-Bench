@@ -1,0 +1,271 @@
+{
+  "schema": "c2-observations-1",
+  "task_id": "D4.2",
+  "output_clock": {
+    "frames": 151,
+    "duration_s": 6,
+    "output_hz": 25
+  },
+  "coordinates": "Metres, pascals and seconds; world-frame platform pose; quaternion XYZW. Demonstrations are videos; no numeric pressure record is supplied.",
+  "files": [
+    {
+      "path": "demos/demo_01/control.json",
+      "role": "public_input",
+      "sha256": "66a63abb9127ca6c5a199fe400972d0a3a9b24209c51837263cec4e0a5da8ae5"
+    },
+    {
+      "path": "demos/demo_01/oblique.mp4",
+      "role": "rgb",
+      "sha256": "efad697c60b2a2010380efe25351ffebe3336add70ad8b88c79cc77a9dda97b1",
+      "video": {
+        "width": 960,
+        "height": 640,
+        "r_frame_rate": "25/1",
+        "duration": "6.040000",
+        "nb_frames": "151"
+      },
+      "time_semantics": "Use supplied control/camera/timestamp files; playback and output sampling are separately declared."
+    },
+    {
+      "path": "demos/demo_01/side.mp4",
+      "role": "rgb",
+      "sha256": "db710fd4fae0fff7f721e309aef96c80b0d0236cf8bbd8330bf06348196a9e57",
+      "video": {
+        "width": 960,
+        "height": 640,
+        "r_frame_rate": "25/1",
+        "duration": "6.040000",
+        "nb_frames": "151"
+      },
+      "time_semantics": "Use supplied control/camera/timestamp files; playback and output sampling are separately declared."
+    },
+    {
+      "path": "demos/demo_01/top.mp4",
+      "role": "rgb",
+      "sha256": "6f7bc5cf26aa73ed2fb2ca2817ef71eb0acf9aa3d18749e457457da27ad2d2de",
+      "video": {
+        "width": 960,
+        "height": 640,
+        "r_frame_rate": "25/1",
+        "duration": "6.040000",
+        "nb_frames": "151"
+      },
+      "time_semantics": "Use supplied control/camera/timestamp files; playback and output sampling are separately declared."
+    },
+    {
+      "path": "demos/demo_02/control.json",
+      "role": "public_input",
+      "sha256": "b0a2666571cdf5abe422f88f8eb57c19bd1452cf19e68f844c91e76874226134"
+    },
+    {
+      "path": "demos/demo_02/oblique.mp4",
+      "role": "rgb",
+      "sha256": "2271df11baf31620cc3ad7902ea34e5100fff02a5e65e89554c0f0e78633e686",
+      "video": {
+        "width": 960,
+        "height": 640,
+        "r_frame_rate": "25/1",
+        "duration": "6.040000",
+        "nb_frames": "151"
+      },
+      "time_semantics": "Use supplied control/camera/timestamp files; playback and output sampling are separately declared."
+    },
+    {
+      "path": "demos/demo_02/side.mp4",
+      "role": "rgb",
+      "sha256": "ba060b88958119ef65fa85be464fab27ef98d40db27aa2f83612c710458059a9",
+      "video": {
+        "width": 960,
+        "height": 640,
+        "r_frame_rate": "25/1",
+        "duration": "6.040000",
+        "nb_frames": "151"
+      },
+      "time_semantics": "Use supplied control/camera/timestamp files; playback and output sampling are separately declared."
+    },
+    {
+      "path": "demos/demo_02/top.mp4",
+      "role": "rgb",
+      "sha256": "eb46eaa8096acde5c65010c8176d273805ab353704a62c1334e3c860115838ec",
+      "video": {
+        "width": 960,
+        "height": 640,
+        "r_frame_rate": "25/1",
+        "duration": "6.040000",
+        "nb_frames": "151"
+      },
+      "time_semantics": "Use supplied control/camera/timestamp files; playback and output sampling are separately declared."
+    },
+    {
+      "path": "demos/demo_03/control.json",
+      "role": "public_input",
+      "sha256": "9acc413e6d27353ccf0a824feeac941076ef90c9901a6cc5c69b556c98ff1202"
+    },
+    {
+      "path": "demos/demo_03/oblique.mp4",
+      "role": "rgb",
+      "sha256": "c103fe96d7d90e5371123de82a69070bc671a11e65ba83d0be2f991e9a9a1550",
+      "video": {
+        "width": 960,
+        "height": 640,
+        "r_frame_rate": "25/1",
+        "duration": "6.040000",
+        "nb_frames": "151"
+      },
+      "time_semantics": "Use supplied control/camera/timestamp files; playback and output sampling are separately declared."
+    },
+    {
+      "path": "demos/demo_03/side.mp4",
+      "role": "rgb",
+      "sha256": "c50a1db743176001cad61cb3bb540bb754b223deb3e200403836834e4c32b85c",
+      "video": {
+        "width": 960,
+        "height": 640,
+        "r_frame_rate": "25/1",
+        "duration": "6.040000",
+        "nb_frames": "151"
+      },
+      "time_semantics": "Use supplied control/camera/timestamp files; playback and output sampling are separately declared."
+    },
+    {
+      "path": "demos/demo_03/top.mp4",
+      "role": "rgb",
+      "sha256": "bae0ca5239ed947f3228866f5f529707101b1708b9c94bb2710dcf898f28d488",
+      "video": {
+        "width": 960,
+        "height": 640,
+        "r_frame_rate": "25/1",
+        "duration": "6.040000",
+        "nb_frames": "151"
+      },
+      "time_semantics": "Use supplied control/camera/timestamp files; playback and output sampling are separately declared."
+    },
+    {
+      "path": "demos/demo_04/control.json",
+      "role": "public_input",
+      "sha256": "b3e56a0c972686c8608435432856fd6a334cf8a2e794925c7a2c82d4cbe4429c"
+    },
+    {
+      "path": "demos/demo_04/oblique.mp4",
+      "role": "rgb",
+      "sha256": "e0343b2867d69659d969c19d16d8ac52c1926b1797fba9aa7c768c9173b0a710",
+      "video": {
+        "width": 960,
+        "height": 640,
+        "r_frame_rate": "25/1",
+        "duration": "6.040000",
+        "nb_frames": "151"
+      },
+      "time_semantics": "Use supplied control/camera/timestamp files; playback and output sampling are separately declared."
+    },
+    {
+      "path": "demos/demo_04/side.mp4",
+      "role": "rgb",
+      "sha256": "00edaa7ba325b6764553873dcd665d26b96d1d22e6ee2db74f30af6306b38348",
+      "video": {
+        "width": 960,
+        "height": 640,
+        "r_frame_rate": "25/1",
+        "duration": "6.040000",
+        "nb_frames": "151"
+      },
+      "time_semantics": "Use supplied control/camera/timestamp files; playback and output sampling are separately declared."
+    },
+    {
+      "path": "demos/demo_04/top.mp4",
+      "role": "rgb",
+      "sha256": "d58d9078b8d0559acc790b4b414efd75decc377d45b8f03f9aae9e1c62d7eb3a",
+      "video": {
+        "width": 960,
+        "height": 640,
+        "r_frame_rate": "25/1",
+        "duration": "6.040000",
+        "nb_frames": "151"
+      },
+      "time_semantics": "Use supplied control/camera/timestamp files; playback and output sampling are separately declared."
+    },
+    {
+      "path": "demos/demo_05/control.json",
+      "sha256": "1df455a071105a6fd231411bc7aff17ba13f7a6fffa20a0c843cdbd4abd4e4fa",
+      "role": "public_input"
+    },
+    {
+      "path": "demos/demo_05/oblique.mp4",
+      "sha256": "7918f0be51a613930c8c501c23197027cb18991197092165f9fbb73b5705b1c5",
+      "role": "rgb",
+      "video": {
+        "width": 960,
+        "height": 640,
+        "r_frame_rate": "25/1",
+        "duration": "6.040000",
+        "nb_frames": "151"
+      }
+    },
+    {
+      "path": "demos/demo_05/side.mp4",
+      "sha256": "e1cf8e7bfd2b04a715942d5ca749847afe4a0f4451dfaf112d2f131f28effdbc",
+      "role": "rgb",
+      "video": {
+        "width": 960,
+        "height": 640,
+        "r_frame_rate": "25/1",
+        "duration": "6.040000",
+        "nb_frames": "151"
+      }
+    },
+    {
+      "path": "demos/demo_05/top.mp4",
+      "sha256": "2bf7b9f3e3c63910ae14a69d56892b67c1f5042f4bc7bf8e4f92afc0150a76e4",
+      "role": "rgb",
+      "video": {
+        "width": 960,
+        "height": 640,
+        "r_frame_rate": "25/1",
+        "duration": "6.040000",
+        "nb_frames": "151"
+      }
+    },
+    {
+      "path": "demos/demo_06/control.json",
+      "sha256": "bbbc541b666b899512710f6d9dbd0f502af011d6e056534b616c839217236d97",
+      "role": "public_input"
+    },
+    {
+      "path": "demos/demo_06/oblique.mp4",
+      "sha256": "7303506507a820f6272bff1c190b9b6bd69f2d4e347c0c83ded05e1858da6615",
+      "role": "rgb",
+      "video": {
+        "width": 960,
+        "height": 640,
+        "r_frame_rate": "25/1",
+        "duration": "6.040000",
+        "nb_frames": "151"
+      }
+    },
+    {
+      "path": "demos/demo_06/side.mp4",
+      "sha256": "f0290e3926407a6c3375124b2b080820929b9cb19f767100281a01939faed43f",
+      "role": "rgb",
+      "video": {
+        "width": 960,
+        "height": 640,
+        "r_frame_rate": "25/1",
+        "duration": "6.040000",
+        "nb_frames": "151"
+      }
+    },
+    {
+      "path": "demos/demo_06/top.mp4",
+      "sha256": "16f69d0676890626a3b837c8c634205fec5b26d9df2fd2260537419d053b252d",
+      "role": "rgb",
+      "video": {
+        "width": 960,
+        "height": 640,
+        "r_frame_rate": "25/1",
+        "duration": "6.040000",
+        "nb_frames": "151"
+      }
+    }
+  ],
+  "corpus_version": "c2-core12-v1"
+}

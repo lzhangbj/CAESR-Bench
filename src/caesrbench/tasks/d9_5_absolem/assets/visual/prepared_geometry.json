@@ -1,0 +1,82 @@
+[
+  {
+    "name": "antenna",
+    "triangles": 278,
+    "uv": true,
+    "compiled_coordinate_error_m": 2.081829667508008e-08,
+    "prepared_triangles": 278,
+    "prepared_vertices": 140
+  },
+  {
+    "name": "battery",
+    "triangles": 12,
+    "uv": true,
+    "compiled_coordinate_error_m": 5.224267016267443e-09,
+    "prepared_triangles": 12,
+    "prepared_vertices": 8
+  },
+  {
+    "name": "body",
+    "triangles": 492,
+    "uv": true,
+    "compiled_coordinate_error_m": 2.647657738191153e-08,
+    "prepared_triangles": 1800,
+    "prepared_vertices": 903
+  },
+  {
+    "name": "bogie",
+    "triangles": 1165,
+    "uv": true,
+    "compiled_coordinate_error_m": 3.207134485894492e-08,
+    "prepared_triangles": 1113,
+    "prepared_vertices": 859
+  },
+  {
+    "name": "d435_holder_combined",
+    "triangles": 1060,
+    "uv": false,
+    "compiled_coordinate_error_m": 1.908479483744853e-09,
+    "prepared_triangles": 1060,
+    "prepared_vertices": 522
+  },
+  {
+    "name": "flipper",
+    "triangles": 1387,
+    "uv": true,
+    "compiled_coordinate_error_m": 2.6322731749824555e-08,
+    "prepared_triangles": 1387,
+    "prepared_vertices": 695
+  },
+  {
+    "name": "laser",
+    "triangles": 860,
+    "uv": true,
+    "compiled_coordinate_error_m": 1.0921433344782867e-08,
+    "prepared_triangles": 860,
+    "prepared_vertices": 434
+  },
+  {
+    "name": "omnicam",
+    "triangles": 72,
+    "uv": true,
+    "compiled_coordinate_error_m": 9.083555054865012e-09,
+    "prepared_triangles": 72,
+    "prepared_vertices": 38
+  },
+  {
+    "name": "realsense_d435",
+    "triangles": 26745,
+    "uv": false,
+    "compiled_coordinate_error_m": 9.606243316953794e-09,
+    "prepared_triangles": 7796,
+    "prepared_vertices": 2753
+  },
+  {
+    "name": "top_box",
+    "triangles": 139,
+    "uv": true,
+    "compiled_coordinate_error_m": 1.1845511553364249e-08,
+    "prepared_triangles": 982,
+    "prepared_vertices": 500
+  }
+]
